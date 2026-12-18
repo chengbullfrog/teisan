@@ -1,0 +1,318 @@
+{
+ "id": "I1",
+ "name": "学習センター",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wfffffffwffwfffffffw",
+  "wffffffffXfffffffffw",
+  "wffffffffXfffffffffw",
+  "wffffffffffffffffffw",
+  "wfffXfffXffffXfffffw",
+  "wfffXfffXffffXfffffw",
+  "wffffffffffffffffffw",
+  "wfffffXfffffXffffffw",
+  "wfffffXfffffXffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 12,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 9,
+    "y": 31,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "npc_shrine",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 2,
+   "npcId": "i-shrine-1"
+  },
+  {
+   "type": "podium",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "type": "npc_sprout",
+   "x": 4,
+   "y": 6,
+   "w": 1,
+   "h": 2,
+   "npcId": "i-sprout-1"
+  },
+  {
+   "type": "npc_wrench",
+   "x": 8,
+   "y": 6,
+   "w": 1,
+   "h": 2,
+   "npcId": "i-wrench-1"
+  },
+  {
+   "type": "npc_vinyl",
+   "x": 13,
+   "y": 6,
+   "w": 1,
+   "h": 2,
+   "npcId": "i-vinyl-1"
+  },
+  {
+   "type": "npc_sprout",
+   "x": 6,
+   "y": 9,
+   "w": 1,
+   "h": 2,
+   "npcId": "i-sprout-2"
+  },
+  {
+   "type": "npc_vinyl",
+   "x": 12,
+   "y": 9,
+   "w": 1,
+   "h": 2,
+   "npcId": "i-vinyl-2"
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "podium",
+   "x": 9,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "podium",
+   "x": 4,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 12,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "fence_v",
+   "x": 1,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "fence_v",
+   "x": 18,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "denchu",
+   "x": 2,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "denchu",
+   "x": 17,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "blackboard",
+   "x": 9,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0.0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [
+   "f"
+  ],
+  "monsters": []
+ },
+ "shops": [],
+ "npcs": [
+  {
+   "id": "i-shrine-1",
+   "portrait": "shrine",
+   "name": "大祭司",
+   "lines": [
+    {
+     "who": "大祭司",
+     "ja": "よく 来たね。ここで ことばを きたえよう。",
+     "zh": "你来了。在这里锻炼语言吧。",
+     "jaRuby": "よく 来たね。ここで ことばを きたえよう。"
+    },
+    {
+     "who": "大祭司",
+     "ja": "{言葉|ことば}は 三つの 段で 身につく。まず 名まえ、次に つなぎ方、最後に 使い分け。",
+     "zh": "语言分三层掌握：先名字，再连接，最后区别使用。",
+     "jaRuby": "{言葉|ことば}は 三つの 段で 身につく。まず 名まえ、次に つなぎ方、最後に 使い分け。"
+    },
+    {
+     "who": "大祭司",
+     "ja": "できたら また 来なさい。",
+     "zh": "练好了再来。",
+     "jaRuby": "できたら また 来なさい。"
+    }
+   ]
+  },
+  {
+   "id": "i-sprout-1",
+   "portrait": "sprout",
+   "name": "見習い",
+   "lines": [
+    {
+     "who": "見習い",
+     "ja": "いっしょに れんしゅう しよう。",
+     "zh": "一起练吧。",
+     "jaRuby": "いっしょに れんしゅう しよう。"
+    }
+   ]
+  },
+  {
+   "id": "i-wrench-1",
+   "portrait": "wrench",
+   "name": "整備士",
+   "lines": [
+    {
+     "who": "整備士",
+     "ja": "こまったら こえを かけてくれ。",
+     "zh": "有困难就叫我。",
+     "jaRuby": "こまったら こえを かけてくれ。"
+    }
+   ]
+  },
+  {
+   "id": "i-vinyl-1",
+   "portrait": "vinyl",
+   "name": "記録係",
+   "lines": [
+    {
+     "who": "記録係",
+     "ja": "きみの 記録、つけておくよ。",
+     "zh": "你的记录我留着。",
+     "jaRuby": "きみの 記録、つけておくよ。"
+    }
+   ]
+  },
+  {
+   "id": "i-sprout-2",
+   "portrait": "sprout",
+   "name": "見習い",
+   "lines": [
+    {
+     "who": "見習い",
+     "ja": "いっしょに れんしゅう しよう。",
+     "zh": "一起练吧。",
+     "jaRuby": "いっしょに れんしゅう しよう。"
+    }
+   ]
+  },
+  {
+   "id": "i-vinyl-2",
+   "portrait": "vinyl",
+   "name": "記録係",
+   "lines": [
+    {
+     "who": "記録係",
+     "ja": "きみの 記録、つけておくよ。",
+     "zh": "你的记录我留着。",
+     "jaRuby": "きみの 記録、つけておくよ。"
+    }
+   ]
+  }
+ ],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": [],
+ "story": [],
+ "battle": [],
+ "grammar": [],
+ "unlock": []
+}

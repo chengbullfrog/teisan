@@ -1,0 +1,227 @@
+{
+ "id": "H1",
+ "name": "医療屋",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffXfffffffffw",
+  "wffffffffXfffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 12,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "id": "H1-out",
+   "kind": "door",
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 18,
+    "y": 45,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "npc_scalpel",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 2,
+   "npcId": "h1-healer"
+  },
+  {
+   "type": "bed",
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "bed",
+   "x": 3,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "bed",
+   "x": 3,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 15,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 16,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 15,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 16,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "podium",
+   "x": 6,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 12,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "denchu",
+   "x": 2,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "denchu",
+   "x": 17,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "npcs": [
+  {
+   "id": "h1-healer",
+   "portrait": "scalpel",
+   "name": "医療屋の 先生",
+   "role": "healer",
+   "lines": [
+    {
+     "who": "医療屋の 先生",
+     "ja": "ようこそ 医療屋へ。けがは ないかい？",
+     "zh": "欢迎来到医疗屋。有受伤吗？",
+     "jaRuby": "ようこそ {医療屋|いりょうや}へ。けがは ないかい？"
+    },
+    {
+     "who": "医療屋の 先生",
+     "ja": "たたかいで たおれても、ここで めが さめるよ。",
+     "zh": "就算战斗里倒下了，也会在这里醒来。",
+     "jaRuby": "たたかいで たおれても、ここで めが さめるよ。"
+    },
+    {
+     "who": "医療屋の 先生",
+     "ja": "だいじな ものは、わすれずに もって いきな。",
+     "zh": "重要的东西别忘了带。",
+     "jaRuby": "だいじな ものは、わすれずに もって いきな。"
+    }
+   ]
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [],
+  "monsters": []
+ },
+ "shops": [],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": []
+}

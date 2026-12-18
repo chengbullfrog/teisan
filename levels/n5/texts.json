@@ -1,0 +1,2446 @@
+{
+ "version": 1,
+ "note": "P10-4 文案表：ja 主行 / zh 常驻副行 / en 选 English 时当主行。key 用「模块.含义」。{n} 是变量。缺 en → 回退 zh → ja → key",
+ "entries": {
+  "note.levelUp": {
+   "ja": "レベルアップ！ Lv.{lv}",
+   "zh": "升级了！Lv.{lv}",
+   "en": "Level up! Lv.{lv}"
+  },
+  "shop.noCoins": {
+   "ja": "コインが たりない（{cost} 币）",
+   "zh": "金币不够（要 {cost} 币）",
+   "en": "Not enough coins ({cost} needed)"
+  },
+  "shop.locked": {
+   "ja": "まだ たおしていない 魔物だ",
+   "zh": "还没打倒过这个魔物",
+   "en": "You have not defeated this monster yet"
+  },
+  "shop.owned": {
+   "ja": "もう 持っている",
+   "zh": "已经有了",
+   "en": "You already have it"
+  },
+  "shop.cannotBuy": {
+   "ja": "買えない",
+   "zh": "买不了",
+   "en": "Cannot buy"
+  },
+  "shop.gotCard": {
+   "ja": "カード「{name}」を 手に入れた（-{cost}）",
+   "zh": "得到了卡片「{name}」（-{cost}）",
+   "en": "Got the card \"{name}\" (-{cost})"
+  },
+  "debug.noBoss": {
+   "ja": "その Boss は いない",
+   "zh": "没有这个 Boss",
+   "en": "No such boss"
+  },
+  "travel.noNext": {
+   "ja": "つぎの ばしょが 見つからない",
+   "zh": "找不到下一个地点",
+   "en": "The next place could not be found"
+  },
+  "travel.badScene": {
+   "ja": "シーンの データが こわれている",
+   "zh": "场景数据损坏了",
+   "en": "The scene data is broken"
+  },
+  "travel.entered": {
+   "ja": "「{name}」に 入った",
+   "zh": "进入了「{name}」",
+   "en": "Entered \"{name}\""
+  },
+  "travel.blocked": {
+   "ja": "まだ 通れない。",
+   "zh": "还过不去。",
+   "en": "You cannot pass yet."
+  },
+  "store.saved": {
+   "ja": "セーブしました {time}",
+   "zh": "已存档 {time}",
+   "en": "Saved {time}"
+  },
+  "story.npcReward": {
+   "ja": "おれいだ！ かな を {n} つ もらった（+{coins} コイン）",
+   "zh": "这是谢礼！得到 {n} 个假名（+{coins} 金币）",
+   "en": "A thank-you gift! Got {n} kana (+{coins} coins)"
+  },
+  "err.noWordsEncounter": {
+   "ja": "ことばの データが 読めない（levels/n5/words.json）。いまは 問題が 出せない",
+   "zh": "缺 levels/n5/words.json（或 encounter.words 无法解析），暂时无法出题。",
+   "en": "Word data (levels/n5/words.json) could not be read. No questions for now."
+  },
+  "err.noWordsWild": {
+   "ja": "ことばの データが 読めない（levels/n5/words.json）。いまは 戦えない",
+   "zh": "缺 levels/n5/words.json（或 wild.words 无法解析），战斗暂时无法出题。",
+   "en": "Word data (levels/n5/words.json) could not be read. Battles are unavailable for now."
+  },
+  "err.bossGrammar": {
+   "ja": "Boss「{name}」の 文法データが ない。いまは とばす",
+   "zh": "Boss「{name}」的语法点缺失，暂时跳过。",
+   "en": "Boss \"{name}\" has no grammar data. Skipping for now."
+  },
+  "boss.needCards": {
+   "ja": "もう少し カードを 集めよう（文法カード {have}/{need}）",
+   "zh": "再多收集一些卡片吧（语法卡 {have}/{need}）",
+   "en": "Collect a few more cards (grammar cards {have}/{need})"
+  },
+  "stele.notLearned": {
+   "ja": "まだ ことばを まなんでいない",
+   "zh": "还没学过这一节的词",
+   "en": "You have not learned these words yet"
+  },
+  "village.safe": {
+   "ja": "村の中は 安全だ",
+   "zh": "村子里很安全",
+   "en": "It is safe inside the village"
+  },
+  "hut.restAsk": {
+   "ja": "休む？（HP +{heal}）→「休む」で回復",
+   "zh": "休息吗？（HP +{heal}）→ 按「休む」回复",
+   "en": "Rest? (HP +{heal}) → press \"Rest\" to recover"
+  },
+  "battle.fled": {
+   "ja": "にげた…（HP -{cost}）",
+   "zh": "逃跑了……（HP -{cost}）",
+   "en": "You ran away… (HP -{cost})"
+  },
+  "boss.unlockSentence": {
+   "ja": "あたらしい ちからを 手にいれた！「ぶんを つくる」が つかえる",
+   "zh": "获得了新的力量！可以使用「组句」了",
+   "en": "You gained a new power! \"Make a sentence\" is now available"
+  },
+  "boss.gotKey": {
+   "ja": "【{name}】を てにいれた！",
+   "zh": "得到了【{name}】！",
+   "en": "Got [{name}]!"
+  },
+  "boss.autosaved": {
+   "ja": "オートセーブしました",
+   "zh": "已自动存档",
+   "en": "Auto-saved"
+  },
+  "card.restocked": {
+   "ja": "カード「{name}」が 闇市に 入荷",
+   "zh": "卡片「{name}」已在黑市上架",
+   "en": "The card \"{name}\" is now in the black market"
+  },
+  "lesson.none": {
+   "ja": "いまは 授業が ない",
+   "zh": "现在没有课",
+   "en": "No lesson right now"
+  },
+  "lesson.noVoice": {
+   "ja": "日本語の 音声が ない（ブラウザに 日本語音声を 入れてね）",
+   "zh": "没有日语语音（请在浏览器里安装日语语音）",
+   "en": "No Japanese voice (please install a Japanese voice in your browser)"
+  },
+  "lesson.noLearned": {
+   "ja": "まだ 覚えた ことばが ない",
+   "zh": "还没有记住的词",
+   "en": "No words learned yet"
+  },
+  "lesson.layerClear": {
+   "ja": "第{phase}層 クリア！ 証を わたした",
+   "zh": "第 {phase} 层通过！发给你证书",
+   "en": "Layer {phase} cleared! Here is your certificate"
+  },
+  "bag.gotKana": {
+   "ja": "かなを 20 まい もらった",
+   "zh": "得到了 20 张假名",
+   "en": "Got 20 kana"
+  },
+  "bag.craftFail": {
+   "ja": "つくれない（{reason}）",
+   "zh": "拼不了（{reason}）",
+   "en": "Cannot make it ({reason})"
+  },
+  "village.noWords": {
+   "ja": "ことばが ない。村から 出られない（先に かなを あつめて ことばを つくろう）",
+   "zh": "没有词，出不了村（先去收集假名、做出词来）",
+   "en": "You have no words, so you cannot leave the village (collect kana and make words first)"
+  },
+  "ship.name": {
+   "ja": "宇宙船",
+   "zh": "宇宙飞船",
+   "en": "Spaceship"
+  },
+  "vending.goNear": {
+   "ja": "自動販売機の そばまで 行こう",
+   "zh": "走到贩卖机旁边去",
+   "en": "Walk up to the vending machine"
+  },
+  "trainer.goNear": {
+   "ja": "訓練室の そばまで 行ってから えらぼう",
+   "zh": "先走到训练室旁边再点。",
+   "en": "Walk up to the training room first"
+  },
+  "err.noLevel": {
+   "ja": "levels/n5/level.json が ない：関卡データを 入れると この ページが 動く",
+   "zh": "缺少 levels/n5/level.json：引擎只读数据，等 SRE 放入关卡文件后本页自动生效。",
+   "en": "levels/n5/level.json is missing: the page starts once the level data is in place."
+  },
+  "err.badLevel": {
+   "ja": "関卡データに 問題が ある：{errors}",
+   "zh": "关卡数据有问题：{errors}",
+   "en": "The level data has problems: {errors}"
+  },
+  "err.badMap": {
+   "ja": "地図データが おかしい（map が 読めない）",
+   "zh": "地图数据异常：map 未解析",
+   "en": "The map data is broken (map could not be parsed)"
+  },
+  "hut.useNear": {
+   "ja": "小屋の そばで つかう",
+   "zh": "在小屋旁边才能用",
+   "en": "Use it next to a hut"
+  },
+  "hut.rested": {
+   "ja": "やすんだ（HP +{healed}）",
+   "zh": "休息好了（HP +{healed}）",
+   "en": "You rested (HP +{healed})"
+  },
+  "learn.forgot": {
+   "ja": "わすれた！ 学習センターに もどった",
+   "zh": "忘掉了！这个词回到学习中心了",
+   "en": "Forgotten! It went back to the Learning Center"
+  },
+  "learn.memorized": {
+   "ja": "おぼえた！",
+   "zh": "记住了！",
+   "en": "Memorized!"
+  },
+  "learn.correct": {
+   "ja": "せいかい！",
+   "zh": "答对了！",
+   "en": "Correct!"
+  },
+  "rain.empty": {
+   "ja": "この 自販機で 落ちてくる かなを あつめると、クリアで コインが もらえる。　でも まだ ことばを まなんでいない —— 先に 学習センターで ことばを おぼえよう。",
+   "zh": "在这台贩卖机收集落下的假名，通关能拿金币。不过你还没学过词 —— 先去学习中心记词吧。",
+   "en": "Collect the falling kana at this machine to win coins. But you have not learned any words yet — learn some at the learning center first."
+  },
+  "boss.needKey": {
+   "ja": "かぎが ない（{name} が必要 / {from} を たおす）",
+   "zh": "没有钥匙（需要 {name} / 先打倒 {from}）",
+   "en": "No key ({name} needed / defeat {from})"
+  },
+  "hut.hpFull": {
+   "ja": "HP は まんたん だ",
+   "zh": "HP 已经满了",
+   "en": "HP is already full"
+  },
+  "learn.forgotSent": {
+   "ja": "わすれた！ 学習センターに もどった",
+   "zh": "忘了！回到了学习中心",
+   "en": "Forgotten! Sent back to the learning center"
+  },
+  "title.sub": {
+   "ja": "日本語学習 RPG",
+   "zh": "日语学习 RPG",
+   "en": "Japanese-learning RPG"
+  },
+  "title.new": {
+   "ja": "はじめから",
+   "zh": "从头开始",
+   "en": "New game"
+  },
+  "title.newHint": {
+   "ja": "あたらしく はじめる（いまの セーブは 消える）",
+   "zh": "开始新游戏（会清空当前存档）",
+   "en": "Start a new game (the current save will be erased)"
+  },
+  "title.continue": {
+   "ja": "つづきから",
+   "zh": "继续游戏",
+   "en": "Continue"
+  },
+  "title.noSave": {
+   "ja": "セーブなし",
+   "zh": "暂无存档",
+   "en": "No save data"
+  },
+  "title.continueHint": {
+   "ja": "セーブを 読みこむ",
+   "zh": "读取已有存档",
+   "en": "Load your saved game"
+  },
+  "title.learnedWords": {
+   "ja": "覚えた単語（{n}）",
+   "zh": "记住的单词（{n}）",
+   "en": "Learned words ({n})"
+  },
+  "title.learnedGrammar": {
+   "ja": "覚えた文法（{n}）",
+   "zh": "记住的语法（{n}）",
+   "en": "Learned grammar ({n})"
+  },
+  "menu.title": {
+   "ja": "【メニュー】",
+   "zh": "【菜单】",
+   "en": "[Menu]"
+  },
+  "menu.info": {
+   "ja": "情報",
+   "zh": "情报",
+   "en": "Status"
+  },
+  "menu.bag": {
+   "ja": "持ち物",
+   "zh": "背包",
+   "en": "Bag"
+  },
+  "menu.save": {
+   "ja": "セーブ",
+   "zh": "存档",
+   "en": "Save"
+  },
+  "menu.close": {
+   "ja": "とじる",
+   "zh": "关闭",
+   "en": "Close"
+  },
+  "menu.back": {
+   "ja": "もどる",
+   "zh": "返回",
+   "en": "Back"
+  },
+  "menu.howto": {
+   "ja": "遊び方",
+   "zh": "玩法",
+   "en": "How to play"
+  },
+  "menu.intro": {
+   "ja": "開場をもう一度",
+   "zh": "重看开场",
+   "en": "Replay the opening"
+  },
+  "menu.hintPad": {
+   "ja": "🎮 十字キー えらぶ　A けってい　B もどる　Start とじる",
+   "zh": "🎮 十字键 选择　A 确认　B 返回　Start 关闭",
+   "en": "🎮 D-pad select　A confirm　B back　Start close"
+  },
+  "menu.hintKb": {
+   "ja": "⌨ ↑↓ えらぶ　Enter けってい　Esc とじる",
+   "zh": "⌨ ↑↓ 选择　Enter 确认　Esc 关闭",
+   "en": "⌨ ↑↓ select　Enter confirm　Esc close"
+  },
+  "info.head": {
+   "ja": "【主角情報】",
+   "zh": "【主角情报】",
+   "en": "[Hero status]"
+  },
+  "info.hero": {
+   "ja": "程師匠",
+   "zh": "程师匠",
+   "en": "Master Tei"
+  },
+  "info.lv": {
+   "ja": "等級",
+   "zh": "等级",
+   "en": "Level"
+  },
+  "info.hp": {
+   "ja": "HP",
+   "zh": "HP",
+   "en": "HP"
+  },
+  "info.atk": {
+   "ja": "撃力",
+   "zh": "攻击",
+   "en": "Attack"
+  },
+  "info.atkVal": {
+   "ja": "2もじ {d2} / 3もじ {d3}",
+   "zh": "2 字 {d2} / 3 字 {d3}",
+   "en": "2-kana {d2} / 3-kana {d3}"
+  },
+  "info.words": {
+   "ja": "詞庫",
+   "zh": "词库",
+   "en": "Words"
+  },
+  "info.wordsVal": {
+   "ja": "{n} 語",
+   "zh": "{n} 个词",
+   "en": "{n} words"
+  },
+  "info.mastered": {
+   "ja": "掌握",
+   "zh": "掌握",
+   "en": "Mastered"
+  },
+  "info.exit": {
+   "ja": "出村",
+   "zh": "出村",
+   "en": "Leave village"
+  },
+  "info.exitVal": {
+   "ja": "{have} / {need} 印",
+   "zh": "{have} / {need} 印",
+   "en": "{have} / {need} seals"
+  },
+  "info.weapon": {
+   "ja": "武器",
+   "zh": "武器",
+   "en": "Weapon"
+  },
+  "info.noWeapon": {
+   "ja": "なし",
+   "zh": "无",
+   "en": "None"
+  },
+  "info.coins": {
+   "ja": "{n} 币",
+   "zh": "{n} 金币",
+   "en": "{n} coins"
+  },
+  "info.kana": {
+   "ja": "かな {n}",
+   "zh": "假名 {n}",
+   "en": "Kana {n}"
+  },
+  "info.kills": {
+   "ja": "小怪 {n}",
+   "zh": "小怪 {n}",
+   "en": "Monsters {n}"
+  },
+  "info.unsaved": {
+   "ja": "未セーブ",
+   "zh": "未存档",
+   "en": "Unsaved"
+  },
+  "info.saved": {
+   "ja": "セーブ済",
+   "zh": "已存档",
+   "en": "Saved"
+  },
+  "info.lang": {
+   "ja": "言語",
+   "zh": "语言",
+   "en": "Language"
+  },
+  "hud.stageWords": {
+   "ja": "本関 {n} 語",
+   "zh": "本关 {n} 词",
+   "en": "{n} words in this area"
+  },
+  "hud.kana": {
+   "ja": "かな {n}",
+   "zh": "假名 {n}",
+   "en": "Kana {n}"
+  },
+  "hud.bossRoom": {
+   "ja": "ボスの へや",
+   "zh": "Boss 的房间",
+   "en": "Boss room"
+  },
+  "howto.line1": {
+   "ja": "「青」の 読みは あお",
+   "zh": "「青」的读音是 あお",
+   "en": "The reading of 「青」 is あお"
+  },
+  "howto.line2": {
+   "ja": "下の かなを おして つづる → こうげき",
+   "zh": "点下面的假名拼出来 → 攻击",
+   "en": "Tap the kana below to spell it → attack"
+  },
+  "howto.line3": {
+   "ja": "まちがえても HPは へらない。でも 魔物は やりかえす",
+   "zh": "拼错不扣血，但小怪会还手",
+   "en": "A wrong spelling costs no HP, but the monster hits back"
+  },
+  "howto.title": {
+   "ja": "あそびかた",
+   "zh": "玩法",
+   "en": "How to play"
+  },
+  "battle.aria": {
+   "ja": "戦い",
+   "zh": "战斗",
+   "en": "Battle"
+  },
+  "battle.you": {
+   "ja": "あなた",
+   "zh": "你",
+   "en": "You"
+  },
+  "battle.heroPortrait": {
+   "ja": "主人公",
+   "zh": "主角立绘",
+   "en": "Hero portrait"
+  },
+  "battle.enemyPortrait": {
+   "ja": "敵",
+   "zh": "敌人立绘",
+   "en": "Enemy portrait"
+  },
+  "battle.noInput": {
+   "ja": "まだ 入力なし",
+   "zh": "未输入",
+   "en": "Nothing typed yet"
+  },
+  "battle.attack": {
+   "ja": "攻撃",
+   "zh": "攻击",
+   "en": "Attack"
+  },
+  "battle.erase": {
+   "ja": "⌫ けす",
+   "zh": "⌫ 删除",
+   "en": "⌫ Erase"
+  },
+  "battle.flee": {
+   "ja": "逃げる",
+   "zh": "逃跑",
+   "en": "Run away"
+  },
+  "battle.typed": {
+   "ja": "あなたの 入力：{typed}",
+   "zh": "你拼的是：{typed}",
+   "en": "You typed: {typed}"
+  },
+  "battle.typedNone": {
+   "ja": "（なし）",
+   "zh": "（无）",
+   "en": "(nothing)"
+  },
+  "battle.timeout": {
+   "ja": "・時間切れ",
+   "zh": "・超时",
+   "en": "・Time up"
+  },
+  "battle.misses": {
+   "ja": "・ミス {n} かい",
+   "zh": "・失误 {n} 次",
+   "en": "・{n} misses"
+  },
+  "battle.askAttack": {
+   "ja": "{w} を にほんごで うって こうげき",
+   "zh": "用日语拼出{w}来攻击",
+   "en": "Spell {w} in Japanese to attack"
+  },
+  "battle.askRage": {
+   "ja": "おこった！ {w} の カードを おぼえろ",
+   "zh": "发怒了！记住{w}的卡片",
+   "en": "Enraged! Memorize the cards for {w}"
+  },
+  "battle.askMemorize": {
+   "ja": "{w} — カードの いちを おぼえて（{s} びょう）",
+   "zh": "{w} —— 记住卡片的位置（{s} 秒）",
+   "en": "{w} — memorize where the cards are ({s} s)"
+  },
+  "battle.askFlip": {
+   "ja": "{w} — カードが ふせられた",
+   "zh": "{w} —— 卡片翻过去了",
+   "en": "{w} — the cards are face down"
+  },
+  "battle.askRecall": {
+   "ja": "{w} の にほんごの じゅんに めくって こうげき",
+   "zh": "按{w}的日语读音顺序翻牌攻击",
+   "en": "Flip the cards in the order of {w} in Japanese to attack"
+  },
+  "battle.missCount": {
+   "ja": "ミス {n} / {max}",
+   "zh": "失误 {n} / {max}",
+   "en": "Misses {n} / {max}"
+  },
+  "battle.tutClose": {
+   "ja": "（どこでも タップで とじる）",
+   "zh": "（点任意处关闭）",
+   "en": "(tap anywhere to close)"
+  },
+  "battle.stunTag": {
+   "ja": "しびれ",
+   "zh": "麻痹",
+   "en": "Stunned"
+  },
+  "battle.dotTag": {
+   "ja": "燃焼 ×{n}",
+   "zh": "燃烧 ×{n}",
+   "en": "Burning ×{n}"
+  },
+  "battle.win": {
+   "ja": "たおした！",
+   "zh": "打倒了！",
+   "en": "Defeated!"
+  },
+  "battle.lose": {
+   "ja": "やられた…",
+   "zh": "被打倒了……",
+   "en": "You were defeated…"
+  },
+  "battle.fledShort": {
+   "ja": "逃げた",
+   "zh": "逃跑了",
+   "en": "You ran away"
+  },
+  "battle.winDetail": {
+   "ja": "{coins} コイン・かな を 1 つ もらった",
+   "zh": "获得 {coins} 金币・假名 1 个",
+   "en": "Got {coins} coins and 1 kana"
+  },
+  "battle.loseDetail": {
+   "ja": "村に もどった（コインと カードを 少し うしなった）",
+   "zh": "回到村子，损失部分金币与卡片",
+   "en": "Back to the village (lost some coins and cards)"
+  },
+  "battle.continue": {
+   "ja": "つづける",
+   "zh": "继续",
+   "en": "Continue"
+  },
+  "weapon.guard": {
+   "ja": "{name}：まもりの 盾",
+   "zh": "{name}：守护之盾",
+   "en": "{name}: guarding shield"
+  },
+  "weapon.combo": {
+   "ja": "{name}：{n} 連撃！",
+   "zh": "{name}：{n} 连击！",
+   "en": "{name}: {n}-hit combo!"
+  },
+  "weapon.stun": {
+   "ja": "{name}：敵が しびれた！",
+   "zh": "{name}：敌人麻痹了！",
+   "en": "{name}: the enemy is stunned!"
+  },
+  "weapon.burn": {
+   "ja": "{name}：敵が 燃えている",
+   "zh": "{name}：敌人在燃烧",
+   "en": "{name}: the enemy is burning"
+  },
+  "weapon.burnTick": {
+   "ja": "{name}：燃焼 −{n} 層",
+   "zh": "{name}：燃烧 −{n} 层",
+   "en": "{name}: burn −{n} layer(s)"
+  },
+  "weapon.stunned": {
+   "ja": "{name}：敵は うごけない",
+   "zh": "{name}：敌人动不了",
+   "en": "{name}: the enemy cannot move"
+  },
+  "weapon.blocked": {
+   "ja": "{name}：ダメージを ふせいだ",
+   "zh": "{name}：挡住了伤害",
+   "en": "{name}: damage blocked"
+  },
+  "drop.defeated": {
+   "ja": "{name} を たおした！ ",
+   "zh": "打倒了 {name}！",
+   "en": "Defeated {name}! "
+  },
+  "drop.coins": {
+   "ja": "+{n} コイン",
+   "zh": "+{n} 金币",
+   "en": "+{n} coins"
+  },
+  "drop.kana": {
+   "ja": " / かな「{list}」×1",
+   "zh": " / 假名「{list}」×1",
+   "en": " / kana 「{list}」×1"
+  },
+  "drop.lucky": {
+   "ja": "（ラッキー もう 1 まい）",
+   "zh": "（幸运！多 1 张）",
+   "en": "(Lucky, one more!)"
+  },
+  "gate.killsTitle": {
+   "ja": "{name}：まだ力が足りない",
+   "zh": "{name}：力量还不够",
+   "en": "{name}: you are not strong enough yet"
+  },
+  "gate.killsSub": {
+   "ja": "あと {n} ひき 小怪を たおそう",
+   "zh": "还需击败 {n} 只小怪",
+   "en": "Defeat {n} more monsters"
+  },
+  "gate.close": {
+   "ja": "タップで とじる",
+   "zh": "点击关闭",
+   "en": "Tap to close"
+  },
+  "gate.grammarTitle": {
+   "ja": "まだ 力が 足りない",
+   "zh": "力量还不够",
+   "en": "You are not strong enough yet"
+  },
+  "gate.grammarSub": {
+   "ja": "必要：{label}　{have}/{need}",
+   "zh": "必要条件：{label}　已达成 {have}/{need}",
+   "en": "Needed: {label}　{have}/{need}"
+  },
+  "gate.grammarMiss": {
+   "ja": "たりない：{miss}",
+   "zh": "缺：{miss}",
+   "en": "Missing: {miss}"
+  },
+  "gate.grammarHint": {
+   "ja": "闇市で 文法カードを 買おう（ショップは 地図の 南東）",
+   "zh": "去 闇市 买语法卡（商人 ショップは 地図の 南東）",
+   "en": "Buy grammar cards at the black market (the shop is in the south-east of the map)"
+  },
+  "gate.wordsSub": {
+   "ja": "ことばカードが たりない（{name}：{need} まい ひつよう、いま {have} まい）",
+   "zh": "词卡不足，用假名拼词再来（{name}：需要 {need} 张，现有 {have} 张）",
+   "en": "Not enough word cards ({name}: {need} needed, you have {have})"
+  },
+  "gate.wordsHint": {
+   "ja": "持ち物 → かな ポーチ 合成ことば／学習センター で ことばを おぼえる",
+   "zh": "背包 → 假名袋 合成词／去学习中心记词",
+   "en": "Bag → kana pouch to make words / learn words at the learning center"
+  },
+  "gate.goBag": {
+   "ja": "持ち物",
+   "zh": "背包",
+   "en": "Bag"
+  },
+  "gate.goLearn": {
+   "ja": "学習センター",
+   "zh": "学习中心",
+   "en": "Learning center"
+  },
+  "death.title": {
+   "ja": "主角は しだいに 意識を うしなった",
+   "zh": "主角渐渐失去了知觉",
+   "en": "The hero slowly lost consciousness"
+  },
+  "death.hint": {
+   "ja": "2 びょう後（または タップ）で つづく",
+   "zh": "2 秒后（或点击）继续",
+   "en": "Continues in 2 s (or tap)"
+  },
+  "rain.title": {
+   "ja": "ことばの あめ",
+   "zh": "假名雨",
+   "en": "Word rain"
+  },
+  "rain.life": {
+   "ja": "ライフ",
+   "zh": "生命",
+   "en": "Life"
+  },
+  "rain.left": {
+   "ja": "左",
+   "zh": "左",
+   "en": "Left"
+  },
+  "rain.right": {
+   "ja": "右",
+   "zh": "右",
+   "en": "Right"
+  },
+  "rain.grab": {
+   "ja": "つかむ",
+   "zh": "抓",
+   "en": "Grab"
+  },
+  "rain.quit": {
+   "ja": "やめる",
+   "zh": "不玩了",
+   "en": "Quit"
+  },
+  "rain.help": {
+   "ja": "← → / A D：いどう　スペース / ↓ / Enter：つかむ　Esc：やめる",
+   "zh": "← → / A D：移动　空格 / ↓ / Enter：抓　Esc：不玩了",
+   "en": "← → / A D: move　Space / ↓ / Enter: grab　Esc: quit"
+  },
+  "rain.count": {
+   "ja": "{done} / {need}　クリアで +{prize}",
+   "zh": "{done} / {need}　通关 +{prize}",
+   "en": "{done} / {need}　clear for +{prize}"
+  },
+  "rain.winTitle": {
+   "ja": "クリア！",
+   "zh": "通关！",
+   "en": "Clear!"
+  },
+  "rain.winBody": {
+   "ja": "5 語 ぜんぶ つかまえた　+{coins} コイン",
+   "zh": "5 个词全抓到了　+{coins} 金币",
+   "en": "Caught all 5 words　+{coins} coins"
+  },
+  "rain.loseTitle": {
+   "ja": "ハートが なくなった",
+   "zh": "心没了",
+   "en": "Out of hearts"
+  },
+  "rain.loseBody": {
+   "ja": "{done} 語 つかまえた　コインは クリアした ときだけ",
+   "zh": "抓到 {done} 个词　只有通关才给金币",
+   "en": "Caught {done} words　coins only on a clear"
+  },
+  "rain.again": {
+   "ja": "もう いちど",
+   "zh": "再来一次",
+   "en": "Again"
+  },
+  "rain.end": {
+   "ja": "おわる",
+   "zh": "结束",
+   "en": "Finish"
+  },
+  "rain.endHelp": {
+   "ja": "スペース / Enter：もう いちど　Esc：おわる",
+   "zh": "空格 / Enter：再来一次　Esc：结束",
+   "en": "Space / Enter: again　Esc: finish"
+  },
+  "exit.nextPlace": {
+   "ja": "つぎの ばしょ",
+   "zh": "下一个地点",
+   "en": "the next place"
+  },
+  "exit.ask": {
+   "ja": "{place} へ 入りますか？",
+   "zh": "要进入{place}吗？",
+   "en": "Enter {place}?"
+  },
+  "exit.go": {
+   "ja": "入る",
+   "zh": "进入",
+   "en": "Enter"
+  },
+  "exit.cancel": {
+   "ja": "やめる",
+   "zh": "取消",
+   "en": "Cancel"
+  },
+  "ship.title": {
+   "ja": "【宇宙船】",
+   "zh": "【宇宙飞船】",
+   "en": "[Spaceship]"
+  },
+  "ship.save": {
+   "ja": "セーブ",
+   "zh": "存档",
+   "en": "Save"
+  },
+  "ship.learn": {
+   "ja": "学習センター",
+   "zh": "学习中心",
+   "en": "Learning center"
+  },
+  "ship.cancel": {
+   "ja": "キャンセル",
+   "zh": "取消",
+   "en": "Cancel"
+  },
+  "modal.close": {
+   "ja": "とじる",
+   "zh": "关闭",
+   "en": "Close"
+  },
+  "bag.title": {
+   "ja": "持ち物",
+   "zh": "背包",
+   "en": "Bag"
+  },
+  "bag.pickTitle": {
+   "ja": "ことばを えらぶ",
+   "zh": "选一个词",
+   "en": "Choose a word"
+  },
+  "bag.coinsKeys": {
+   "ja": "{coins} 币　鍵 {keys}",
+   "zh": "{coins} 金币　钥匙 {keys}",
+   "en": "{coins} coins　keys {keys}"
+  },
+  "bag.back": {
+   "ja": "もどる",
+   "zh": "返回",
+   "en": "Back"
+  },
+  "bag.close": {
+   "ja": "とじる",
+   "zh": "关闭",
+   "en": "Close"
+  },
+  "bag.tab.cards": {
+   "ja": "ことばカード",
+   "zh": "词卡",
+   "en": "Word cards"
+  },
+  "bag.tab.grammar": {
+   "ja": "文法",
+   "zh": "语法",
+   "en": "Grammar"
+  },
+  "bag.cats": {
+   "ja": "分類",
+   "zh": "分类",
+   "en": "Categories"
+  },
+  "bag.prev10": {
+   "ja": "10 ページ 前",
+   "zh": "往前 10 页",
+   "en": "Back 10 pages"
+  },
+  "bag.prev": {
+   "ja": "前のページ",
+   "zh": "上一页",
+   "en": "Previous page"
+  },
+  "bag.next": {
+   "ja": "次のページ",
+   "zh": "下一页",
+   "en": "Next page"
+  },
+  "bag.next10": {
+   "ja": "10 ページ 次",
+   "zh": "往后 10 页",
+   "en": "Forward 10 pages"
+  },
+  "bag.pickHint": {
+   "ja": "ことばを えらんでね",
+   "zh": "选一个词吧",
+   "en": "Pick a word"
+  },
+  "bag.tapHint": {
+   "ja": "ことばを タップすると くわしく みられる",
+   "zh": "点一下词就能看详情",
+   "en": "Tap a word to see details"
+  },
+  "bag.empty": {
+   "ja": "まだ ことばが ない",
+   "zh": "还没有词",
+   "en": "No words yet"
+  },
+  "bag.emptyCat": {
+   "ja": "この 分類の ことばは まだ ない",
+   "zh": "这个分类还没有词",
+   "en": "No words in this category yet"
+  },
+  "bag.noGrammar": {
+   "ja": "まだ 文法カードが ない（黒市の「文法」で 買える）",
+   "zh": "还没有语法卡（在黑市的「文法」里买）",
+   "en": "No grammar cards yet (buy them under \"Grammar\" at the black market)"
+  },
+  "cat.all": {
+   "ja": "すべて",
+   "zh": "全部",
+   "en": "All"
+  },
+  "cat.noun": {
+   "ja": "名詞",
+   "zh": "名词",
+   "en": "Nouns"
+  },
+  "cat.verb": {
+   "ja": "動詞",
+   "zh": "动词",
+   "en": "Verbs"
+  },
+  "cat.adj": {
+   "ja": "形容詞",
+   "zh": "形容词",
+   "en": "Adjectives"
+  },
+  "cat.other": {
+   "ja": "その他",
+   "zh": "其他",
+   "en": "Other"
+  },
+  "shop.title": {
+   "ja": "黒市 · カード 収集館",
+   "zh": "黑市 · 卡片收藏馆",
+   "en": "Black market · Card collection"
+  },
+  "shop.coins": {
+   "ja": "{n} 币",
+   "zh": "{n} 金币",
+   "en": "{n} coins"
+  },
+  "shop.close": {
+   "ja": "とじる",
+   "zh": "关闭",
+   "en": "Close"
+  },
+  "shop.noData": {
+   "ja": "カードデータが ない",
+   "zh": "没有卡片数据",
+   "en": "No card data"
+  },
+  "shop.dex": {
+   "ja": "図鑑 {owned} / {total}",
+   "zh": "图鉴 {owned} / {total}",
+   "en": "Collection {owned} / {total}"
+  },
+  "shop.unlocked": {
+   "ja": "解禁 {n}",
+   "zh": "已解锁 {n}",
+   "en": "Unlocked {n}"
+  },
+  "shop.onlyBeaten": {
+   "ja": "たおした 魔物の カードだけ 買える",
+   "zh": "只能买打倒过的魔物的卡",
+   "en": "Only cards of defeated monsters can be bought"
+  },
+  "shop.buyFor": {
+   "ja": "{price} 币で 買う",
+   "zh": "用 {price} 币购买",
+   "en": "Buy for {price} coins"
+  },
+  "shop.buy": {
+   "ja": "{price} 币 買う",
+   "zh": "{price} 币 购买",
+   "en": "{price} coins · Buy"
+  },
+  "shop.ownedPrice": {
+   "ja": "✓ {price} 币",
+   "zh": "✓ {price} 币",
+   "en": "✓ {price} coins"
+  },
+  "shop.back": {
+   "ja": "戻る",
+   "zh": "返回",
+   "en": "Back"
+  },
+  "shop.allStages": {
+   "ja": "全関",
+   "zh": "全部关卡",
+   "en": "All areas"
+  },
+  "shop.allRarity": {
+   "ja": "全",
+   "zh": "全部",
+   "en": "All"
+  },
+  "shop.none": {
+   "ja": "該当する カードが ない",
+   "zh": "没有符合的卡",
+   "en": "No matching cards"
+  },
+  "shop.notBeaten": {
+   "ja": "まだ たおしていない。",
+   "zh": "还没打倒过。",
+   "en": "Not defeated yet."
+  },
+  "shop.price": {
+   "ja": "{price} 币",
+   "zh": "{price} 金币",
+   "en": "{price} coins"
+  },
+  "shop.have": {
+   "ja": "　✓ 持っている",
+   "zh": "　✓ 已拥有",
+   "en": "　✓ owned"
+  },
+  "shop.f.all": {
+   "ja": "全部",
+   "zh": "全部",
+   "en": "All"
+  },
+  "shop.f.unowned": {
+   "ja": "未収集",
+   "zh": "未收集",
+   "en": "Not collected"
+  },
+  "shop.f.open": {
+   "ja": "買える",
+   "zh": "可购买",
+   "en": "Buyable"
+  },
+  "shop.f.owned": {
+   "ja": "収集済み",
+   "zh": "已收集",
+   "en": "Collected"
+  },
+  "learned.words": {
+   "ja": "覚えた単語",
+   "zh": "记住的单词",
+   "en": "Learned words"
+  },
+  "learned.grammar": {
+   "ja": "覚えた文法",
+   "zh": "记住的语法",
+   "en": "Learned grammar"
+  },
+  "learned.count": {
+   "ja": "{n} 件",
+   "zh": "{n} 条",
+   "en": "{n} items"
+  },
+  "learned.forget": {
+   "ja": "忘れた",
+   "zh": "忘了",
+   "en": "Forgot it"
+  },
+  "learned.empty": {
+   "ja": "まだ ない",
+   "zh": "还没有",
+   "en": "None yet"
+  },
+  "exit.needKeyHave": {
+   "ja": "必要：かぎ {key}（持っている）",
+   "zh": "需要：钥匙 {key}（已持有）",
+   "en": "Needed: key {key} (you have it)"
+  },
+  "exit.needKeyNone": {
+   "ja": "必要：かぎ {key}（持っていない）",
+   "zh": "需要：钥匙 {key}（没有）",
+   "en": "Needed: key {key} (you do not have it)"
+  },
+  "lesson.layer1": {
+   "ja": "名まえ",
+   "zh": "名称",
+   "en": "Names"
+  },
+  "lesson.layer2": {
+   "ja": "つなぎ方",
+   "zh": "连接方式",
+   "en": "Connecting"
+  },
+  "lesson.layer3": {
+   "ja": "使い分け",
+   "zh": "区分用法",
+   "en": "Usage"
+  },
+  "lesson.layerStep": {
+   "ja": "第{n}層 {name}",
+   "zh": "第 {n} 层 {name}",
+   "en": "Layer {n} {name}"
+  },
+  "lesson.examStep": {
+   "ja": "試験",
+   "zh": "考试",
+   "en": "Exam"
+  },
+  "lesson.priest": {
+   "ja": "【大祭司】",
+   "zh": "【大祭司】",
+   "en": "[High Priest]"
+  },
+  "lesson.lecture": {
+   "ja": "授業を受ける（第{n}層）",
+   "zh": "听课（第 {n} 层）",
+   "en": "Take the lesson (layer {n})"
+  },
+  "lesson.takeExam": {
+   "ja": "試験を受ける",
+   "zh": "参加考试",
+   "en": "Take the exam"
+  },
+  "lesson.chat": {
+   "ja": "雑談",
+   "zh": "闲聊",
+   "en": "Chat"
+  },
+  "lesson.leave": {
+   "ja": "出る",
+   "zh": "离开",
+   "en": "Leave"
+  },
+  "lesson.teacherExam": {
+   "ja": "第{n}層「{name}」の 試験だ。3 問 ぜんぶ 正解で 合格。",
+   "zh": "第 {n} 层「{name}」的考试。3 题全对就合格。",
+   "en": "The layer {n} \"{name}\" exam. Get all 3 right to pass."
+  },
+  "lesson.miss": {
+   "ja": "ちがう。もう一度（HP は へらない）",
+   "zh": "不对。再来一次（不扣 HP）",
+   "en": "Wrong. Try again (no HP lost)"
+  },
+  "lesson.quit": {
+   "ja": "やめる",
+   "zh": "不做了",
+   "en": "Quit"
+  },
+  "lesson.ok": {
+   "ja": "OK",
+   "zh": "好",
+   "en": "OK"
+  },
+  "lesson.gateTitle": {
+   "ja": "まだ 通れない",
+   "zh": "还不能通过",
+   "en": "You cannot pass yet"
+  },
+  "lesson.gateSub": {
+   "ja": "{name}：三段の 授業を ぜんぶ 終えて、大祭司の 試験に 合格してから 挑もう",
+   "zh": "{name}：三段课程全部通过并经大祭司试验后才能挑战",
+   "en": "{name}: finish all three lessons and pass the High Priest's exam first"
+  },
+  "lesson.gateHint": {
+   "ja": "学習センターの 大祭司に 会おう（情報屋が 道を 教えてくれる）",
+   "zh": "去学习中心找大祭司（情报屋会告诉你怎么走）",
+   "en": "Meet the High Priest at the learning center (the informant will show you the way)"
+  },
+  "board.readWord": {
+   "ja": "ことばを 読む",
+   "zh": "读这个词",
+   "en": "Read the word"
+  },
+  "board.readEx": {
+   "ja": "例文を 読む",
+   "zh": "读例句",
+   "en": "Read the example"
+  },
+  "board.speakWord": {
+   "ja": "🔊 ことば",
+   "zh": "🔊 词",
+   "en": "🔊 Word"
+  },
+  "board.speakEx": {
+   "ja": "🔊 例文",
+   "zh": "🔊 句",
+   "en": "🔊 Sentence"
+  },
+  "board.noVoice": {
+   "ja": "日本語の 音声が ない（ブラウザ）",
+   "zh": "没有日语语音（浏览器）",
+   "en": "No Japanese voice (browser)"
+  },
+  "board.prev": {
+   "ja": "◀ 前",
+   "zh": "◀ 上一个",
+   "en": "◀ Prev"
+  },
+  "board.next": {
+   "ja": "次 ▶",
+   "zh": "下一个 ▶",
+   "en": "Next ▶"
+  },
+  "board.nextWord": {
+   "ja": "次へ",
+   "zh": "下一个",
+   "en": "Next"
+  },
+  "board.got": {
+   "ja": "覚えた ✓",
+   "zh": "记住了 ✓",
+   "en": "Got it ✓"
+  },
+  "board.later": {
+   "ja": "あとで",
+   "zh": "待会儿",
+   "en": "Later"
+  },
+  "board.review": {
+   "ja": "復習（進度は 変わらない）",
+   "zh": "复习（不改变进度）",
+   "en": "Review (progress unchanged)"
+  },
+  "board.close": {
+   "ja": "閉じる",
+   "zh": "关闭",
+   "en": "Close"
+  },
+  "board.reviewPos": {
+   "ja": "復習 {i} / {n}",
+   "zh": "复习 {i} / {n}",
+   "en": "Review {i} / {n}"
+  },
+  "board.secPos": {
+   "ja": "本節 {done}/{total}",
+   "zh": "本节 {done}/{total}",
+   "en": "This section {done}/{total}"
+  },
+  "board.phaseDone": {
+   "ja": "第{n}層 ぜんぶ 覚えた！",
+   "zh": "第 {n} 层全部记住了！",
+   "en": "Layer {n} all learned!"
+  },
+  "board.phaseDoneHint": {
+   "ja": "試験を 受けられるぞ。証を あつめて わたしに 見せなさい。",
+   "zh": "可以参加考试了。集齐证书拿给我看。",
+   "en": "You can take the exams now. Collect the certificates and show them to me."
+  },
+  "board.secDone": {
+   "ja": "本節 完成",
+   "zh": "本节完成",
+   "en": "Section complete"
+  },
+  "board.nextSec": {
+   "ja": "次の節へ",
+   "zh": "去下一节",
+   "en": "Next section"
+  },
+  "board.toPriest": {
+   "ja": "大祭司へ 戻る",
+   "zh": "回大祭司那里",
+   "en": "Back to the High Priest"
+  },
+  "board.title": {
+   "ja": "第{pid}層 {title} · {sec}（{i}/{n} 節）",
+   "zh": "第 {pid} 层 {title} · {sec}（{i}/{n} 节）",
+   "en": "Layer {pid} {title} · {sec} ({i}/{n})"
+  },
+  "priest.finished": {
+   "ja": "すべての 証が そろった。ボスに 挑めるぞ。",
+   "zh": "证书全部集齐了。可以挑战 Boss 了。",
+   "en": "You have every certificate. You can challenge the boss."
+  },
+  "priest.deliver": {
+   "ja": "証が そろったな。わたしに わたしなさい。",
+   "zh": "证书集齐了吧。交给我。",
+   "en": "You have the certificates. Hand them to me."
+  },
+  "priest.examReady": {
+   "ja": "試験を 受けられるぞ。それぞれの 先生に 会いなさい。",
+   "zh": "可以考试了。去见各位老师吧。",
+   "en": "You can take the exams. Go and meet each teacher."
+  },
+  "priest.progress": {
+   "ja": "第{n}層「{title}」　{done} / {total} 語",
+   "zh": "第 {n} 层「{title}」　{done} / {total} 词",
+   "en": "Layer {n} \"{title}\"　{done} / {total} words"
+  },
+  "priest.board": {
+   "ja": "黒板で 学ぶ（第{n}層）",
+   "zh": "在黑板上学（第 {n} 层）",
+   "en": "Study at the blackboard (layer {n})"
+  },
+  "priest.deliverBtn": {
+   "ja": "証を わたす",
+   "zh": "交出证书",
+   "en": "Hand over certificates"
+  },
+  "priest.review": {
+   "ja": "復習する",
+   "zh": "复习",
+   "en": "Review"
+  },
+  "exam.intro": {
+   "ja": "「{token}」の 試験だ。{n} 問、かなで 書きなさい。",
+   "zh": "「{token}」的考试。{n} 题，用假名写出来。",
+   "en": "The \"{token}\" exam. {n} questions — write them in kana."
+  },
+  "exam.allRight": {
+   "ja": "ぜんぶ 正解で 合格。",
+   "zh": "全对才合格。",
+   "en": "Get them all right to pass."
+  },
+  "exam.you": {
+   "ja": "（きみ：{said}）",
+   "zh": "（你写的：{said}）",
+   "en": "(you: {said})"
+  },
+  "exam.erase": {
+   "ja": "消す",
+   "zh": "删除",
+   "en": "Erase"
+  },
+  "exam.answer": {
+   "ja": "こたえる（スペース）",
+   "zh": "作答（空格）",
+   "en": "Answer (Space)"
+  },
+  "exam.score": {
+   "ja": "{total} 問中 {correct} 問 正解",
+   "zh": "{total} 题答对 {correct} 题",
+   "en": "{correct} of {total} correct"
+  },
+  "exam.passWeapon": {
+   "ja": "合格！武器「{name}」を 手に入れた。装備した。",
+   "zh": "合格！得到武器「{name}」，已装备。",
+   "en": "Passed! You got the weapon \"{name}\" and equipped it."
+  },
+  "exam.pass": {
+   "ja": "合格！「{name}」を 手に入れた。大祭司に 見せなさい。",
+   "zh": "合格！得到「{name}」。拿去给大祭司看。",
+   "en": "Passed! You got \"{name}\". Show it to the High Priest."
+  },
+  "exam.gift": {
+   "ja": "ごほうび：文法カード {list}",
+   "zh": "奖励：语法卡 {list}",
+   "en": "Reward: grammar cards {list}"
+  },
+  "exam.fail": {
+   "ja": "まだまだ。まちがえた ことばを おぼえて、また 来なさい。",
+   "zh": "还差得远。把答错的词记住再来。",
+   "en": "Not yet. Learn the words you missed and come back."
+  },
+  "exam.title": {
+   "ja": "「{name}」の 試験",
+   "zh": "「{name}」的考试",
+   "en": "The \"{name}\" exam"
+  },
+  "quiz.gateTitle": {
+   "ja": "大祭司の 試験",
+   "zh": "大祭司的考试",
+   "en": "The High Priest's exam"
+  },
+  "quiz.layerTitle": {
+   "ja": "第{n}層の 試験",
+   "zh": "第 {n} 层的考试",
+   "en": "The layer {n} exam"
+  },
+  "quiz.passed": {
+   "ja": "{title}　合格",
+   "zh": "{title}　合格",
+   "en": "{title}　passed"
+  },
+  "quiz.gateDone1": {
+   "ja": "よく がんばった。ボスへの 道を 開こう。",
+   "zh": "做得很好。为你打开通往 Boss 的路。",
+   "en": "Well done. I will open the road to the boss."
+  },
+  "quiz.gateDone2": {
+   "ja": "（Boss に 挑めるように なった）",
+   "zh": "（可以挑战 Boss 了）",
+   "en": "(You can now challenge the boss)"
+  },
+  "quiz.layerClear": {
+   "ja": "第{n}層 クリア！（+{coins} コイン）",
+   "zh": "第 {n} 层通过！（+{coins} 金币）",
+   "en": "Layer {n} cleared! (+{coins} coins)"
+  },
+  "quiz.nextLecture": {
+   "ja": "大祭司の ところで 次の 授業を 受けよう。",
+   "zh": "去大祭司那里上下一节课吧。",
+   "en": "Take the next lesson with the High Priest."
+  },
+  "quiz.gateNext": {
+   "ja": "大祭司の 試験を 受けよう。",
+   "zh": "去参加大祭司的考试吧。",
+   "en": "Take the High Priest's exam."
+  },
+  "npc.teacherEarly": {
+   "ja": "まだ 早い。大祭司の 第{n}層の 授業を 受けてから 来なさい。",
+   "zh": "还早。先去听大祭司第 {n} 层的课再来。",
+   "en": "Too early. Take the High Priest's layer {n} lesson first."
+  },
+  "npc.teacherDone": {
+   "ja": "よく できた。大祭司の ところへ 戻りなさい。",
+   "zh": "做得好。回大祭司那里去吧。",
+   "en": "Well done. Go back to the High Priest."
+  },
+  "npc.weaponEarly": {
+   "ja": "「{name}」が ほしいか。まだ 早い。ことばを もっと 学んでから 来なさい。",
+   "zh": "想要「{name}」？还早。多学些词再来。",
+   "en": "You want \"{name}\"? Too early. Learn more words first."
+  },
+  "npc.weaponDone": {
+   "ja": "「{name}」を 持っていきな。（装備した）",
+   "zh": "把「{name}」带上吧。（已装备）",
+   "en": "Take \"{name}\" with you. (Equipped)"
+  },
+  "npc.examEarly": {
+   "ja": "まだ 早い。大祭司の 黒板で 第{n}層を ぜんぶ 学んでから 来なさい。",
+   "zh": "还早。先在大祭司的黑板上学完第 {n} 层再来。",
+   "en": "Too early. Learn all of layer {n} at the High Priest's blackboard first."
+  },
+  "npc.examDone": {
+   "ja": "「{name}」は もう わたした。大祭司の ところへ 行きなさい。",
+   "zh": "「{name}」已经给你了。去大祭司那里吧。",
+   "en": "I already gave you \"{name}\". Go to the High Priest."
+  },
+  "story.aria": {
+   "ja": "会話",
+   "zh": "对话",
+   "en": "Dialogue"
+  },
+  "story.hint": {
+   "ja": "{i} / {n} · タップか スペースで つづく",
+   "zh": "{i} / {n} · 点击或空格继续",
+   "en": "{i} / {n} · tap or Space to continue"
+  },
+  "cutscene.skip": {
+   "ja": "スキップ",
+   "zh": "跳过",
+   "en": "Skip"
+  },
+  "intro.01": {
+   "ja": "むかし、ことばは かぜに のって 村々を めぐっていた。",
+   "zh": "很久以前，词语乘着风，巡游于各个村庄。",
+   "en": "Long ago, words rode the wind from village to village."
+  },
+  "intro.02": {
+   "ja": "だが ある日、空から 黒い 霧が おりてきて、ことばを のみこみはじめた。",
+   "zh": "但某一天，黑雾从天上降下，开始吞噬词语。",
+   "en": "But one day a black mist came down from the sky and began to swallow the words."
+  },
+  "intro.03": {
+   "ja": "人々は しゃべる ことを わすれ、村は しずかに なった。",
+   "zh": "人们忘了怎么说话，村庄安静了下来。",
+   "en": "People forgot how to speak, and the villages fell silent."
+  },
+  "intro.04": {
+   "ja": "ことばを とりもどす ため、ひとりの 師匠が 宇宙船で この 村へ やってきた。",
+   "zh": "为了找回词语，一位师匠乘着飞船来到了这个村子。",
+   "en": "To win the words back, a master came to this village by spaceship."
+  },
+  "intro.05": {
+   "ja": "その 名は —— 程師匠。",
+   "zh": "其名为——程师匠。",
+   "en": "His name — Master Tei."
+  },
+  "intro.06": {
+   "ja": "おお、程師匠！　やっと 来たか、待っていたぞ。",
+   "zh": "哦哦，程师匠！你可算来了，我们一直在等你。",
+   "en": "Oh, Master Tei! You are finally here. We have been waiting."
+  },
+  "intro.07": {
+   "ja": "大祭司さまが おまえを さがしている。ついてきな。",
+   "zh": "大祭司大人在找你。跟我来。",
+   "en": "The High Priest is looking for you. Follow me."
+  },
+  "intro.08": {
+   "ja": "よく来たな、程師匠。",
+   "zh": "你终于来了，程师匠。",
+   "en": "Welcome, Master Tei."
+  },
+  "intro.09": {
+   "ja": "方向キーで 歩き、「しらべる」で 話す。Esc で メニューだ。",
+   "zh": "方向键走路，按「しらべる」（对话键）对话和调查，Esc 打开菜单。",
+   "en": "Walk with the arrow keys and talk with \"しらべる\" (the talk key). Esc opens the menu."
+  },
+  "intro.10": {
+   "ja": "まずは この 学習センターで、わたしが ことばを ひとつずつ おしえる。",
+   "zh": "首先，在这座学习中心，我会一个词一个词地教你。",
+   "en": "First, here at the learning center, I will teach you words one at a time."
+  },
+  "intro.11": {
+   "ja": "「覚えた」を おした ことばだけが おまえの 力に なる。強く なる 道は それだけだ。",
+   "zh": "只有点了「覚えた」的词，才会变成你的力量。变强只有这一条路。",
+   "en": "Only the words you mark \"Got it\" become your power. That is the only way to grow stronger."
+  },
+  "intro.12": {
+   "ja": "覚えた ことばは バッグの ことばカードに なる。戦いでは その ことばで こうげきするのだ。",
+   "zh": "记住的词会变成背包里的词卡；战斗时就用这些词来攻击。",
+   "en": "Words you learn become word cards in your bag. In battle, you attack with those words."
+  },
+  "intro.13": {
+   "ja": "魔物には、ことばの 読みを かなで つづれ。正しければ 当たる。長い ことばほど 強いぞ。",
+   "zh": "对付魔物，用假名拼出词的读音；拼对才打得中，词越长伤害越高。",
+   "en": "Against monsters, spell the reading of a word in kana. Spell it right and you hit. Longer words hit harder."
+  },
+  "intro.14": {
+   "ja": "ひとつの 節を 学びおえると、村の 石碑が 番人の 魔物に かわる。たおせば その 場所は あく。",
+   "zh": "学完一节，村里对应的石碑会变成守节小怪；打赢它，那一格就空出来了。",
+   "en": "Finish a section and its village stele turns into a guardian monster. Beat it and that spot is cleared for good."
+  },
+  "intro.15": {
+   "ja": "村の 入り口に 自販機が 二台ある。しらべると「ことばの あめ」が あそべる。",
+   "zh": "村口有两台贩卖机，对它按「しらべる」就能玩「假名雨」。",
+   "en": "There are two vending machines at the village entrance. Inspect one to play \"Word rain\"."
+  },
+  "intro.16": {
+   "ja": "ヒントは ない。記憶だけで ひろえ。クリアで コイン、なにも へらない。",
+   "zh": "没有提示，全凭记忆去接。通关给金币，不消耗任何东西。",
+   "en": "No hints: catch the kana from memory alone. Clearing it earns coins and costs nothing."
+  },
+  "intro.17": {
+   "ja": "ことばを 十五 しっかり 身に つけたら、村を 出られる。",
+   "zh": "牢牢掌握 15 个词，就能出村。",
+   "en": "Once you have truly mastered fifteen words, you may leave the village."
+  },
+  "intro.18": {
+   "ja": "あと いくつ 足りないかは、メニューの「情報」で 見られる。",
+   "zh": "还差几个，打开菜单「情报」就能看到。",
+   "en": "Check \"Status\" in the menu to see how many you still need."
+  },
+  "intro.19": {
+   "ja": "……わかった。ことばを、とりもどす。",
+   "zh": "……明白了。我会把词语找回来。",
+   "en": "…Understood. I will win the words back."
+  },
+  "intro.20": {
+   "ja": "うむ。では、行くがよい。",
+   "zh": "嗯。那么，去吧。",
+   "en": "Good. Now, go."
+  },
+  "story.s-1-1-a.0": {
+   "ja": "春の風が、村の入口を吹いていく。",
+   "zh": "春风拂过村子的入口。",
+   "en": "The spring wind blows across the village entrance."
+  },
+  "story.s-1-1-a.1": {
+   "ja": "おや、旅の人かい？",
+   "zh": "哦呀，是旅人吗？",
+   "en": "Oh my, a traveler?"
+  },
+  "story.s-1-1-a.2": {
+   "ja": "はい。言葉を探しに来ました。",
+   "zh": "是的。我是来寻找词语的。",
+   "en": "Yes. I came looking for words."
+  },
+  "story.s-1-1-a.3": {
+   "ja": "この先の魔物が、みんなの言葉を食べてしまってねえ。",
+   "zh": "前头的魔物，把大家的话都吃掉了呢。",
+   "en": "The monsters up ahead ate everyone's words, you see."
+  },
+  "story.s-1-1-a.4": {
+   "ja": "答えを当てれば、言葉は返ってくるよ。",
+   "zh": "只要答对，词语就会回来哦。",
+   "en": "Get the answers right and the words come back."
+  },
+  "story.s-1-1-a.5": {
+   "ja": "宇宙船に 戻れば セーブできる。",
+   "zh": "回到飞船就可以存档。",
+   "en": "Go back to the spaceship to save."
+  },
+  "story.s-1-1-a.6": {
+   "ja": "まだ たべられていない ことばの カードが ある。ことばを くめば こうげきできる。",
+   "zh": "还有一些没被吃掉的词语卡。把词语拼起来就能攻击。",
+   "en": "There are still word cards that haven't been eaten. Put words together and you can attack."
+  },
+  "story.s-1-1-b.0": {
+   "ja": "まあ、言葉が少し戻ったねえ。",
+   "zh": "哎呀，词语回来了一点呢。",
+   "en": "My, some of the words have come back."
+  },
+  "story.s-1-1-b.1": {
+   "ja": "村の道が、少しだけ明るくなった。",
+   "zh": "村子的路，稍稍亮了一些。",
+   "en": "The village road has grown a little brighter."
+  },
+  "story.s-1-1-npc1.0": {
+   "ja": "この先に ボスの へやが あるよ。",
+   "zh": "前面就是 Boss 的房间哦。",
+   "en": "The boss's room is just ahead."
+  },
+  "story.s-1-1-npc1.1": {
+   "ja": "メカを 50 匹 たおしてから 行きなさい。",
+   "zh": "先打倒 50 只メカ（机械怪）再去吧。",
+   "en": "Defeat 50 mechs before you go."
+  },
+  "story.s-1-1-npc2.0": {
+   "ja": "ことばを あつめると つよくなるよ！",
+   "zh": "收集词语就会变强哦！",
+   "en": "Collect words and you get stronger!"
+  },
+  "story.s-npc-farmer.0": {
+   "ja": "ここらは 麦ばたけだ。ゆっくりしていけ。",
+   "zh": "这一带是麦田，慢慢来。",
+   "en": "This here is wheat fields. Take it easy."
+  },
+  "story.s-npc-farmer.1": {
+   "ja": "ことばを あつめると、パワーが 出るぞ。",
+   "zh": "收集词语，力量就会涌出来。",
+   "en": "Collect words and the power comes out."
+  },
+  "story.s-npc-farmer.2": {
+   "ja": "へやの となりは 闇市だ。カネクラの やつに あってみろ。",
+   "zh": "隔壁那间就是黑市。去找一个叫カネクラ（金藏）的家伙吧。",
+   "en": "Next to the room is the black market. Go and meet Kanekura."
+  },
+  "story.s-npc-merchant.0": {
+   "ja": "コインは ためておけ。あとで いいものが 買える。",
+   "zh": "金币要攒着，以后能买好东西。",
+   "en": "Save up your coins. You can buy good stuff later."
+  },
+  "story.s-npc-merchant.1": {
+   "ja": "いまは まだ 店が ないがな。がはは。",
+   "zh": "不过现在还没开店呢，哈哈哈。",
+   "en": "Not that there's a shop yet. Ha ha ha."
+  },
+  "story.s-npc-merchant.2": {
+   "ja": "しょさいの シオリが、ことばの つかいかたを しってるぜ。",
+   "zh": "书房里的シオリ（诗织）知道词语的用法。",
+   "en": "Shiori in the study knows how words are used."
+  },
+  "story.s-npc-scribe.0": {
+   "ja": "うちの 宇宙船に 戻れば セーブできる。",
+   "zh": "回到我们的飞船就能存档。",
+   "en": "Go back to our spaceship and you can save."
+  },
+  "story.s-npc-scribe.1": {
+   "ja": "セーブしないと、ぜんぶ 消えるからな。",
+   "zh": "不存档的话，全部会消失哦。",
+   "en": "If you don't save, it all disappears."
+  },
+  "story.s-npc-scribe.2": {
+   "ja": "じょうほうやの ミミダレなら、みちを おしえてくれる。",
+   "zh": "情报屋的ミミダレ会告诉你路怎么走。",
+   "en": "Mimidare the informant will show you the way."
+  },
+  "story.s-npc-guard.0": {
+   "ja": "この先の 洞窟に ボスが いる。",
+   "zh": "前面的洞窟里有 Boss。",
+   "en": "The boss is in the cave up ahead."
+  },
+  "story.s-npc-guard.1": {
+   "ja": "メカを 10 体 たおすまで 入るな。",
+   "zh": "干掉 10 只机甲之前别进去。",
+   "en": "Don't go in until you've beaten 10 mechs."
+  },
+  "story.s-npc-guard.2": {
+   "ja": "ほりだしの みせで ツルハシでも かっておけ。",
+   "zh": "去挖宝铺子买把镐头吧。",
+   "en": "Better buy a pickaxe or something at the dig shop."
+  },
+  "story.s-npc-miner.0": {
+   "ja": "洞窟の 中は くらいぞ。気をつけろ。",
+   "zh": "洞窟里面很黑，小心点。",
+   "en": "It's dark inside the cave. Be careful."
+  },
+  "story.s-npc-miner.1": {
+   "ja": "ボスの ことばは かたい。文法を きたえろ。",
+   "zh": "Boss 的话很硬，练好语法。",
+   "en": "The boss's words are tough. Train your grammar."
+  },
+  "story.s-npc-miner.2": {
+   "ja": "タネマキの ところへ もどって、また はなしてやれ。",
+   "zh": "回タネマキ那儿，再跟他说一次话。",
+   "en": "Go back to Tanemaki and talk to him again."
+  },
+  "story.s-npc-lanky.0": {
+   "ja": "いちばん 近い洞窟は すぐ 右だ。",
+   "zh": "最近的洞窟就在右边。",
+   "en": "The nearest cave is just to the right."
+  },
+  "story.s-npc-lanky.1": {
+   "ja": "いちばん 遠いのは 右上の はしっこ。",
+   "zh": "最远的在右上角。",
+   "en": "The farthest one is at the top-right corner."
+  },
+  "story.s-npc-lanky.2": {
+   "ja": "みはりしょの ミハリが、ボスの ことを しってる。",
+   "zh": "瞭望所的ミハリ知道 BOSS 的事。",
+   "en": "Mihari at the lookout knows about the boss."
+  },
+  "story.s-npc-kana.0": {
+   "ja": "かななら なんでも そろえてるぜ。",
+   "zh": "假名的话我这儿应有尽有。",
+   "en": "If it's kana, I've got every one."
+  },
+  "story.s-npc-kana.1": {
+   "ja": "ひとつ 5 コインだ。たかいか？ いや やすくは ないな。",
+   "zh": "一个 5 金币。贵吗？嗯，不便宜。",
+   "en": "5 coins each. Expensive? Well, it's not cheap."
+  },
+  "story.s-1-2-a.0": {
+   "ja": "荒野の十字路に、苔むした古い石碑が ぽつんと立っている。",
+   "zh": "荒野的十字路口，孤零零地立着一块长满青苔的老旧石碑。",
+   "en": "At a crossroads in the wasteland, an old moss-covered stone stele stands alone."
+  },
+  "story.s-1-2-a.1": {
+   "ja": "スキャン完了。石碑の表面に刻まれた指示コードが破損しています。",
+   "zh": "扫描完成。石碑表面刻着的指示代码已经破损。",
+   "en": "Scan complete. The instruction code carved on the stele's surface is damaged."
+  },
+  "story.s-1-2-a.2": {
+   "ja": "これ……『あれ』と『これ』の区別すら 消されちまってるのか。",
+   "zh": "这下……连「那个」和「这个」的区别都被抹掉了吗。",
+   "en": "This… even the difference between 'that' and 'this' has been wiped out?"
+  },
+  "story.s-1-2-a.3": {
+   "ja": "分析。均質化の波が 概念の境界線を 溶かしています。",
+   "zh": "分析。同质化的浪潮正在溶解概念的边界线。",
+   "en": "Analysis. A wave of homogenization is dissolving the boundaries between concepts."
+  },
+  "story.s-1-2-a.4": {
+   "ja": "『は』と『の』の構造を 再構築してください。",
+   "zh": "请重新构筑「は」与「の」的结构。",
+   "en": "Please rebuild the structure of 'wa' and 'no'."
+  },
+  "story.s-1-2-a.5": {
+   "ja": "めんどくせえ。だが、言葉を取り戻さなきゃ 道は開けねえな。",
+   "zh": "真麻烦。不过，不把语言夺回来，路可就开不通啊。",
+   "en": "What a pain. But if I don't win the words back, the road won't open."
+  },
+  "npc.wrench.0": {
+   "ja": "やあ、{旅人|たびびと}。{機械|きかい}の{調子|ちょうし}はどうだい？",
+   "zh": "嘿，旅人。机器还好使吗？",
+   "en": "Hey, traveler. How's your machine running?"
+  },
+  "npc.wrench.1": {
+   "ja": "{言葉|ことば}を{食|た}べる{魔物|まもの}……{道具|どうぐ}じゃ{太刀打|たちう}ちできないな。",
+   "zh": "吃词的魔物……光靠工具可打不过啊。",
+   "en": "Monsters that eat words… tools won't cut it against them."
+  },
+  "npc.wrench.2": {
+   "ja": "{困|こま}ったら、また{寄|よ}ってくれ。",
+   "zh": "有麻烦再来找我。",
+   "en": "If you're in trouble, drop by again."
+  },
+  "npc.sprout.0": {
+   "ja": "この{温室|おんしつ}、{言葉|ことば}がないと{野菜|やさい}も{育|そだ}たないんだ。",
+   "zh": "这间温室，没有词语连菜都长不好。",
+   "en": "In this greenhouse, even vegetables won't grow without words."
+  },
+  "npc.sprout.1": {
+   "ja": "{水|みず}やりは{毎朝|まいあさ}。{言葉|ことば}の{練習|れんしゅう}も{毎朝|まいあさ}。",
+   "zh": "浇水是每天早上。练词也是每天早上。",
+   "en": "Water every morning. Word practice every morning too."
+  },
+  "npc.sprout.2": {
+   "ja": "{一緒|いっしょ}に{覚|おぼ}えようよ。",
+   "zh": "一起记吧。",
+   "en": "Let's learn them together."
+  },
+  "npc.vinyl.0": {
+   "ja": "{古|ふる}い{歌|うた}を{聴|き}くかい？　{言葉|ことば}が{残|のこ}ってるのは、{歌|うた}だけさ。",
+   "zh": "要听老歌吗？词语还留着的，只剩歌了。",
+   "en": "Want to hear an old song? Songs are the only place words still remain."
+  },
+  "npc.vinyl.1": {
+   "ja": "{歌詞|かし}を{覚|おぼ}えると、{言葉|ことば}が{身|み}につくよ。",
+   "zh": "记住歌词，词语就上身了。",
+   "en": "Learn the lyrics and the words will stick with you."
+  },
+  "npc.vinyl.2": {
+   "ja": "また{寄|よ}っておくれ。",
+   "zh": "再来坐坐。",
+   "en": "Come by again."
+  },
+  "rain.stuck": {
+   "ja": "ことばの あめが 止まったので、いったん とじた。もう一度 自販機の 前で「しらべる」を おしてね。",
+   "zh": "假名雨卡住了，已自动关闭。请在贩卖机前再按一次「しらべる」（对话键）。",
+   "en": "The word rain stopped responding, so it was closed. Press \"しらべる\" (the talk key) at the vending machine to try again."
+  },
+  "death.woke": {
+   "ja": "医療屋で 目を さました。HP が まんたんに なった",
+   "zh": "在医疗屋醒了过来，HP 已回满",
+   "en": "You woke up at the clinic. HP fully restored"
+  },
+  "exit.goOut": {
+   "ja": "出る",
+   "zh": "出去",
+   "en": "Leave"
+  },
+  "hint.inspect": {
+   "ja": "しらべる",
+   "zh": "调查",
+   "en": "Inspect"
+  },
+  "intro.21": {
+   "ja": "道具屋の 品は 名前しか 見えん。買うまで 中身は わからん。",
+   "zh": "道具屋的货只看得到名字，买下之前不知道是什么效果。",
+   "en": "At the tool shop you only see item names. You will not know what they do until you buy them."
+  },
+  "intro.22": {
+   "ja": "日本語が 読めれば 損は しない。体力の 回復も 道具だのみだ。",
+   "zh": "读得懂日文就不会白花钱；回血也全靠道具。",
+   "en": "If you can read the Japanese, you will not waste coins. Healing depends on items too."
+  },
+  "item.title": {
+   "ja": "道具屋",
+   "zh": "道具屋",
+   "en": "Tool shop"
+  },
+  "item.coins": {
+   "ja": "コイン {coins}",
+   "zh": "金币 {coins}",
+   "en": "Coins {coins}"
+  },
+  "item.close": {
+   "ja": "とじる",
+   "zh": "关闭",
+   "en": "Close"
+  },
+  "item.intro": {
+   "ja": "名前と ヒントしか 書いていない。効果は 買ってからの おたのしみだ。",
+   "zh": "只写了名字和提示。效果要买下才知道。",
+   "en": "Only names and hints are shown. You find out what an item does after you buy it."
+  },
+  "item.hint": {
+   "ja": "ヒント",
+   "zh": "提示",
+   "en": "Hint"
+  },
+  "item.buy": {
+   "ja": "{price} で 買う",
+   "zh": "{price} 金币买",
+   "en": "Buy for {price}"
+  },
+  "item.sell": {
+   "ja": "{gain} で 売る",
+   "zh": "卖 {gain} 金币",
+   "en": "Sell for {gain}"
+  },
+  "item.have": {
+   "ja": "持っている：{n}",
+   "zh": "已有：{n}",
+   "en": "Owned: {n}"
+  },
+  "item.bagHead": {
+   "ja": "持ち物（売ると 七割）",
+   "zh": "背包里的道具（卖回七折）",
+   "en": "Your items (sell back at 70%)"
+  },
+  "item.bagEmpty": {
+   "ja": "道具は まだ ない。",
+   "zh": "还没有道具。",
+   "en": "You have no items yet."
+  },
+  "item.noCoins": {
+   "ja": "コインが たりない（{cost} 必要）。",
+   "zh": "金币不够（需要 {cost}）。",
+   "en": "Not enough coins ({cost} needed)."
+  },
+  "item.bought": {
+   "ja": "{name} を 買った！ 効果：",
+   "zh": "买下了 {name}！效果：",
+   "en": "Bought {name}! Effect: "
+  },
+  "item.sold": {
+   "ja": "{name} を 売った。+{gain} コイン",
+   "zh": "卖掉了 {name}，+{gain} 金币",
+   "en": "Sold {name}. +{gain} coins"
+  },
+  "item.eff.heal_small": {
+   "ja": "HP を {n} 回復",
+   "zh": "回复 {n} HP",
+   "en": "Restores {n} HP"
+  },
+  "item.eff.heal_full": {
+   "ja": "HP を ぜんぶ 回復",
+   "zh": "HP 全部回满",
+   "en": "Fully restores HP"
+  },
+  "item.eff.cure": {
+   "ja": "体の 不調を なおす（いまは HP {n} 回復）",
+   "zh": "治好身体的异常（目前回复 {n} HP）",
+   "en": "Cures ailments (for now: restores {n} HP)"
+  },
+  "item.use": {
+   "ja": "使う",
+   "zh": "使用",
+   "en": "Use"
+  },
+  "item.used": {
+   "ja": "{name} を 使った。HP +{n}",
+   "zh": "用了 {name}，HP +{n}",
+   "en": "Used {name}. HP +{n}"
+  },
+  "item.full": {
+   "ja": "HP は もう まんたんだ。",
+   "zh": "HP 已经满了。",
+   "en": "HP is already full."
+  },
+  "item.none": {
+   "ja": "その 道具は もう ない。",
+   "zh": "这个道具已经没有了。",
+   "en": "You have none of that item left."
+  },
+  "bag.tab.items": {
+   "ja": "アイテム",
+   "zh": "道具",
+   "en": "Items"
+  },
+  "bag.noItems": {
+   "ja": "道具は まだ ない。村の 道具屋で 買える。",
+   "zh": "还没有道具。可以在村里的道具屋买。",
+   "en": "No items yet. You can buy them at the village tool shop."
+  },
+  "npc.kazu.0": {
+   "ja": "いち、に、さん…… かぞえかたは だいじだぞ。",
+   "zh": "一、二、三……会数数很重要哦。",
+   "en": "One, two, three… knowing how to count matters."
+  },
+  "npc.kazu.1": {
+   "ja": "ものを かぞえる ときは、ひとつ、ふたつ、と いうんだ。",
+   "zh": "数东西的时候要说「ひとつ、ふたつ」。",
+   "en": "When you count things, you say hitotsu, futatsu."
+  },
+  "npc.kazu.2": {
+   "ja": "{多|おお}いか {少|すく}ないか、それが わかれば もう はんぶん できたもんだ。",
+   "zh": "能分清多是少，就等于会了一半。",
+   "en": "If you can tell many from few, you are already halfway there."
+  },
+  "npc.tabi.0": {
+   "ja": "たびの とちゅうで どうぐを うっている。",
+   "zh": "我在旅途中卖道具。",
+   "en": "I sell tools while I travel."
+  },
+  "npc.tabi.1": {
+   "ja": "どうぐやの おやかたの ところにも よってみな。",
+   "zh": "也去道具屋老板那儿看看吧。",
+   "en": "Drop by the tool shop master's place too."
+  },
+  "fog.need": {
+   "ja": "まだ ことばが たりない（掌握 {have}/{need}）",
+   "zh": "词还不够（掌握 {have}/{need}）",
+   "en": "Not enough words yet (mastered {have}/{need})"
+  },
+  "rain.miss": {
+   "ja": "のがした…（♥ −1）",
+   "zh": "漏掉了…（♥ −1）",
+   "en": "Missed it… (♥ −1)"
+  },
+  "death.lossCoins": {
+   "ja": "コインを {n} まい おとした",
+   "zh": "掉了 {n} 枚金币",
+   "en": "Dropped {n} coins"
+  },
+  "death.lossItem": {
+   "ja": "「{name}」を なくした",
+   "zh": "丢了道具「{name}」",
+   "en": "Lost the item “{name}”"
+  },
+  "death.lossItemAny": {
+   "ja": "どうぐを 1つ なくした",
+   "zh": "丢了 1 件道具",
+   "en": "Lost 1 item"
+  },
+  "death.lossNone": {
+   "ja": "なにも なくさなかった",
+   "zh": "什么也没丢",
+   "en": "Nothing was lost"
+  },
+  "death.keep": {
+   "ja": "まなんだ ことばは きえない",
+   "zh": "学过的词不会丢",
+   "en": "Words you have learned are never lost"
+  },
+  "clue.kotoba": {
+   "ja": "ことばの先生なら 村の 東の 出口を 出て、北の ほうへ 少し 行った ところだ。",
+   "zh": "ことば先生的话——出了村子东边的出口，往北走一点就是。",
+   "en": "The word teacher? Out the east gate, then a little to the north."
+  },
+  "clue.kazu": {
+   "ja": "かずの先生は 村を 出て 南東だ。がれきの そばに いるよ。",
+   "zh": "かず先生出村往东南。就在一堆残骸旁边。",
+   "en": "The numbers teacher is southeast of the village, by a heap of wreckage."
+  },
+  "clue.ugoki": {
+   "ja": "うごきの先生は 東の 道ぞい、レコード屋の てまえさ。",
+   "zh": "うごき先生在东边的路上，レコード屋的前面。",
+   "en": "The verb teacher is along the east road, just before the record shop."
+  },
+  "door.askMarket": {
+   "ja": "闇市へ 入りますか？",
+   "zh": "要进黑市吗？",
+   "en": "Enter the black market?"
+  },
+  "door.askOut": {
+   "ja": "外へ 出ますか？",
+   "zh": "要出去吗？",
+   "en": "Go outside?"
+  },
+  "door.askMountain": {
+   "ja": "山道へ 入りますか？",
+   "zh": "要走进山道吗？",
+   "en": "Head onto the mountain path?"
+  },
+  "door.askCenter": {
+   "ja": "学習センターへ 入りますか？",
+   "zh": "要进学习中心吗？",
+   "en": "Enter the Learning Center?"
+  },
+  "door.askPlain": {
+   "ja": "平野へ 戻りますか？",
+   "zh": "要回平原吗？",
+   "en": "Go back to the plain?"
+  },
+  "door.askShore": {
+   "ja": "海辺へ 向かいますか？",
+   "zh": "要去海边吗？",
+   "en": "Head for the shore?"
+  },
+  "door.denyMountain": {
+   "ja": "ここから 先は 山道だ。登山靴が 要る。",
+   "zh": "再往前就是山道了，需要登山靴。",
+   "en": "Beyond here is a mountain path. You need climbing boots."
+  },
+  "door.denySea": {
+   "ja": "ここから 先は 海だ。小船が 要る。",
+   "zh": "再往前就是海了，需要小船。",
+   "en": "Beyond here is the sea. You need a small boat."
+  },
+  "hut.full": {
+   "ja": "HP は まんたん だ",
+   "zh": "HP 已经满了",
+   "en": "HP is already full"
+  },
+  "shop.notForSale": {
+   "ja": "炫彩・非売品",
+   "zh": "炫彩 · 非卖品",
+   "en": "Prismatic · not for sale"
+  },
+  "cycle.title": {
+   "ja": "全クリア！ {n} 周目 達成",
+   "zh": "全部通关！第 {n} 周目达成",
+   "en": "All clear! Round {n} complete"
+  },
+  "cycle.body": {
+   "ja": "ことば・お金・どうぐ・印は ゼロから。カードと 図鑑は そのまま のこります。",
+   "zh": "词语、金币、道具、印章从零开始。卡片和图鉴原样保留。",
+   "en": "Words, coins, items and seals start from zero. Your cards and collection stay."
+  },
+  "cycle.kept": {
+   "ja": "のこる カード：{owned} 枚 ／ 図鑑：{seen} 枚",
+   "zh": "保留的卡片：{owned} 张 ／ 图鉴：{seen} 张",
+   "en": "Cards kept: {owned} / Collection: {seen}"
+  },
+  "cycle.pick": {
+   "ja": "どこから はじめますか？",
+   "zh": "从哪里开始？",
+   "en": "Where do you want to start?"
+  },
+  "cycle.startAt": {
+   "ja": "{name} から",
+   "zh": "从 {name} 开始",
+   "en": "Start at {name}"
+  },
+  "cycle.started": {
+   "ja": "{n} 周目 スタート！",
+   "zh": "第 {n} 周目开始！",
+   "en": "Round {n} begins!"
+  },
+  "boss.again": {
+   "ja": "{name} と もう一度 たたかいますか？",
+   "zh": "要再和 {name} 打一次吗？",
+   "en": "Fight {name} again?"
+  },
+  "boss.againHint": {
+   "ja": "かつと 炫彩カードが でることが ある。",
+   "zh": "打赢有机会掉炫彩卡。",
+   "en": "Winning may drop a prismatic card."
+  },
+  "boss.againGo": {
+   "ja": "たたかう",
+   "zh": "挑战",
+   "en": "Fight"
+  },
+  "card.rainbowGot": {
+   "ja": "炫彩カード「{name}」を 手に入れた！",
+   "zh": "获得炫彩卡「{name}」！",
+   "en": "Got prismatic card \"{name}\"!"
+  },
+  "card.rainbowAgain": {
+   "ja": "炫彩カード「{name}」が また でた！（もう 持っている）",
+   "zh": "又掉了炫彩卡「{name}」！（已经有了）",
+   "en": "Prismatic card \"{name}\" dropped again! (already owned)"
+  },
+  "door.askInfirmary": {
+   "ja": "医療屋へ 入りますか？",
+   "zh": "要进医疗屋吗？",
+   "en": "Enter the clinic?"
+  },
+  "shop.shelf": {
+   "ja": "今日の 棚（{n}/{size}）",
+   "zh": "今天的货架（{n}/{size}）",
+   "en": "Today's shelf ({n}/{size})"
+  },
+  "shop.shelfRefreshFree": {
+   "ja": "入れ替える（無料）",
+   "zh": "换一批（免费）",
+   "en": "Restock (free)"
+  },
+  "shop.shelfRefreshCost": {
+   "ja": "入れ替える（{cost} 币）",
+   "zh": "换一批（{cost} 币）",
+   "en": "Restock ({cost} coins)"
+  },
+  "shop.shelfRefreshedFree": {
+   "ja": "棚を 入れ替えた（無料）",
+   "zh": "货架换了一批（免费）",
+   "en": "Shelf restocked (free)"
+  },
+  "shop.shelfRefreshedCost": {
+   "ja": "棚を 入れ替えた（-{cost}）",
+   "zh": "货架换了一批（-{cost}）",
+   "en": "Shelf restocked (-{cost})"
+  },
+  "shop.shelfEmpty": {
+   "ja": "棚は からっぽ ― 魔物を たおすと カードが 並ぶ",
+   "zh": "货架是空的——打倒魔物，卡片就会上架",
+   "en": "The shelf is empty: defeat monsters to stock it"
+  },
+  "shop.offShelf": {
+   "ja": "棚に ない",
+   "zh": "不在货架上",
+   "en": "Not on the shelf"
+  },
+  "shop.notOnShelf": {
+   "ja": "いまは 棚に ない（入れ替えると 並ぶかも）",
+   "zh": "现在不在货架上（换一批也许会上架）",
+   "en": "Not on the shelf right now (a restock may bring it)"
+  },
+  "shop.gallery": {
+   "ja": "図鑑（見るだけ・買えるのは 棚の カード）",
+   "zh": "图鉴（只能看；能买的是货架上的卡）",
+   "en": "Collection (view only; buy from the shelf)"
+  },
+  "bag.tab.collect": {
+   "ja": "カード",
+   "zh": "卡片",
+   "en": "Cards"
+  },
+  "bag.collHint": {
+   "ja": "たおした 魔物の カードを 黒市で 買って あつめよう（持っている カードを 押すと もう一度 見られる）",
+   "zh": "在黑市买下打倒过的魔物的卡来收集（点已拥有的卡可以再看一次）",
+   "en": "Collect cards of defeated monsters at the black market (tap an owned card to view it again)"
+  },
+  "cardGet.got": {
+   "ja": "カードを 手に入れた！",
+   "zh": "得到了卡片！",
+   "en": "You got a card!"
+  },
+  "cardGet.rainbow": {
+   "ja": "炫彩カードを 手に入れた！",
+   "zh": "得到了炫彩卡！",
+   "en": "You got a prismatic card!"
+  },
+  "cardGet.replay": {
+   "ja": "コレクション",
+   "zh": "收藏",
+   "en": "Collection"
+  },
+  "cardGet.ok": {
+   "ja": "受け取る",
+   "zh": "收下",
+   "en": "Take it"
+  },
+  "armor.got.head": {
+   "ja": "防具「かぶと」を 手に入れた（Lv{lv}）",
+   "zh": "获得防具「头盔」（Lv{lv}）",
+   "en": "Got armor: Helmet (Lv{lv})"
+  },
+  "armor.got.legs": {
+   "ja": "防具「すねあて」を 手に入れた（Lv{lv}）",
+   "zh": "获得防具「护腿」（Lv{lv}）",
+   "en": "Got armor: Greaves (Lv{lv})"
+  },
+  "armor.got.body": {
+   "ja": "防具「どう」を 手に入れた（Lv{lv}）",
+   "zh": "获得防具「胸甲」（Lv{lv}）",
+   "en": "Got armor: Chest plate (Lv{lv})"
+  },
+  "armor.got.hand": {
+   "ja": "防具「たて」を 手に入れた（Lv{lv}）",
+   "zh": "获得防具「盾牌」（Lv{lv}）",
+   "en": "Got armor: Shield (Lv{lv})"
+  },
+  "armor.head": {
+   "ja": "かぶと",
+   "zh": "头盔",
+   "en": "Helmet"
+  },
+  "armor.legs": {
+   "ja": "すねあて",
+   "zh": "护腿",
+   "en": "Greaves"
+  },
+  "armor.body": {
+   "ja": "どう",
+   "zh": "胸甲",
+   "en": "Chest plate"
+  },
+  "armor.hand": {
+   "ja": "たて",
+   "zh": "盾牌",
+   "en": "Shield"
+  },
+  "info.armor": {
+   "ja": "防具：{list}（ダメージ −{n}）",
+   "zh": "防具：{list}（减伤 {n}）",
+   "en": "Armor: {list} (−{n} damage)"
+  },
+  "info.noArmor": {
+   "ja": "防具：なし（守り番を たおすと 手に入る）",
+   "zh": "防具：无（打赢第 2、3 节的守节小怪掉落）",
+   "en": "Armor: none (beat section guardians to get some)"
+  },
+  "battle.danger": {
+   "ja": "あぶない！",
+   "zh": "危险！",
+   "en": "Danger!"
+  },
+  "fx.combo": {
+   "ja": "れんげき！",
+   "zh": "连击！",
+   "en": "Combo!"
+  },
+  "fx.stun": {
+   "ja": "スタン！",
+   "zh": "定身！",
+   "en": "Stun!"
+  },
+  "fx.forgive": {
+   "ja": "ガード！",
+   "zh": "护盾！",
+   "en": "Guard!"
+  },
+  "fx.dot": {
+   "ja": "もえる！",
+   "zh": "燃烧！",
+   "en": "Burn!"
+  },
+  "shop.seeBag": {
+   "ja": "ぜんぶの カードは 持ち物 →「カード」で 見られる",
+   "zh": "全部卡片在 背包 →「卡片」页查看",
+   "en": "See all your cards in Bag → Cards"
+  },
+  "hut.restAskFull": {
+   "ja": "休む？（HP まんたんまで かいふく）→「休む」で回復",
+   "zh": "休息吗？（HP 回满）→ 按「休む」回复",
+   "en": "Rest? (HP fully restored) → press \"Rest\" to recover"
+  },
+  "hut.restedFull": {
+   "ja": "やすんだ（HP まんたん）",
+   "zh": "休息好了（HP 回满）",
+   "en": "You rested (HP full)"
+  },
+  "bag.tab.weapons": {
+   "ja": "ぶき",
+   "zh": "武器",
+   "en": "Weapons"
+  },
+  "bag.noWeapon": {
+   "ja": "まだ ぶきを もっていない（村の 考官の しけんに 合格すると もらえる）",
+   "zh": "还没有武器（通过村里考官的考试就能拿到）",
+   "en": "No weapons yet (pass a village examiner's test to get one)"
+  },
+  "bag.weaponNow": {
+   "ja": "そうび中：{name}",
+   "zh": "装备中：{name}",
+   "en": "Equipped: {name}"
+  },
+  "bag.weaponNone": {
+   "ja": "そうび なし（すで）",
+   "zh": "未装备（空手）",
+   "en": "Nothing equipped (bare hands)"
+  },
+  "bag.weaponOn": {
+   "ja": "そうびする",
+   "zh": "装备",
+   "en": "Equip"
+  },
+  "bag.weaponOff": {
+   "ja": "はずす",
+   "zh": "卸下",
+   "en": "Unequip"
+  },
+  "bag.weaponHint": {
+   "ja": "ぶきは 小怪との たたかい（つづり）だけで きく",
+   "zh": "武器只在小怪战（拼词）里生效",
+   "en": "Weapons only work in spelling battles against small monsters"
+  },
+  "bag.weaponEquipped": {
+   "ja": "{name}を そうびした",
+   "zh": "装备了{name}",
+   "en": "Equipped {name}"
+  },
+  "bag.weaponRemoved": {
+   "ja": "ぶきを はずした",
+   "zh": "卸下了武器",
+   "en": "Weapon unequipped"
+  },
+  "bag.weaponNotOwned": {
+   "ja": "その ぶきは まだ もっていない",
+   "zh": "还没有这把武器",
+   "en": "You don't have that weapon yet"
+  },
+  "weapon.desc.combo": {
+   "ja": "3 かな以上の ことばを 正しく つづると、2 回 斬る",
+   "zh": "正确拼出 3 个假名以上的词时，连砍 2 次",
+   "en": "Spell a word of 3+ kana correctly to strike twice"
+  },
+  "weapon.desc.stun": {
+   "ja": "正しく つづると 30% で 敵が 1 ターン 止まる",
+   "zh": "拼对时有 30% 让敌人停 1 回合",
+   "en": "Correct spelling has a 30% chance to stop the enemy for 1 turn"
+  },
+  "weapon.desc.forgive": {
+   "ja": "戦いの はじめに 1 回だけ ダメージを ふせぐ",
+   "zh": "每场战斗开始时挡一次伤害",
+   "en": "Blocks damage once at the start of each battle"
+  },
+  "weapon.desc.dot": {
+   "ja": "当てると 敵が 2 ターン 燃えつづける（毎ターン 1 層）",
+   "zh": "命中后敌人燃烧 2 回合（每回合 1 层）",
+   "en": "On hit the enemy burns for 2 turns (1 layer per turn)"
+  },
+  "card.formation": {
+   "ja": "つくり",
+   "zh": "构成",
+   "en": "Formation"
+  },
+  "card.notes": {
+   "ja": "メモ",
+   "zh": "备注",
+   "en": "Notes"
+  },
+  "card.family": {
+   "ja": "なかま",
+   "zh": "族",
+   "en": "Family"
+  },
+  "card.meaning": {
+   "ja": "いみ",
+   "zh": "中文",
+   "en": "Meaning"
+  },
+  "card.usageLocked": {
+   "ja": "（つかいかたは 文法カードで わかる）",
+   "zh": "（用法要买语法卡才显示）",
+   "en": "(Usage shows once you have the grammar card)"
+  },
+  "hut.noRest": {
+   "ja": "ここでは 休めない（回復は 道具屋で）",
+   "zh": "这里不能休息（回血请去道具屋）",
+   "en": "You can't rest here (buy healing at the item shop)"
+  },
+  "shop.collected": {
+   "ja": "収集済み",
+   "zh": "已收集",
+   "en": "Collected"
+  },
+  "coll.info.stage": {
+   "ja": "出る ところ：第{n}関",
+   "zh": "出没：第{n}关",
+   "en": "Appears: Stage {n}"
+  },
+  "coll.info.words": {
+   "ja": "この 魔物の ことば",
+   "zh": "这只魔物身上的词",
+   "en": "Words on this card"
+  },
+  "door.askItemShop": {
+   "ja": "道具屋へ 入りますか？",
+   "zh": "要进道具屋吗？",
+   "en": "Enter the item shop?"
+  },
+  "coll.info.intro": {
+   "ja": "この 魔物に ついて",
+   "zh": "关于这只魔物",
+   "en": "About this monster"
+  },
+  "menu.sfxOn": {
+   "ja": "効果音 ON",
+   "zh": "音效：开",
+   "en": "Sound FX: On"
+  },
+  "menu.sfxOff": {
+   "ja": "効果音 OFF",
+   "zh": "音效：关",
+   "en": "Sound FX: Off"
+  },
+  "menu.typeOn": {
+   "ja": "文字送り ON",
+   "zh": "逐字显示：开",
+   "en": "Typewriter: On"
+  },
+  "menu.typeOff": {
+   "ja": "文字送り OFF",
+   "zh": "逐字显示：关",
+   "en": "Typewriter: Off"
+  },
+  "door.askK1": {
+   "ja": "ことばの小屋へ 入りますか？",
+   "zh": "要进ことば的小屋吗？",
+   "en": "Enter the Kotoba hut?"
+  },
+  "door.askK2": {
+   "ja": "かずの小屋へ 入りますか？",
+   "zh": "要进かず的小屋吗？",
+   "en": "Enter the Kazu hut?"
+  },
+  "door.askK3": {
+   "ja": "うごきの小屋へ 入りますか？",
+   "zh": "要进うごき的小屋吗？",
+   "en": "Enter the Ugoki hut?"
+  },
+  "door.askK4": {
+   "ja": "旅の道具屋の小屋へ 入りますか？",
+   "zh": "要进旅之道具屋的小屋吗？",
+   "en": "Enter the traveler's shop hut?"
+  },
+  "door.askK5": {
+   "ja": "温室番の小屋へ 入りますか？",
+   "zh": "要进温室番的小屋吗？",
+   "en": "Enter the greenhouse keeper's hut?"
+  },
+  "door.askK6": {
+   "ja": "レコード屋の小屋へ 入りますか？",
+   "zh": "要进レコード屋的小屋吗？",
+   "en": "Enter the record shop hut?"
+  }
+ }
+}

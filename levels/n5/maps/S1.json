@@ -1,0 +1,227 @@
+{
+ "id": "S1",
+ "name": "闇市 カネクラ",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wfffffffwXfwfffffffw",
+  "wfffffffXXfXfffffffw",
+  "wffffffffffffffffffw",
+  "wfffXXXfffffXXXffffw",
+  "wffffffffffffffffffw",
+  "wfffXffffffffXfffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 12,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "id": "S1-out",
+   "kind": "door",
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 9,
+    "y": 45,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "npc_heavymetal",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 2,
+   "npcId": "s-kane-1"
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "container",
+   "x": 2,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "container",
+   "x": 17,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "wreck",
+   "x": 2,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "wreck",
+   "x": 17,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 12,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "denchu",
+   "x": 17,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "denchu",
+   "x": 2,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 3,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 14,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 16,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "npcs": [
+  {
+   "id": "s-kane-1",
+   "portrait": "heavymetal",
+   "name": "カネクラ",
+   "role": "shopkeeper",
+   "lines": [
+    {
+     "who": "カネクラ",
+     "ja": "よく 来たな。ここは 闇市だ。",
+     "zh": "来了啊。这里是黑市。",
+     "jaRuby": "よく {来|き}たな。ここは {闇市|やみいち}だ。"
+    },
+    {
+     "who": "カネクラ",
+     "ja": "たおした 魔物の カードなら うってやる。",
+     "zh": "打倒过的魔物的卡，我卖给你。",
+     "jaRuby": "たおした {魔物|まもの}の カードなら うってやる。"
+    },
+    {
+     "who": "カネクラ",
+     "ja": "コインが たりないと 買えないぞ。",
+     "zh": "金币不够可买不了。",
+     "jaRuby": "コインが たりないと {買|か}えないぞ。"
+    }
+   ]
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [],
+  "monsters": []
+ },
+ "shops": [],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": []
+}

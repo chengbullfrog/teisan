@@ -1,0 +1,2563 @@
+{
+ "level": "n5",
+ "source": "OpenJLPT (CC BY-SA 4.0)",
+ "count": 81,
+ "zh_missing": 15,
+ "points": [
+  {
+   "id": "g001",
+   "srcId": "amari-nai",
+   "pattern": "あまり〜ない",
+   "reading": "",
+   "romaji": "amari ... nai",
+   "formation": "あまり + Verb-nai / あまり + i-Adj-ku + ない / あまり + na-Adj + じゃない",
+   "meaning_zh": "不太；不多；不常",
+   "meaning_en": "not very; not much; not often",
+   "notes_zh": "不是很；没有多少；不经常",
+   "tags": [
+    "negation",
+    "degree"
+   ],
+   "examples": [
+    {
+     "ja": "私はあまりテレビを見ません。",
+     "en": "I don't watch much TV.",
+     "zh": "我很少看电视。"
+    },
+    {
+     "ja": "このりんごはあまり甘くないです。",
+     "en": "This apple isn't very sweet.",
+     "zh": "这个苹果不太甜。"
+    },
+    {
+     "ja": "今日はあまり忙しくありません。",
+     "en": "I'm not very busy today.",
+     "zh": "今天不是很忙。"
+    }
+   ]
+  },
+  {
+   "id": "g002",
+   "srcId": "ato-de",
+   "pattern": "〜後で",
+   "reading": "〜あとで",
+   "romaji": "ato de",
+   "formation": "Verb-ta + 後で / Noun + の + 後で",
+   "meaning_zh": "在...之后",
+   "meaning_en": "after (doing); after (an event)",
+   "notes_zh": "在做某事后",
+   "tags": [
+    "time",
+    "sequence"
+   ],
+   "examples": [
+    {
+     "ja": "晩ご飯を食べた後で、散歩をします。",
+     "en": "I take a walk after eating dinner.",
+     "zh": "吃完晚饭后，我会出去散步。"
+    },
+    {
+     "ja": "仕事の後で、いっしょに飲みに行きませんか。",
+     "en": "Would you like to go for a drink after work?",
+     "zh": "工作完之后，一起去喝一杯怎么样？"
+    },
+    {
+     "ja": "テストが終わった後で、友達と遊びました。",
+     "en": "After the test was over, I hung out with friends.",
+     "zh": "考试结束后，我和朋友一起玩了。"
+    }
+   ]
+  },
+  {
+   "id": "g003",
+   "srcId": "da",
+   "pattern": "〜だ",
+   "reading": "",
+   "romaji": "da",
+   "formation": "Noun + だ / na-Adj + だ",
+   "meaning_zh": "是；我是；你是(口语)",
+   "meaning_en": "is; am; are (plain copula)",
+   "notes_zh": "是；我是；你是（平假名）",
+   "tags": [
+    "copula",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "今日は日曜日だ。",
+     "en": "Today is Sunday.",
+     "zh": "今天是星期天。"
+    },
+    {
+     "ja": "あの人は私の兄だ。",
+     "en": "That person is my older brother.",
+     "zh": "那个人是我的哥哥。"
+    },
+    {
+     "ja": "明日は休みだから、ゆっくり寝る。",
+     "en": "Tomorrow is a day off, so I'll sleep in.",
+     "zh": "明天休息，所以要好好睡觉。"
+    }
+   ]
+  },
+  {
+   "id": "g004",
+   "srcId": "dake",
+   "pattern": "〜だけ",
+   "reading": "",
+   "romaji": "dake",
+   "formation": "Noun + だけ / Verb-dict + だけ",
+   "meaning_zh": "只有；仅仅",
+   "meaning_en": "only; just",
+   "notes_zh": "仅；只",
+   "tags": [
+    "limitation"
+   ],
+   "examples": [
+    {
+     "ja": "財布に100円だけあります。",
+     "en": "I only have 100 yen in my wallet.",
+     "zh": "钱包里只有100日元。"
+    },
+    {
+     "ja": "朝はコーヒーだけ飲みます。",
+     "en": "In the morning I only have coffee.",
+     "zh": "早上只喝咖啡。"
+    },
+    {
+     "ja": "日曜日だけ休みです。",
+     "en": "Sunday is my only day off.",
+     "zh": "只有周日休息。"
+    }
+   ]
+  },
+  {
+   "id": "g005",
+   "srcId": "de-means",
+   "pattern": "〜で（means）",
+   "reading": "",
+   "romaji": "de (means)",
+   "formation": "Noun + で",
+   "meaning_zh": "通过；使用；用(工具、方法或语言)",
+   "meaning_en": "by; with; in (means, tool, method or language)",
+   "notes_zh": "由；凭借；使用",
+   "tags": [
+    "particle",
+    "means"
+   ],
+   "examples": [
+    {
+     "ja": "毎日電車で会社へ行きます。",
+     "en": "I go to work by train every day.",
+     "zh": "每天乘电车去公司。"
+    },
+    {
+     "ja": "はしでご飯を食べます。",
+     "en": "I eat my meals with chopsticks.",
+     "zh": "用筷子吃饭。"
+    },
+    {
+     "ja": "日本語で手紙を書きました。",
+     "en": "I wrote a letter in Japanese.",
+     "zh": "用日语写了封信。"
+    }
+   ]
+  },
+  {
+   "id": "g006",
+   "srcId": "de-place",
+   "pattern": "〜で（place of action）",
+   "reading": "",
+   "romaji": "de (place)",
+   "formation": "Noun + で",
+   "meaning_zh": "在；在（动作发生的地点）",
+   "meaning_en": "at; in (the place where an action happens)",
+   "notes_zh": "表示动作发生的地方",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "図書館で本を読みます。",
+     "en": "I read books at the library.",
+     "zh": "在图书馆看书。"
+    },
+    {
+     "ja": "きのう、デパートでくつを買いました。",
+     "en": "Yesterday I bought shoes at the department store.",
+     "zh": "昨天我在百货商店买鞋了。"
+    },
+    {
+     "ja": "駅の前で友達を待ちました。",
+     "en": "I waited for my friend in front of the station.",
+     "zh": "我在车站前等朋友。"
+    }
+   ]
+  },
+  {
+   "id": "g007",
+   "srcId": "de-wa-arimasen-ja-nai",
+   "pattern": "〜ではありません / 〜じゃない",
+   "reading": "",
+   "romaji": "de wa arimasen / ja nai",
+   "formation": "Noun + ではありません / na-Adj + ではありません / Noun + じゃない / na-Adj + じゃない",
+   "meaning_zh": "不是；我不是；你们不是",
+   "meaning_en": "is not; am not; are not",
+   "notes_zh": "否定形式，用于陈述或疑问",
+   "tags": [
+    "copula",
+    "negation"
+   ],
+   "examples": [
+    {
+     "ja": "私は先生ではありません。学生です。",
+     "en": "I'm not a teacher. I'm a student.",
+     "zh": "我不是老师，我是学生。"
+    },
+    {
+     "ja": "今日は休みじゃない。",
+     "en": "Today isn't a day off.",
+     "zh": "今天不是休息日。"
+    },
+    {
+     "ja": "この町はあまりにぎやかではありません。",
+     "en": "This town isn't very lively.",
+     "zh": "这个城镇不是很热闹。"
+    }
+   ]
+  },
+  {
+   "id": "g008",
+   "srcId": "deshita",
+   "pattern": "〜でした",
+   "reading": "",
+   "romaji": "deshita",
+   "formation": "Noun + でした / na-Adj + でした",
+   "meaning_zh": "过去是；我们/您们过去是",
+   "meaning_en": "was; were (polite past copula)",
+   "notes_zh": "礼貌语气的过去态助词",
+   "tags": [
+    "copula",
+    "tense",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "きのうは私の誕生日でした。",
+     "en": "Yesterday was my birthday.",
+     "zh": "昨天是我的生日。"
+    },
+    {
+     "ja": "子どものころ、野菜がきらいでした。",
+     "en": "When I was a child, I didn't like vegetables.",
+     "zh": "小时候我不喜欢蔬菜。"
+    },
+    {
+     "ja": "テストはかんたんでした。",
+     "en": "The test was easy.",
+     "zh": "考试很简单。"
+    }
+   ]
+  },
+  {
+   "id": "g009",
+   "srcId": "deshou",
+   "pattern": "〜でしょう",
+   "reading": "",
+   "romaji": "deshou",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + でしょう",
+   "meaning_zh": "大概吧；我想；...对吧？",
+   "meaning_en": "probably; I think; ..., right?",
+   "notes_zh": "推测或确认语气",
+   "tags": [
+    "conjecture"
+   ],
+   "examples": [
+    {
+     "ja": "明日は雨が降るでしょう。",
+     "en": "It will probably rain tomorrow.",
+     "zh": "明天可能会下雨吧。"
+    },
+    {
+     "ja": "山の上は寒いでしょう。",
+     "en": "It's probably cold at the top of the mountain.",
+     "zh": "山顶应该很冷吧。"
+    },
+    {
+     "ja": "このかばん、かわいいでしょう？",
+     "en": "This bag is cute, isn't it?",
+     "zh": "这个包挺可爱的吧？"
+    }
+   ]
+  },
+  {
+   "id": "g010",
+   "srcId": "desu",
+   "pattern": "〜です",
+   "reading": "",
+   "romaji": "desu",
+   "formation": "Noun + です / na-Adj + です / i-Adj + です",
+   "meaning_zh": "是；我是；你是（敬语）",
+   "meaning_en": "is; am; are (polite copula)",
+   "notes_zh": "礼貌语气的系动词",
+   "tags": [
+    "copula",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "私はマリアです。",
+     "en": "I'm Maria.",
+     "zh": "我是玛丽亚。"
+    },
+    {
+     "ja": "今日は月曜日です。",
+     "en": "Today is Monday.",
+     "zh": "今天是星期一。"
+    },
+    {
+     "ja": "この部屋はとても静かです。",
+     "en": "This room is very quiet.",
+     "zh": "这房间很安静。"
+    }
+   ]
+  },
+  {
+   "id": "g011",
+   "srcId": "e",
+   "pattern": "〜へ",
+   "reading": "",
+   "romaji": "e",
+   "formation": "Noun + へ",
+   "meaning_zh": "到；向",
+   "meaning_en": "to; toward (the direction of movement)",
+   "notes_zh": "表示移动的方向",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "夏休みに北海道へ行きます。",
+     "en": "I'm going to Hokkaido during summer vacation.",
+     "zh": "暑假要去北海道玩。"
+    },
+    {
+     "ja": "来週、国へ帰ります。",
+     "en": "I'm going back to my home country next week.",
+     "zh": "下周我要回国了。"
+    },
+    {
+     "ja": "どこへ行きますか。",
+     "en": "Where are you going?",
+     "zh": "你要去哪儿啊？"
+    }
+   ]
+  },
+  {
+   "id": "g012",
+   "srcId": "ga-aru-ga-iru",
+   "pattern": "〜がある / 〜がいる",
+   "reading": "",
+   "romaji": "ga aru / ga iru",
+   "formation": "Noun + がある / Noun + がいる",
+   "meaning_zh": "有；存在",
+   "meaning_en": "there is; there are; have (ある for things, いる for people and animals)",
+   "notes_zh": "用于事物和生物的存在",
+   "tags": [
+    "state"
+   ],
+   "examples": [
+    {
+     "ja": "公園に大きい木があります。",
+     "en": "There is a big tree in the park.",
+     "zh": "公园里有一棵大树。"
+    },
+    {
+     "ja": "私は妹が一人います。",
+     "en": "I have one younger sister.",
+     "zh": "我有一个妹妹。"
+    },
+    {
+     "ja": "明日、日本語のテストがあります。",
+     "en": "There's a Japanese test tomorrow.",
+     "zh": "明天有日本语考试。"
+    }
+   ]
+  },
+  {
+   "id": "g013",
+   "srcId": "ga-but",
+   "pattern": "〜が（but）",
+   "reading": "",
+   "romaji": "ga (but)",
+   "formation": "Sentence + が",
+   "meaning_zh": "但是；虽然",
+   "meaning_en": "but; although",
+   "notes_zh": "转折连词",
+   "tags": [
+    "contrast",
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "この店は安いですが、あまりおいしくないです。",
+     "en": "This restaurant is cheap, but the food isn't very good.",
+     "zh": "这家店便宜但不太好吃。"
+    },
+    {
+     "ja": "日本語は難しいですが、おもしろいです。",
+     "en": "Japanese is difficult, but interesting.",
+     "zh": "日语难学，不过挺有趣的。"
+    },
+    {
+     "ja": "すみませんが、ちょっと静かにしてください。",
+     "en": "Excuse me, but please be a little quieter.",
+     "zh": "不好意思，请安静点。"
+    }
+   ]
+  },
+  {
+   "id": "g014",
+   "srcId": "ga-hoshii",
+   "pattern": "〜がほしい",
+   "reading": "",
+   "romaji": "ga hoshii",
+   "formation": "Noun + がほしい",
+   "meaning_zh": "想要",
+   "meaning_en": "want (something)",
+   "notes_zh": "希望得到某物",
+   "tags": [
+    "desire"
+   ],
+   "examples": [
+    {
+     "ja": "新しいパソコンがほしいです。",
+     "en": "I want a new computer.",
+     "zh": "我想买台新电脑。"
+    },
+    {
+     "ja": "誕生日に何がほしいですか。",
+     "en": "What do you want for your birthday?",
+     "zh": "生日想要什么礼物啊。"
+    },
+    {
+     "ja": "今は何もほしくないです。",
+     "en": "I don't want anything right now.",
+     "zh": "现在什么都不想。"
+    }
+   ]
+  },
+  {
+   "id": "g015",
+   "srcId": "ga-jouzu-ga-heta",
+   "pattern": "〜が上手 / 〜が下手",
+   "reading": "〜がじょうず / 〜がへた",
+   "romaji": "ga jouzu / ga heta",
+   "formation": "Noun + が上手 / Noun + が下手",
+   "meaning_zh": "擅长；不擅长",
+   "meaning_en": "good at; bad at",
+   "notes_zh": "形容能力高低",
+   "tags": [
+    "ability"
+   ],
+   "examples": [
+    {
+     "ja": "姉はピアノが上手です。",
+     "en": "My older sister is good at the piano.",
+     "zh": "姐姐钢琴弹得很好。"
+    },
+    {
+     "ja": "私は歌が下手です。",
+     "en": "I'm bad at singing.",
+     "zh": "我唱歌不好听。"
+    },
+    {
+     "ja": "マイクさんは日本語が上手ですね。",
+     "en": "Mike, your Japanese is really good.",
+     "zh": "迈克的日语说得真好啊。"
+    }
+   ]
+  },
+  {
+   "id": "g016",
+   "srcId": "ga-subject",
+   "pattern": "〜が（subject）",
+   "reading": "",
+   "romaji": "ga (subject)",
+   "formation": "Noun + が",
+   "meaning_zh": "标记主语",
+   "meaning_en": "marks the subject; points out new or focused information",
+   "notes_zh": "标明主题；指出新信息或强调的信息",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "雨が降っています。",
+     "en": "It is raining.",
+     "zh": "下雨了。"
+    },
+    {
+     "ja": "だれが窓を開けましたか。",
+     "en": "Who opened the window?",
+     "zh": "谁把窗户打开了？"
+    },
+    {
+     "ja": "私が行きます。",
+     "en": "I'll be the one to go.",
+     "zh": "我去吧。"
+    }
+   ]
+  },
+  {
+   "id": "g017",
+   "srcId": "ga-suki-ga-kirai",
+   "pattern": "〜が好き / 〜が嫌い",
+   "reading": "〜がすき / 〜がきらい",
+   "romaji": "ga suki / ga kirai",
+   "formation": "Noun + が好き / Noun + が嫌い / Verb-dict + の + が好き",
+   "meaning_zh": "喜欢/讨厌",
+   "meaning_en": "like; dislike",
+   "notes_zh": "表示喜好或厌恶",
+   "tags": [
+    "emotion"
+   ],
+   "examples": [
+    {
+     "ja": "私は甘いものが好きです。",
+     "en": "I like sweet things.",
+     "zh": "我喜欢甜食。"
+    },
+    {
+     "ja": "弟は野菜が嫌いです。",
+     "en": "My younger brother doesn't like vegetables.",
+     "zh": "弟弟不喜欢吃蔬菜。"
+    },
+    {
+     "ja": "母は料理をするのが好きです。",
+     "en": "My mother likes cooking.",
+     "zh": "妈妈喜欢做菜。"
+    }
+   ]
+  },
+  {
+   "id": "g018",
+   "srcId": "goro",
+   "pattern": "〜ごろ",
+   "reading": "",
+   "romaji": "goro",
+   "formation": "Noun + ごろ",
+   "meaning_zh": "左右",
+   "meaning_en": "around; about (a point in time)",
+   "notes_zh": "大约（时间点）",
+   "tags": [
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "毎晩11時ごろ寝ます。",
+     "en": "I go to bed around eleven every night.",
+     "zh": "我通常晚上十一点左右睡觉。"
+    },
+    {
+     "ja": "4月ごろ、桜が咲きます。",
+     "en": "The cherry blossoms bloom around April.",
+     "zh": "四月的时候，樱花开了。"
+    },
+    {
+     "ja": "夕方6時ごろに家に帰ります。",
+     "en": "I get home around six in the evening.",
+     "zh": "傍晚六点左右回家。"
+    }
+   ]
+  },
+  {
+   "id": "g019",
+   "srcId": "ka-or",
+   "pattern": "〜か（or）",
+   "reading": "",
+   "romaji": "ka (or)",
+   "formation": "Noun + か + Noun",
+   "meaning_zh": "或者",
+   "meaning_en": "or (a choice between nouns)",
+   "notes_zh": "名词的选择",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "飲み物はコーヒーか紅茶がいいです。",
+     "en": "For a drink, coffee or tea would be good.",
+     "zh": "饮料的话，咖啡或者红茶都行。"
+    },
+    {
+     "ja": "土曜日か日曜日に買い物に行きます。",
+     "en": "I'll go shopping on Saturday or Sunday.",
+     "zh": "我会在星期六或星期天去购物。"
+    },
+    {
+     "ja": "駅までバスかタクシーで行きます。",
+     "en": "I'll go to the station by bus or taxi.",
+     "zh": "我要坐巴士或打车去车站。"
+    }
+   ]
+  },
+  {
+   "id": "g020",
+   "srcId": "ka-question",
+   "pattern": "〜か（question）",
+   "reading": "",
+   "romaji": "ka (question)",
+   "formation": "Sentence + か",
+   "meaning_zh": "吗",
+   "meaning_en": "(question marker) turns a sentence into a question",
+   "notes_zh": "句子变为疑问句",
+   "tags": [
+    "particle",
+    "question"
+   ],
+   "examples": [
+    {
+     "ja": "これはあなたのかばんですか。",
+     "en": "Is this your bag?",
+     "zh": "这是你的包吗？"
+    },
+    {
+     "ja": "朝ご飯を食べましたか。",
+     "en": "Did you eat breakfast?",
+     "zh": "你吃过早饭了吗？"
+    },
+    {
+     "ja": "トイレはどこですか。",
+     "en": "Where is the restroom?",
+     "zh": "洗手间在哪里？"
+    }
+   ]
+  },
+  {
+   "id": "g021",
+   "srcId": "kara-from",
+   "pattern": "〜から（from）",
+   "reading": "",
+   "romaji": "kara (from)",
+   "formation": "Noun + から",
+   "meaning_zh": "from（起点）",
+   "meaning_en": "from (a starting point in time or place)",
+   "notes_zh": "从时间或地点开始",
+   "tags": [
+    "particle",
+    "time",
+    "range"
+   ],
+   "examples": [
+    {
+     "ja": "授業は9時からです。",
+     "en": "Class starts at nine.",
+     "zh": "上课是从九点开始的。"
+    },
+    {
+     "ja": "学校から駅まで歩きます。",
+     "en": "I walk from school to the station.",
+     "zh": "我从学校步行到车站。"
+    },
+    {
+     "ja": "私はブラジルから来ました。",
+     "en": "I'm from Brazil.",
+     "zh": "我是从巴西来的。"
+    }
+   ]
+  },
+  {
+   "id": "g022",
+   "srcId": "kara-reason",
+   "pattern": "〜から（reason）",
+   "reading": "",
+   "romaji": "kara (reason)",
+   "formation": "Sentence + から",
+   "meaning_zh": "because; since; so",
+   "meaning_en": "because; since; so",
+   "notes_zh": "因为；由于；所以",
+   "tags": [
+    "reason"
+   ],
+   "examples": [
+    {
+     "ja": "今日は寒いから、コートを着ます。",
+     "en": "It's cold today, so I'll wear a coat.",
+     "zh": "今天好冷，我穿外套了。"
+    },
+    {
+     "ja": "時間がありませんから、タクシーで行きましょう。",
+     "en": "We don't have time, so let's take a taxi.",
+     "zh": "因为没时间，我们打车去吧。"
+    },
+    {
+     "ja": "「どうして休みましたか。」「頭が痛かったからです。」",
+     "en": "\"Why were you absent?\" \"Because I had a headache.\"",
+     "zh": "你为什么请假了？因为我头痛。"
+    }
+   ]
+  },
+  {
+   "id": "g023",
+   "srcId": "koko-soko-asoko-doko",
+   "pattern": "ここ / そこ / あそこ / どこ",
+   "reading": "",
+   "romaji": "koko / soko / asoko / doko",
+   "formation": "ここ / そこ / あそこ / どこ",
+   "meaning_zh": "here; there; over there; where",
+   "meaning_en": "here; there (near you); over there; where",
+   "notes_zh": "这里；那里（近你处）；那边；哪里",
+   "tags": [
+    "demonstrative"
+   ],
+   "examples": [
+    {
+     "ja": "ここは私の学校です。",
+     "en": "This is my school.",
+     "zh": "这是我的学校。"
+    },
+    {
+     "ja": "トイレはあそこです。",
+     "en": "The restroom is over there.",
+     "zh": "洗手间在那里。"
+    },
+    {
+     "ja": "すみません、駅はどこですか。",
+     "en": "Excuse me, where is the station?",
+     "zh": "不好意思，请问车站在哪里？"
+    }
+   ]
+  },
+  {
+   "id": "g024",
+   "srcId": "kono-sono-ano-dono",
+   "pattern": "この / その / あの / どの",
+   "reading": "",
+   "romaji": "kono / sono / ano / dono",
+   "formation": "この / その / あの / どの + Noun",
+   "meaning_zh": "this; that (near you); that ... over there; which (before a noun)",
+   "meaning_en": "this; that (near you); that ... over there; which (before a noun)",
+   "notes_zh": "这个；那个（近你）；那边的那个；哪个（修饰名词前）",
+   "tags": [
+    "demonstrative"
+   ],
+   "examples": [
+    {
+     "ja": "このケーキはおいしいです。",
+     "en": "This cake is delicious.",
+     "zh": "这个蛋糕很好吃。"
+    },
+    {
+     "ja": "その本はだれのですか。",
+     "en": "Whose book is that?",
+     "zh": "那本书是谁的？"
+    },
+    {
+     "ja": "「どの人が先生ですか。」「あの人です。」",
+     "en": "\"Which person is the teacher?\" \"That person over there.\"",
+     "zh": "哪位老师是老师？就是那个人。"
+    }
+   ]
+  },
+  {
+   "id": "g025",
+   "srcId": "kore-sore-are-dore",
+   "pattern": "これ / それ / あれ / どれ",
+   "reading": "",
+   "romaji": "kore / sore / are / dore",
+   "formation": "これ / それ / あれ / どれ",
+   "meaning_zh": "this one; that one (near you); that one (over there); which one",
+   "meaning_en": "this one; that one (near you); that one (over there); which one",
+   "notes_zh": "这个东西；那个（近你）；那边的那个；哪一个",
+   "tags": [
+    "demonstrative"
+   ],
+   "examples": [
+    {
+     "ja": "これは私の辞書です。",
+     "en": "This is my dictionary.",
+     "zh": "这是我的字典。"
+    },
+    {
+     "ja": "それは何ですか。",
+     "en": "What is that?",
+     "zh": "那是什么？"
+    },
+    {
+     "ja": "「あなたのかさはどれですか。」「あれです。」",
+     "en": "\"Which one is your umbrella?\" \"That one over there.\"",
+     "zh": "你的雨伞是那个吗？那个就是。"
+    }
+   ]
+  },
+  {
+   "id": "g026",
+   "srcId": "ku-nai-katta-ku-nakatta",
+   "pattern": "〜くない / 〜かった / 〜くなかった",
+   "reading": "",
+   "romaji": "ku nai / katta / ku nakatta",
+   "formation": "i-Adj stem + くない / i-Adj stem + かった / i-Adj stem + くなかった",
+   "meaning_zh": "不是/过去未做",
+   "meaning_en": "negative and past forms of i-adjectives (is not; was; was not)",
+   "notes_zh": "形容词的否定和过去形式",
+   "tags": [
+    "conjugation",
+    "negation",
+    "tense"
+   ],
+   "examples": [
+    {
+     "ja": "この部屋はあまり広くないです。",
+     "en": "This room isn't very big.",
+     "zh": "这个房间不太大。"
+    },
+    {
+     "ja": "きのうのテストは難しかったです。",
+     "en": "Yesterday's test was difficult.",
+     "zh": "昨天的考试很难。"
+    },
+    {
+     "ja": "先週見た映画はおもしろくなかったです。",
+     "en": "The movie I saw last week wasn't interesting.",
+     "zh": "上周看的电影不好看。"
+    }
+   ]
+  },
+  {
+   "id": "g027",
+   "srcId": "ku-naru-ni-naru",
+   "pattern": "〜くなる / 〜になる",
+   "reading": "",
+   "romaji": "ku naru / ni naru",
+   "formation": "i-Adj-ku + なる / na-Adj + になる / Noun + になる",
+   "meaning_zh": "变得/变成",
+   "meaning_en": "become; get; turn",
+   "notes_zh": "变得、变成或转为某状态",
+   "tags": [
+    "change"
+   ],
+   "examples": [
+    {
+     "ja": "あたたかくなりましたね。",
+     "en": "It's gotten warmer, hasn't it?",
+     "zh": "变暖和了啊。"
+    },
+    {
+     "ja": "部屋がきれいになりました。",
+     "en": "The room has become clean.",
+     "zh": "房间变干净了。"
+    },
+    {
+     "ja": "兄は来年、医者になります。",
+     "en": "My older brother will become a doctor next year.",
+     "zh": "明年哥哥会成为医生。"
+    }
+   ]
+  },
+  {
+   "id": "g028",
+   "srcId": "kurai-gurai",
+   "pattern": "〜くらい / 〜ぐらい（approximately）",
+   "reading": "",
+   "romaji": "kurai / gurai",
+   "formation": "Noun + くらい / Noun + ぐらい",
+   "meaning_zh": "大约/左右",
+   "meaning_en": "about; approximately (an amount or length of time)",
+   "notes_zh": "约；大概（数量或时间）",
+   "tags": [
+    "quantity",
+    "degree"
+   ],
+   "examples": [
+    {
+     "ja": "駅まで歩いて10分ぐらいです。",
+     "en": "It's about a ten-minute walk to the station.",
+     "zh": "走到车站大约要走10分钟。"
+    },
+    {
+     "ja": "毎日2時間くらい勉強します。",
+     "en": "I study for about two hours every day.",
+     "zh": "我每天大概花两小时学习。"
+    },
+    {
+     "ja": "このかばんは5000円ぐらいでした。",
+     "en": "This bag was about 5,000 yen.",
+     "zh": "这个包大概5000日元。"
+    }
+   ]
+  },
+  {
+   "id": "g029",
+   "srcId": "kute-de",
+   "pattern": "〜くて / 〜で",
+   "reading": "",
+   "romaji": "kute / de",
+   "formation": "i-Adj-ku + て / na-Adj + で / Noun + で",
+   "meaning_zh": "并且/因为",
+   "meaning_en": "and (linking adjectives or nouns)",
+   "notes_zh": "连接形容词或名词",
+   "tags": [
+    "addition",
+    "conjugation"
+   ],
+   "examples": [
+    {
+     "ja": "この店は安くておいしいです。",
+     "en": "This restaurant is cheap and good.",
+     "zh": "这家店便宜又好吃。"
+    },
+    {
+     "ja": "私の町は静かできれいです。",
+     "en": "My town is quiet and clean.",
+     "zh": "我的小镇安静漂亮。"
+    },
+    {
+     "ja": "兄は大学生で、妹は高校生です。",
+     "en": "My older brother is a university student, and my younger sister is a high school student.",
+     "zh": "哥哥是大学生，妹妹是高中生。"
+    }
+   ]
+  },
+  {
+   "id": "g030",
+   "srcId": "mada-te-inai",
+   "pattern": "まだ〜ていない",
+   "reading": "",
+   "romaji": "mada ... te inai",
+   "formation": "まだ + Verb-te + いない / まだ + Verb-te + いません",
+   "meaning_zh": "还未做",
+   "meaning_en": "not yet (have done)",
+   "notes_zh": "尚未完成",
+   "tags": [
+    "negation",
+    "completion"
+   ],
+   "examples": [
+    {
+     "ja": "まだ昼ご飯を食べていません。",
+     "en": "I haven't eaten lunch yet.",
+     "zh": "我还未来得及吃午饭。"
+    },
+    {
+     "ja": "「宿題はもうしましたか。」「いいえ、まだしていません。」",
+     "en": "\"Have you done your homework yet?\" \"No, not yet.\"",
+     "zh": "作业做完了吗？还没做呢。"
+    },
+    {
+     "ja": "電車はまだ来ていません。",
+     "en": "The train hasn't come yet.",
+     "zh": "电车还没有来呢。"
+    }
+   ]
+  },
+  {
+   "id": "g031",
+   "srcId": "made",
+   "pattern": "〜まで（until）",
+   "reading": "",
+   "romaji": "made",
+   "formation": "Noun + まで",
+   "meaning_zh": "直到",
+   "meaning_en": "until; up to; as far as",
+   "notes_zh": "直到；直至",
+   "tags": [
+    "particle",
+    "time",
+    "range"
+   ],
+   "examples": [
+    {
+     "ja": "昼休みは1時までです。",
+     "en": "Lunch break is until one o'clock.",
+     "zh": "午休到一点钟结束。"
+    },
+    {
+     "ja": "駅までいっしょに行きましょう。",
+     "en": "Let's go together as far as the station.",
+     "zh": "一起去车站吧。"
+    },
+    {
+     "ja": "きのうは夜11時まで勉強しました。",
+     "en": "Yesterday I studied until 11 p.m.",
+     "zh": "昨天我学到夜里十一点才休息。"
+    }
+   ]
+  },
+  {
+   "id": "g032",
+   "srcId": "mae-ni",
+   "pattern": "〜前に",
+   "reading": "〜まえに",
+   "romaji": "mae ni",
+   "formation": "Verb-dict + 前に / Noun + の + 前に",
+   "meaning_zh": "在...之前",
+   "meaning_en": "before (doing); before (an event); ago",
+   "notes_zh": "在做某事之前；某个事件之前；多久以前",
+   "tags": [
+    "time",
+    "sequence"
+   ],
+   "examples": [
+    {
+     "ja": "寝る前に歯をみがきます。",
+     "en": "I brush my teeth before going to bed.",
+     "zh": "睡觉前要刷牙。"
+    },
+    {
+     "ja": "授業の前にコーヒーを飲みます。",
+     "en": "I drink coffee before class.",
+     "zh": "上课前我喜欢喝杯咖啡。"
+    },
+    {
+     "ja": "3年前に日本へ来ました。",
+     "en": "I came to Japan three years ago.",
+     "zh": "三年前我来到日本。"
+    }
+   ]
+  },
+  {
+   "id": "g033",
+   "srcId": "masen",
+   "pattern": "〜ません",
+   "reading": "",
+   "romaji": "masen",
+   "formation": "Verb-stem + ません",
+   "meaning_zh": "不",
+   "meaning_en": "do not; will not (polite negative)",
+   "notes_zh": "不做；不会（礼貌否定）",
+   "tags": [
+    "conjugation",
+    "negation",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "私はお酒を飲みません。",
+     "en": "I don't drink alcohol.",
+     "zh": "我不喝酒。"
+    },
+    {
+     "ja": "日曜日は学校へ行きません。",
+     "en": "I don't go to school on Sundays.",
+     "zh": "周日不去学校。"
+    },
+    {
+     "ja": "今晩はテレビを見ません。",
+     "en": "I won't watch TV tonight.",
+     "zh": "今晚不看电视。"
+    }
+   ]
+  },
+  {
+   "id": "g034",
+   "srcId": "masen-deshita",
+   "pattern": "〜ませんでした",
+   "reading": "",
+   "romaji": "masen deshita",
+   "formation": "Verb-stem + ませんでした",
+   "meaning_zh": "没有",
+   "meaning_en": "did not (polite past negative)",
+   "notes_zh": "没有做（礼貌过去否定）",
+   "tags": [
+    "conjugation",
+    "tense",
+    "negation"
+   ],
+   "examples": [
+    {
+     "ja": "けさは朝ご飯を食べませんでした。",
+     "en": "I didn't eat breakfast this morning.",
+     "zh": "今天早上没吃早餐。"
+    },
+    {
+     "ja": "週末は宿題をしませんでした。",
+     "en": "I didn't do my homework over the weekend.",
+     "zh": "周末没做作业。"
+    },
+    {
+     "ja": "きのうは雨でしたから、出かけませんでした。",
+     "en": "It rained yesterday, so I didn't go out.",
+     "zh": "因为昨天下雨了，所以没出去。"
+    }
+   ]
+  },
+  {
+   "id": "g035",
+   "srcId": "masen-ka",
+   "pattern": "〜ませんか",
+   "reading": "",
+   "romaji": "masen ka",
+   "formation": "Verb-stem + ませんか",
+   "meaning_zh": "不吗",
+   "meaning_en": "won't you ...?; would you like to ...? (polite invitation)",
+   "notes_zh": "你不...吗？；你想不想...？（礼貌邀请）",
+   "tags": [
+    "invitation"
+   ],
+   "examples": [
+    {
+     "ja": "いっしょに昼ご飯を食べませんか。",
+     "en": "Would you like to have lunch together?",
+     "zh": "一起吃午饭怎么样。"
+    },
+    {
+     "ja": "日曜日にテニスをしませんか。",
+     "en": "Would you like to play tennis on Sunday?",
+     "zh": "周日打网球怎么样。"
+    },
+    {
+     "ja": "明日、公園を散歩しませんか。",
+     "en": "How about a walk in the park tomorrow?",
+     "zh": "明天去公园散步怎么样。"
+    }
+   ]
+  },
+  {
+   "id": "g036",
+   "srcId": "mashita",
+   "pattern": "〜ました",
+   "reading": "",
+   "romaji": "mashita",
+   "formation": "Verb-stem + ました",
+   "meaning_zh": "",
+   "meaning_en": "did (polite past)",
+   "notes_zh": "",
+   "tags": [
+    "conjugation",
+    "tense",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "きのう、友達に会いました。",
+     "en": "I met a friend yesterday.",
+     "zh": "昨天见到了朋友。"
+    },
+    {
+     "ja": "先週、新しいくつを買いました。",
+     "en": "I bought new shoes last week.",
+     "zh": "上周买了双新鞋。"
+    },
+    {
+     "ja": "けさ、6時に起きました。",
+     "en": "I got up at six this morning.",
+     "zh": "今天早上六点起床了。"
+    }
+   ]
+  },
+  {
+   "id": "g037",
+   "srcId": "mashou",
+   "pattern": "〜ましょう",
+   "reading": "",
+   "romaji": "mashou",
+   "formation": "Verb-stem + ましょう",
+   "meaning_zh": "",
+   "meaning_en": "let's (do)",
+   "notes_zh": "",
+   "tags": [
+    "invitation",
+    "suggestion"
+   ],
+   "examples": [
+    {
+     "ja": "いっしょに行きましょう。",
+     "en": "Let's go together.",
+     "zh": "一起去吧。"
+    },
+    {
+     "ja": "少し休みましょう。",
+     "en": "Let's take a short break.",
+     "zh": "休息一下吧。"
+    },
+    {
+     "ja": "駅の前で会いましょう。",
+     "en": "Let's meet in front of the station.",
+     "zh": "在车站前面见面吧。"
+    }
+   ]
+  },
+  {
+   "id": "g038",
+   "srcId": "mashou-ka",
+   "pattern": "〜ましょうか",
+   "reading": "",
+   "romaji": "mashou ka",
+   "formation": "Verb-stem + ましょうか",
+   "meaning_zh": "",
+   "meaning_en": "shall I ...?; shall we ...?",
+   "notes_zh": "",
+   "tags": [
+    "suggestion",
+    "invitation"
+   ],
+   "examples": [
+    {
+     "ja": "窓を開けましょうか。",
+     "en": "Shall I open the window?",
+     "zh": "开窗好吗？"
+    },
+    {
+     "ja": "荷物を持ちましょうか。",
+     "en": "Shall I carry your bags?",
+     "zh": "我们拿东西吧。"
+    },
+    {
+     "ja": "何時に会いましょうか。",
+     "en": "What time shall we meet?",
+     "zh": "几点见面呢。"
+    }
+   ]
+  },
+  {
+   "id": "g039",
+   "srcId": "masu",
+   "pattern": "〜ます",
+   "reading": "",
+   "romaji": "masu",
+   "formation": "Verb-stem + ます",
+   "meaning_zh": "",
+   "meaning_en": "polite non-past verb ending (do; will do)",
+   "notes_zh": "",
+   "tags": [
+    "conjugation",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "毎朝コーヒーを飲みます。",
+     "en": "I drink coffee every morning.",
+     "zh": "我每天早上喝咖啡。"
+    },
+    {
+     "ja": "明日、京都へ行きます。",
+     "en": "I'm going to Kyoto tomorrow.",
+     "zh": "明天去京都。"
+    },
+    {
+     "ja": "弟は毎晩9時に寝ます。",
+     "en": "My younger brother goes to bed at nine every night.",
+     "zh": "弟弟每晚九点睡觉。"
+    }
+   ]
+  },
+  {
+   "id": "g040",
+   "srcId": "mo",
+   "pattern": "〜も",
+   "reading": "",
+   "romaji": "mo",
+   "formation": "Noun + も",
+   "meaning_zh": "",
+   "meaning_en": "also; too; (with a negative) not ... either; neither ... nor",
+   "notes_zh": "",
+   "tags": [
+    "particle",
+    "addition"
+   ],
+   "examples": [
+    {
+     "ja": "私も学生です。",
+     "en": "I'm a student too.",
+     "zh": "我也是一名学生。"
+    },
+    {
+     "ja": "兄はサッカーも好きです。",
+     "en": "My older brother likes soccer too.",
+     "zh": "哥哥也喜欢足球。"
+    },
+    {
+     "ja": "肉も魚も食べません。",
+     "en": "I eat neither meat nor fish.",
+     "zh": "我不吃肉也不吃鱼。"
+    }
+   ]
+  },
+  {
+   "id": "g041",
+   "srcId": "mou-ta",
+   "pattern": "もう〜た",
+   "reading": "",
+   "romaji": "mou ... ta",
+   "formation": "もう + Verb-ta / もう + Verb-stem + ました",
+   "meaning_zh": "已经",
+   "meaning_en": "already (have done); (in questions) yet",
+   "notes_zh": "已经做了；疑问时，表示是否已经做了",
+   "tags": [
+    "completion",
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "「もう晩ご飯を食べましたか。」「はい、もう食べました。」",
+     "en": "\"Have you eaten dinner yet?\" \"Yes, I already have.\"",
+     "zh": "吃过晚饭了吗？已经吃了。"
+    },
+    {
+     "ja": "妹はもう寝ました。",
+     "en": "My younger sister has already gone to bed.",
+     "zh": "妹妹已经睡了。"
+    },
+    {
+     "ja": "映画はもう始まりましたよ。",
+     "en": "The movie has already started.",
+     "zh": "电影已经开始啦。"
+    }
+   ]
+  },
+  {
+   "id": "g042",
+   "srcId": "na-na-adjective",
+   "pattern": "〜な（na-adjective）",
+   "reading": "",
+   "romaji": "na (na-adjective)",
+   "formation": "na-Adj + な + Noun / na-Adj + です / na-Adj + ではありません / na-Adj + でした",
+   "meaning_zh": "な形容词",
+   "meaning_en": "na-adjectives: take な before a noun and です or だ at the end of a sentence",
+   "notes_zh": "在名词前加「な」，句末用「です」或「だ」",
+   "tags": [
+    "conjugation"
+   ],
+   "examples": [
+    {
+     "ja": "京都は有名な町です。",
+     "en": "Kyoto is a famous city.",
+     "zh": "京都是个有名的城镇。"
+    },
+    {
+     "ja": "きのうは暇でした。",
+     "en": "I was free yesterday.",
+     "zh": "昨天挺闲的。"
+    },
+    {
+     "ja": "この部屋はあまり静かではありません。",
+     "en": "This room isn't very quiet.",
+     "zh": "这个房间不太安静。"
+    }
+   ]
+  },
+  {
+   "id": "g043",
+   "srcId": "nagara",
+   "pattern": "〜ながら（while）",
+   "reading": "",
+   "romaji": "nagara",
+   "formation": "Verb-stem + ながら",
+   "meaning_zh": "一边...一边",
+   "meaning_en": "while (doing two actions at the same time)",
+   "notes_zh": "同时进行两件事情",
+   "tags": [
+    "simultaneity"
+   ],
+   "examples": [
+    {
+     "ja": "音楽を聞きながら勉強します。",
+     "en": "I study while listening to music.",
+     "zh": "我一边听音乐一边学习。"
+    },
+    {
+     "ja": "父はいつも新聞を読みながら朝ご飯を食べます。",
+     "en": "My father always eats breakfast while reading the newspaper.",
+     "zh": "爸爸总是边吃早饭边看报纸。"
+    },
+    {
+     "ja": "コーヒーを飲みながら話しましょう。",
+     "en": "Let's talk over coffee.",
+     "zh": "一边喝咖啡一边聊吧。"
+    }
+   ]
+  },
+  {
+   "id": "g044",
+   "srcId": "nai",
+   "pattern": "〜ない",
+   "reading": "",
+   "romaji": "nai",
+   "formation": "Verb-nai stem + ない",
+   "meaning_zh": "不",
+   "meaning_en": "do not; will not (plain negative of verbs)",
+   "notes_zh": "否定形式（动词原形）",
+   "tags": [
+    "conjugation",
+    "negation",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "今日は学校へ行かない。",
+     "en": "I'm not going to school today.",
+     "zh": "今天不去上学了。"
+    },
+    {
+     "ja": "兄は肉を食べない。",
+     "en": "My older brother doesn't eat meat.",
+     "zh": "哥哥不吃肉。"
+    },
+    {
+     "ja": "「コーヒー、飲む？」「ううん、飲まない。」",
+     "en": "\"Are you having coffee?\" \"No, I'm not.\"",
+     "zh": "“要喝咖啡吗？”“不，不想喝。”"
+    }
+   ]
+  },
+  {
+   "id": "g045",
+   "srcId": "naide-kudasai",
+   "pattern": "〜ないでください",
+   "reading": "",
+   "romaji": "naide kudasai",
+   "formation": "Verb-nai + でください",
+   "meaning_zh": "请不要",
+   "meaning_en": "please don't (do)",
+   "notes_zh": "请求对方不要做某事",
+   "tags": [
+    "request",
+    "prohibition"
+   ],
+   "examples": [
+    {
+     "ja": "教室で食べないでください。",
+     "en": "Please don't eat in the classroom.",
+     "zh": "教室里不要吃东西哦。"
+    },
+    {
+     "ja": "この部屋に入らないでください。",
+     "en": "Please don't go into this room.",
+     "zh": "请不要进这个房间。"
+    },
+    {
+     "ja": "心配しないでください。",
+     "en": "Please don't worry.",
+     "zh": "别担心。"
+    }
+   ]
+  },
+  {
+   "id": "g046",
+   "srcId": "nakereba-naranai-nakute-wa-ikenai",
+   "pattern": "〜なければならない / 〜なくてはいけない",
+   "reading": "",
+   "romaji": "nakereba naranai / nakute wa ikenai",
+   "formation": "Verb-nai stem + なければならない / Verb-nai stem + なくてはいけない",
+   "meaning_zh": "必须；不得不",
+   "meaning_en": "must; have to",
+   "notes_zh": "表示强制或义务",
+   "tags": [
+    "obligation"
+   ],
+   "examples": [
+    {
+     "ja": "明日は6時に起きなければなりません。",
+     "en": "I have to get up at six tomorrow.",
+     "zh": "明天必须六点起床。"
+    },
+    {
+     "ja": "今日は早く家に帰らなくてはいけません。",
+     "en": "I have to go home early today.",
+     "zh": "今天得早点回家了。"
+    },
+    {
+     "ja": "日本では、家に入る前にくつをぬがなければなりません。",
+     "en": "In Japan, you have to take off your shoes before going into a house.",
+     "zh": "日本的话，进门之前要先脱鞋哦。"
+    }
+   ]
+  },
+  {
+   "id": "g047",
+   "srcId": "nakute-mo-ii",
+   "pattern": "〜なくてもいい",
+   "reading": "",
+   "romaji": "nakute mo ii",
+   "formation": "Verb-nai stem + なくてもいい",
+   "meaning_zh": "不必；不需要",
+   "meaning_en": "don't have to; need not",
+   "notes_zh": "表示无需做某事",
+   "tags": [
+    "necessity",
+    "permission"
+   ],
+   "examples": [
+    {
+     "ja": "明日は学校へ来なくてもいいです。",
+     "en": "You don't have to come to school tomorrow.",
+     "zh": "明天不用来学校了。"
+    },
+    {
+     "ja": "名前は書かなくてもいいです。",
+     "en": "You don't need to write your name.",
+     "zh": "名字可以不写呢。"
+    },
+    {
+     "ja": "今日は料理をしなくてもいいですよ。",
+     "en": "You don't have to cook today.",
+     "zh": "今天不用做饭啦。"
+    }
+   ]
+  },
+  {
+   "id": "g048",
+   "srcId": "nani-ka-dare-ka-doko-ka",
+   "pattern": "何か / 誰か / どこか",
+   "reading": "なにか / だれか / どこか",
+   "romaji": "nani ka / dare ka / doko ka",
+   "formation": "Question word + か",
+   "meaning_zh": "某个事物；某个人；某个地方",
+   "meaning_en": "something; someone; somewhere",
+   "notes_zh": "用于表达不确定的某物、人或地点",
+   "tags": [
+    "question"
+   ],
+   "examples": [
+    {
+     "ja": "何か飲みますか。",
+     "en": "Would you like something to drink?",
+     "zh": "你想喝点什么？"
+    },
+    {
+     "ja": "だれか来ましたよ。",
+     "en": "Someone's here.",
+     "zh": "有人来了哦。"
+    },
+    {
+     "ja": "夏休みにどこかへ行きましたか。",
+     "en": "Did you go anywhere during summer vacation?",
+     "zh": "暑假的时候去什么地方玩了？"
+    }
+   ]
+  },
+  {
+   "id": "g049",
+   "srcId": "nani-mo-nai-dare-mo-nai",
+   "pattern": "何も〜ない / 誰も〜ない",
+   "reading": "なにも〜ない / だれも〜ない",
+   "romaji": "nani mo ... nai / dare mo ... nai",
+   "formation": "何も + Verb-nai / 誰も + Verb-nai",
+   "meaning_zh": "没有任何；没有人；不任何",
+   "meaning_en": "nothing; nobody; not anything; not anyone",
+   "notes_zh": "表示否定一切",
+   "tags": [
+    "negation"
+   ],
+   "examples": [
+    {
+     "ja": "けさは何も食べませんでした。",
+     "en": "I didn't eat anything this morning.",
+     "zh": "今天早上什么都没吃。"
+    },
+    {
+     "ja": "教室にはだれもいません。",
+     "en": "There's nobody in the classroom.",
+     "zh": "教室里一个人也没有。"
+    },
+    {
+     "ja": "冷蔵庫の中には何もありません。",
+     "en": "There's nothing in the fridge.",
+     "zh": "冰箱里什么都没有。"
+    }
+   ]
+  },
+  {
+   "id": "g050",
+   "srcId": "ne",
+   "pattern": "〜ね",
+   "reading": "",
+   "romaji": "ne",
+   "formation": "Sentence + ね",
+   "meaning_zh": "不是吗？对吧？",
+   "meaning_en": "isn't it?; right? (seeking agreement or sharing a feeling)",
+   "notes_zh": "寻求认同或分享感受",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "今日は暑いですね。",
+     "en": "It's hot today, isn't it?",
+     "zh": "今天真热啊。"
+    },
+    {
+     "ja": "このケーキ、おいしいですね。",
+     "en": "This cake is delicious, isn't it?",
+     "zh": "这个蛋糕真好吃啊。"
+    },
+    {
+     "ja": "明日のテストは10時からですね。",
+     "en": "Tomorrow's test starts at ten, right?",
+     "zh": "明天的测试是从十点开始的吧。"
+    }
+   ]
+  },
+  {
+   "id": "g051",
+   "srcId": "ni-destination",
+   "pattern": "〜に（destination）",
+   "reading": "",
+   "romaji": "ni (destination)",
+   "formation": "Noun + に + 行く / 来る / 帰る",
+   "meaning_zh": "",
+   "meaning_en": "to; into (the destination of movement)",
+   "notes_zh": "",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "毎日バスで学校に行きます。",
+     "en": "I go to school by bus every day.",
+     "zh": "我每天乘公交车去学校。"
+    },
+    {
+     "ja": "夜10時に家に帰りました。",
+     "en": "I got home at 10 p.m.",
+     "zh": "晚上十点回到家。"
+    },
+    {
+     "ja": "来月、姉が日本に来ます。",
+     "en": "My older sister is coming to Japan next month.",
+     "zh": "下个月，姐姐要来日本了。"
+    }
+   ]
+  },
+  {
+   "id": "g052",
+   "srcId": "ni-frequency",
+   "pattern": "〜に（frequency）",
+   "reading": "",
+   "romaji": "ni (frequency)",
+   "formation": "Noun + に + Noun",
+   "meaning_zh": "",
+   "meaning_en": "per; in (how many times within a period)",
+   "notes_zh": "",
+   "tags": [
+    "particle",
+    "quantity"
+   ],
+   "examples": [
+    {
+     "ja": "一週間に二回、プールで泳ぎます。",
+     "en": "I swim in the pool twice a week.",
+     "zh": "一周去两次游泳池游泳。"
+    },
+    {
+     "ja": "母は一日に二回、犬の散歩をします。",
+     "en": "My mother walks the dog twice a day.",
+     "zh": "妈妈一天走两次狗。"
+    },
+    {
+     "ja": "一年に一度、家族で旅行します。",
+     "en": "Once a year, my family goes on a trip.",
+     "zh": "一年出去旅行一次。"
+    }
+   ]
+  },
+  {
+   "id": "g053",
+   "srcId": "ni-iku",
+   "pattern": "〜に行く",
+   "reading": "〜にいく",
+   "romaji": "ni iku",
+   "formation": "Verb-stem + に行く / Noun + に行く",
+   "meaning_zh": "",
+   "meaning_en": "go (somewhere) to do",
+   "notes_zh": "",
+   "tags": [
+    "purpose"
+   ],
+   "examples": [
+    {
+     "ja": "デパートへ服を買いに行きます。",
+     "en": "I'm going to the department store to buy clothes.",
+     "zh": "我去百货公司买衣服。"
+    },
+    {
+     "ja": "週末、海へ泳ぎに行きました。",
+     "en": "I went to the beach to swim on the weekend.",
+     "zh": "周末去了海边游泳。"
+    },
+    {
+     "ja": "友達がうちへ遊びに来ました。",
+     "en": "A friend came over to my place to hang out.",
+     "zh": "朋友来我家玩。"
+    }
+   ]
+  },
+  {
+   "id": "g054",
+   "srcId": "ni-indirect-object",
+   "pattern": "〜に（indirect object）",
+   "reading": "",
+   "romaji": "ni (indirect object)",
+   "formation": "Noun + に",
+   "meaning_zh": "",
+   "meaning_en": "to (the person who receives or is the target of an action)",
+   "notes_zh": "",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "母に手紙を書きます。",
+     "en": "I'm going to write a letter to my mother.",
+     "zh": "给妈妈写信。"
+    },
+    {
+     "ja": "妹に本を貸しました。",
+     "en": "I lent a book to my younger sister.",
+     "zh": "我把书借给妹妹了。"
+    },
+    {
+     "ja": "友達に電話をかけました。",
+     "en": "I called my friend.",
+     "zh": "我给朋友打了电话。"
+    }
+   ]
+  },
+  {
+   "id": "g055",
+   "srcId": "ni-location",
+   "pattern": "〜に（place of existence）",
+   "reading": "",
+   "romaji": "ni (location)",
+   "formation": "Noun + に + ある / いる",
+   "meaning_zh": "",
+   "meaning_en": "in; at; on (where someone or something is)",
+   "notes_zh": "",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "机の上に辞書があります。",
+     "en": "There is a dictionary on the desk.",
+     "zh": "桌子上有一本字典。"
+    },
+    {
+     "ja": "姉は東京に住んでいます。",
+     "en": "My older sister lives in Tokyo.",
+     "zh": "姐姐住在东京。"
+    },
+    {
+     "ja": "猫は今どこにいますか。",
+     "en": "Where is the cat now?",
+     "zh": "现在猫在哪里？"
+    }
+   ]
+  },
+  {
+   "id": "g056",
+   "srcId": "ni-suru",
+   "pattern": "〜にする（decide）",
+   "reading": "",
+   "romaji": "ni suru",
+   "formation": "Noun + にする",
+   "meaning_zh": "决定",
+   "meaning_en": "decide on; choose; I'll have",
+   "notes_zh": "决定某事；选择；我来定",
+   "tags": [
+    "decision"
+   ],
+   "examples": [
+    {
+     "ja": "私はカレーにします。",
+     "en": "I'll have the curry.",
+     "zh": "我要吃咖喱。"
+    },
+    {
+     "ja": "飲み物は何にしますか。",
+     "en": "What would you like to drink?",
+     "zh": "喝什么？"
+    },
+    {
+     "ja": "旅行は来月にしましょう。",
+     "en": "Let's plan the trip for next month.",
+     "zh": "我们下个月去旅行吧。"
+    }
+   ]
+  },
+  {
+   "id": "g057",
+   "srcId": "ni-time",
+   "pattern": "〜に（time）",
+   "reading": "",
+   "romaji": "ni (time)",
+   "formation": "Noun + に",
+   "meaning_zh": "时间",
+   "meaning_en": "at; on; in (a specific point in time)",
+   "notes_zh": "在...时候；在...时；在特定的时间点",
+   "tags": [
+    "particle",
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "毎朝7時に起きます。",
+     "en": "I get up at seven every morning.",
+     "zh": "每天早上七点起床。"
+    },
+    {
+     "ja": "日曜日に友達と会います。",
+     "en": "I'm meeting a friend on Sunday.",
+     "zh": "周日会和朋友见面。"
+    },
+    {
+     "ja": "8月に国へ帰ります。",
+     "en": "I'm going back to my country in August.",
+     "zh": "八月我会回祖国。"
+    }
+   ]
+  },
+  {
+   "id": "g058",
+   "srcId": "no",
+   "pattern": "〜の（possessive）",
+   "reading": "",
+   "romaji": "no",
+   "formation": "Noun + の + Noun",
+   "meaning_zh": "所属",
+   "meaning_en": "'s; of (possession, belonging or description)",
+   "notes_zh": "的（表示所有格或属性）",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "これは私のかさです。",
+     "en": "This is my umbrella.",
+     "zh": "这是我的伞。"
+    },
+    {
+     "ja": "日本語の先生はとてもやさしいです。",
+     "en": "The Japanese teacher is very kind.",
+     "zh": "日本语老师很温柔。"
+    },
+    {
+     "ja": "駅の近くに新しい店があります。",
+     "en": "There is a new shop near the station.",
+     "zh": "车站附近新开了一家店。"
+    }
+   ]
+  },
+  {
+   "id": "g059",
+   "srcId": "no-hou-ga-yori",
+   "pattern": "〜の方が〜より",
+   "reading": "〜のほうが〜より",
+   "romaji": "no hou ga ... yori",
+   "formation": "Noun + の方が + Noun + より",
+   "meaning_zh": "X比Y更",
+   "meaning_en": "X is more ... than Y",
+   "notes_zh": "X比Y更加...",
+   "tags": [
+    "comparison"
+   ],
+   "examples": [
+    {
+     "ja": "犬の方が猫より好きです。",
+     "en": "I like dogs more than cats.",
+     "zh": "比起猫，我更喜欢狗。"
+    },
+    {
+     "ja": "東京の方が大阪より人が多いです。",
+     "en": "Tokyo has more people than Osaka.",
+     "zh": "东京比大阪人多。"
+    },
+    {
+     "ja": "夏より冬の方が好きです。",
+     "en": "I like winter better than summer.",
+     "zh": "比起夏天，我更喜欢冬天。"
+    }
+   ]
+  },
+  {
+   "id": "g060",
+   "srcId": "no-naka-de-ga-ichiban",
+   "pattern": "〜の中で〜が一番",
+   "reading": "〜のなかで〜がいちばん",
+   "romaji": "no naka de ... ga ichiban",
+   "formation": "Noun + の中で + Noun + が一番",
+   "meaning_zh": "在...中最",
+   "meaning_en": "... is the most ... among/of",
+   "notes_zh": "在...中，最...的是",
+   "tags": [
+    "comparison",
+    "range"
+   ],
+   "examples": [
+    {
+     "ja": "果物の中でりんごが一番好きです。",
+     "en": "Of all fruits, I like apples the most.",
+     "zh": "在水果中，我最喜欢苹果。"
+    },
+    {
+     "ja": "クラスの中でだれが一番背が高いですか。",
+     "en": "Who is the tallest in the class?",
+     "zh": "班里谁最高？"
+    },
+    {
+     "ja": "家族の中で父が一番早く起きます。",
+     "en": "In my family, my father gets up the earliest.",
+     "zh": "在家里爸爸起得最早。"
+    }
+   ]
+  },
+  {
+   "id": "g061",
+   "srcId": "o",
+   "pattern": "〜を",
+   "reading": "",
+   "romaji": "o",
+   "formation": "Noun + を",
+   "meaning_zh": "",
+   "meaning_en": "marks the direct object of a verb; marks a place moved through or left",
+   "notes_zh": "",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "毎朝パンを食べます。",
+     "en": "I eat bread every morning.",
+     "zh": "每天早上我都吃面包。"
+    },
+    {
+     "ja": "姉は新しいかばんを買いました。",
+     "en": "My older sister bought a new bag.",
+     "zh": "姐姐买了一个新包。"
+    },
+    {
+     "ja": "公園を散歩しました。",
+     "en": "I took a walk in the park.",
+     "zh": "我去公园散步了。"
+    }
+   ]
+  },
+  {
+   "id": "g062",
+   "srcId": "o-kudasai",
+   "pattern": "〜をください",
+   "reading": "",
+   "romaji": "o kudasai",
+   "formation": "Noun + をください",
+   "meaning_zh": "",
+   "meaning_en": "please give me (something); I'll have",
+   "notes_zh": "",
+   "tags": [
+    "request"
+   ],
+   "examples": [
+    {
+     "ja": "すみません、水をください。",
+     "en": "Excuse me, could I have some water?",
+     "zh": "对不起，请给我水。"
+    },
+    {
+     "ja": "このりんごを三つください。",
+     "en": "I'll take three of these apples, please.",
+     "zh": "请给我三个苹果。"
+    },
+    {
+     "ja": "メニューをください。",
+     "en": "Could I have the menu, please?",
+     "zh": "菜单可以给我看看吗？"
+    }
+   ]
+  },
+  {
+   "id": "g063",
+   "srcId": "ta",
+   "pattern": "〜た",
+   "reading": "",
+   "romaji": "ta",
+   "formation": "Verb-ta",
+   "meaning_zh": "",
+   "meaning_en": "did (plain past of verbs)",
+   "notes_zh": "",
+   "tags": [
+    "conjugation",
+    "tense",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "週末は家で映画を見た。",
+     "en": "I watched a movie at home over the weekend.",
+     "zh": "周末我在家看了电影。"
+    },
+    {
+     "ja": "駅で先生に会った。",
+     "en": "I ran into my teacher at the station.",
+     "zh": "在车站遇到了老师。"
+    },
+    {
+     "ja": "「昼ご飯、食べた？」「うん、もう食べた。」",
+     "en": "\"Did you eat lunch?\" \"Yeah, I already ate.\"",
+     "zh": "你吃过午饭了吗？吃了，我已经吃过了。"
+    }
+   ]
+  },
+  {
+   "id": "g064",
+   "srcId": "ta-koto-ga-aru",
+   "pattern": "〜たことがある",
+   "reading": "",
+   "romaji": "ta koto ga aru",
+   "formation": "Verb-ta + ことがある",
+   "meaning_zh": "",
+   "meaning_en": "have (ever) done; have the experience of doing",
+   "notes_zh": "",
+   "tags": [
+    "experience"
+   ],
+   "examples": [
+    {
+     "ja": "富士山に登ったことがあります。",
+     "en": "I have climbed Mt. Fuji.",
+     "zh": "我曾经爬过富士山。"
+    },
+    {
+     "ja": "日本の映画を見たことがありますか。",
+     "en": "Have you ever seen a Japanese movie?",
+     "zh": "您看过日本的电影吗？"
+    },
+    {
+     "ja": "私は馬に乗ったことがありません。",
+     "en": "I have never ridden a horse.",
+     "zh": "我没有骑过马。"
+    }
+   ]
+  },
+  {
+   "id": "g065",
+   "srcId": "tai",
+   "pattern": "〜たい",
+   "reading": "",
+   "romaji": "tai",
+   "formation": "Verb-stem + たい",
+   "meaning_zh": "",
+   "meaning_en": "want to (do)",
+   "notes_zh": "",
+   "tags": [
+    "desire"
+   ],
+   "examples": [
+    {
+     "ja": "夏休みに沖縄へ行きたいです。",
+     "en": "I want to go to Okinawa during summer vacation.",
+     "zh": "暑假想去冲绳"
+    },
+    {
+     "ja": "冷たい水が飲みたいです。",
+     "en": "I want to drink some cold water.",
+     "zh": "想喝点冷水"
+    },
+    {
+     "ja": "何が食べたいですか。",
+     "en": "What do you want to eat?",
+     "zh": "你想吃什么呢"
+    }
+   ]
+  },
+  {
+   "id": "g066",
+   "srcId": "tari-tari-suru",
+   "pattern": "〜たり〜たりする",
+   "reading": "",
+   "romaji": "tari ... tari suru",
+   "formation": "Verb-ta + り + Verb-ta + りする",
+   "meaning_zh": "像A和B那样做",
+   "meaning_en": "do things like A and B; sometimes A, sometimes B",
+   "notes_zh": "像A或B一样做；有时做A，有时做B",
+   "tags": [
+    "example"
+   ],
+   "examples": [
+    {
+     "ja": "日曜日はそうじをしたり、洗濯をしたりします。",
+     "en": "On Sundays I do things like cleaning and laundry.",
+     "zh": "周日会打扫卫生或洗衣服"
+    },
+    {
+     "ja": "休みの日は本を読んだり、音楽を聞いたりします。",
+     "en": "On my days off I read books, listen to music and so on.",
+     "zh": "休息的时候我会读书或者听音乐"
+    },
+    {
+     "ja": "夏休みは海で泳いだり、山に登ったりしました。",
+     "en": "During summer vacation I swam in the sea, climbed mountains and so on.",
+     "zh": "暑假在海边游泳，还爬了山"
+    }
+   ]
+  },
+  {
+   "id": "g067",
+   "srcId": "te",
+   "pattern": "〜て",
+   "reading": "",
+   "romaji": "te",
+   "formation": "Verb-te + Sentence",
+   "meaning_zh": "and;然后（按顺序连接动作）",
+   "meaning_en": "and; and then (linking actions in order)",
+   "notes_zh": "并；接着（按顺序连接动作）",
+   "tags": [
+    "sequence"
+   ],
+   "examples": [
+    {
+     "ja": "朝起きて、顔を洗います。",
+     "en": "I get up in the morning and wash my face.",
+     "zh": "早上起床洗脸"
+    },
+    {
+     "ja": "デパートへ行って、セーターを買いました。",
+     "en": "I went to the department store and bought a sweater.",
+     "zh": "去百货店买了件毛衣"
+    },
+    {
+     "ja": "家に帰って、晩ご飯を食べて、寝ました。",
+     "en": "I went home, ate dinner and went to bed.",
+     "zh": "回到家，吃了晚饭，然后睡觉了。"
+    }
+   ]
+  },
+  {
+   "id": "g068",
+   "srcId": "te-iru",
+   "pattern": "〜ている",
+   "reading": "",
+   "romaji": "te iru",
+   "formation": "Verb-te + いる",
+   "meaning_zh": "正在做",
+   "meaning_en": "be doing (ongoing action); be in a state (result of a change); do regularly",
+   "notes_zh": "正在进行的动作；处于某种状态（变化的结果）；定期做某事",
+   "tags": [
+    "state"
+   ],
+   "examples": [
+    {
+     "ja": "弟は今、部屋でゲームをしています。",
+     "en": "My younger brother is playing a game in his room now.",
+     "zh": "弟弟现在在房间里玩游戏呢。"
+    },
+    {
+     "ja": "姉は結婚しています。",
+     "en": "My older sister is married.",
+     "zh": "姐姐已经结婚了。"
+    },
+    {
+     "ja": "窓が開いています。",
+     "en": "The window is open.",
+     "zh": "窗户开着呢。"
+    }
+   ]
+  },
+  {
+   "id": "g069",
+   "srcId": "te-kara",
+   "pattern": "〜てから",
+   "reading": "",
+   "romaji": "te kara",
+   "formation": "Verb-te + から",
+   "meaning_zh": "在做了之后",
+   "meaning_en": "after doing; (do A) and then (B); since",
+   "notes_zh": "先做A再做B；自从",
+   "tags": [
+    "sequence",
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "手を洗ってから、ご飯を食べましょう。",
+     "en": "Let's wash our hands and then eat.",
+     "zh": "把手洗一洗，再吃饭吧。"
+    },
+    {
+     "ja": "宿題をしてから、テレビを見ます。",
+     "en": "I'll watch TV after I do my homework.",
+     "zh": "先做作业，然后再看电视。"
+    },
+    {
+     "ja": "日本に来てから、毎日日本語を勉強しています。",
+     "en": "Since coming to Japan, I've been studying Japanese every day.",
+     "zh": "自从来了日本后，每天都在学日语。"
+    }
+   ]
+  },
+  {
+   "id": "g070",
+   "srcId": "te-kudasai",
+   "pattern": "〜てください",
+   "reading": "",
+   "romaji": "te kudasai",
+   "formation": "Verb-te + ください",
+   "meaning_zh": "请（去做）",
+   "meaning_en": "please (do)",
+   "notes_zh": "请做",
+   "tags": [
+    "request",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "もう少しゆっくり話してください。",
+     "en": "Please speak a little more slowly.",
+     "zh": "说话慢一点，好吗？"
+    },
+    {
+     "ja": "ここでくつをぬいでください。",
+     "en": "Please take off your shoes here.",
+     "zh": "请在这里脱鞋。"
+    },
+    {
+     "ja": "すみません、駅までの道を教えてください。",
+     "en": "Excuse me, could you tell me the way to the station?",
+     "zh": "不好意思，请告诉我去车站的路怎么走。"
+    }
+   ]
+  },
+  {
+   "id": "g071",
+   "srcId": "te-mo-ii",
+   "pattern": "〜てもいい",
+   "reading": "",
+   "romaji": "te mo ii",
+   "formation": "Verb-te + もいい",
+   "meaning_zh": "可以",
+   "meaning_en": "may; it's okay to",
+   "notes_zh": "可以～也可以",
+   "tags": [
+    "permission"
+   ],
+   "examples": [
+    {
+     "ja": "この辞書を使ってもいいですか。",
+     "en": "May I use this dictionary?",
+     "zh": "可以用这个字典吗？"
+    },
+    {
+     "ja": "今日は早く帰ってもいいです。",
+     "en": "You may go home early today.",
+     "zh": "今天早点回家也可以吧。"
+    },
+    {
+     "ja": "ここにすわってもいいですか。",
+     "en": "Is it all right if I sit here?",
+     "zh": "可以坐这里吗？"
+    }
+   ]
+  },
+  {
+   "id": "g072",
+   "srcId": "te-wa-ikenai",
+   "pattern": "〜てはいけない",
+   "reading": "",
+   "romaji": "te wa ikenai",
+   "formation": "Verb-te + はいけない",
+   "meaning_zh": "必须不",
+   "meaning_en": "must not; may not",
+   "notes_zh": "必须不要～",
+   "tags": [
+    "prohibition"
+   ],
+   "examples": [
+    {
+     "ja": "図書館で大きい声で話してはいけません。",
+     "en": "You must not talk loudly in the library.",
+     "zh": "图书馆里不要大声说话哦。"
+    },
+    {
+     "ja": "子どもはこの川で泳いではいけません。",
+     "en": "Children must not swim in this river.",
+     "zh": "孩子们不要在这条河里游泳。"
+    },
+    {
+     "ja": "ここでたばこを吸ってはいけません。",
+     "en": "You must not smoke here.",
+     "zh": "这里不可以吸烟。"
+    }
+   ]
+  },
+  {
+   "id": "g073",
+   "srcId": "to-and",
+   "pattern": "〜と（and）",
+   "reading": "",
+   "romaji": "to (and)",
+   "formation": "Noun + と + Noun",
+   "meaning_zh": "和",
+   "meaning_en": "and (joining nouns in a complete list)",
+   "notes_zh": "并列连接名词",
+   "tags": [
+    "particle",
+    "addition"
+   ],
+   "examples": [
+    {
+     "ja": "かばんの中にペンとノートがあります。",
+     "en": "There is a pen and a notebook in my bag.",
+     "zh": "包里里有钢笔和笔记本。"
+    },
+    {
+     "ja": "朝ご飯にパンとたまごを食べました。",
+     "en": "I had bread and eggs for breakfast.",
+     "zh": "早上吃了面包和鸡蛋当早餐。"
+    },
+    {
+     "ja": "父と母は銀行で働いています。",
+     "en": "My father and mother work at a bank.",
+     "zh": "爸爸和妈妈在银行工作。"
+    }
+   ]
+  },
+  {
+   "id": "g074",
+   "srcId": "to-iu-named",
+   "pattern": "〜という（named）",
+   "reading": "",
+   "romaji": "to iu (named)",
+   "formation": "Noun + という + Noun",
+   "meaning_zh": "称为",
+   "meaning_en": "called; named",
+   "notes_zh": "称为～",
+   "tags": [
+    "quotation"
+   ],
+   "examples": [
+    {
+     "ja": "これは「すきやき」という料理です。",
+     "en": "This is a dish called sukiyaki.",
+     "zh": "这是叫做「すきやき」的料理。"
+    },
+    {
+     "ja": "「さくら」という店でアルバイトをしています。",
+     "en": "I work part-time at a shop called Sakura.",
+     "zh": "我在叫「さくら」的店打工。"
+    },
+    {
+     "ja": "山田さんという人から電話がありました。",
+     "en": "There was a call from someone named Yamada.",
+     "zh": "接到一个姓山田的人打来的电话。"
+    }
+   ]
+  },
+  {
+   "id": "g075",
+   "srcId": "to-to-dochira-ga",
+   "pattern": "〜と〜とどちらが",
+   "reading": "",
+   "romaji": "to ... to dochira ga",
+   "formation": "Noun + と + Noun + とどちらが",
+   "meaning_zh": "哪个更...？",
+   "meaning_en": "which is more ..., X or Y?",
+   "notes_zh": "X 和 Y，哪个更好？",
+   "tags": [
+    "comparison",
+    "question"
+   ],
+   "examples": [
+    {
+     "ja": "コーヒーと紅茶とどちらが好きですか。",
+     "en": "Which do you like better, coffee or tea?",
+     "zh": "咖啡和红茶，你更喜欢哪个？"
+    },
+    {
+     "ja": "電車とバスとどちらが安いですか。",
+     "en": "Which is cheaper, the train or the bus?",
+     "zh": "电车和公交车，哪个更便宜？"
+    },
+    {
+     "ja": "「山と海とどちらがいいですか。」「海の方がいいです。」",
+     "en": "\"Which is better, the mountains or the sea?\" \"The sea is better.\"",
+     "zh": "山和海哪个好？|海比较好。"
+    }
+   ]
+  },
+  {
+   "id": "g076",
+   "srcId": "to-with",
+   "pattern": "〜と（with）",
+   "reading": "",
+   "romaji": "to (with)",
+   "formation": "Noun + と",
+   "meaning_zh": "with;一起",
+   "meaning_en": "with; together with (a partner in an action)",
+   "notes_zh": "与某人一起行动",
+   "tags": [
+    "particle"
+   ],
+   "examples": [
+    {
+     "ja": "週末、友達と映画を見ました。",
+     "en": "I saw a movie with a friend on the weekend.",
+     "zh": "周末我和朋友看了电影。"
+    },
+    {
+     "ja": "妹といっしょに買い物に行きます。",
+     "en": "I'm going shopping with my younger sister.",
+     "zh": "我要和妹妹一起去购物。"
+    },
+    {
+     "ja": "だれと昼ご飯を食べましたか。",
+     "en": "Who did you have lunch with?",
+     "zh": "你中午和谁一起吃饭了？"
+    }
+   ]
+  },
+  {
+   "id": "g077",
+   "srcId": "wa",
+   "pattern": "〜は",
+   "reading": "",
+   "romaji": "wa",
+   "formation": "Noun + は",
+   "meaning_zh": "作为；主题是",
+   "meaning_en": "as for; marks the topic of the sentence",
+   "notes_zh": "句子的主题",
+   "tags": [
+    "particle",
+    "topic"
+   ],
+   "examples": [
+    {
+     "ja": "私は学生です。",
+     "en": "I am a student.",
+     "zh": "我是学生。"
+    },
+    {
+     "ja": "今日は天気がいいです。",
+     "en": "The weather is nice today.",
+     "zh": "今天天气不错。"
+    },
+    {
+     "ja": "この本はおもしろいです。",
+     "en": "This book is interesting.",
+     "zh": "这本书挺有趣的。"
+    }
+   ]
+  },
+  {
+   "id": "g078",
+   "srcId": "ya",
+   "pattern": "〜や",
+   "reading": "",
+   "romaji": "ya",
+   "formation": "Noun + や + Noun",
+   "meaning_zh": "和...等",
+   "meaning_en": "and (giving some examples out of more); ... and so on",
+   "notes_zh": "列举部分例子",
+   "tags": [
+    "particle",
+    "example"
+   ],
+   "examples": [
+    {
+     "ja": "机の上に本や雑誌があります。",
+     "en": "On the desk there are books, magazines and so on.",
+     "zh": "桌子上有些书和杂志。"
+    },
+    {
+     "ja": "スーパーで肉や野菜を買いました。",
+     "en": "I bought meat, vegetables and other things at the supermarket.",
+     "zh": "我在超市买了肉和蔬菜。"
+    }
+   ]
+  },
+  {
+   "id": "g079",
+   "srcId": "yo",
+   "pattern": "〜よ",
+   "reading": "",
+   "romaji": "yo",
+   "formation": "Sentence + よ",
+   "meaning_zh": "你知道；我告诉你",
+   "meaning_en": "you know; I tell you (giving new information or emphasis)",
+   "notes_zh": "告知新信息或强调",
+   "tags": [
+    "particle",
+    "emphasis"
+   ],
+   "examples": [
+    {
+     "ja": "このラーメンはとてもおいしいですよ。",
+     "en": "This ramen is really good, you know.",
+     "zh": "这拉面很好吃哦。"
+    },
+    {
+     "ja": "かさを忘れていますよ。",
+     "en": "You're forgetting your umbrella.",
+     "zh": "我忘带伞了。"
+    },
+    {
+     "ja": "明日はテストがありますよ。",
+     "en": "There's a test tomorrow, you know.",
+     "zh": "明天有测试哦。"
+    }
+   ]
+  },
+  {
+   "id": "g080",
+   "srcId": "yori",
+   "pattern": "〜より",
+   "reading": "",
+   "romaji": "yori",
+   "formation": "Noun + より",
+   "meaning_zh": "比...更",
+   "meaning_en": "than (the standard of comparison)",
+   "notes_zh": "比较的标准",
+   "tags": [
+    "particle",
+    "comparison"
+   ],
+   "examples": [
+    {
+     "ja": "今日はきのうより寒いです。",
+     "en": "Today is colder than yesterday.",
+     "zh": "今天比昨天冷多了。"
+    },
+    {
+     "ja": "電車はバスより速いです。",
+     "en": "Trains are faster than buses.",
+     "zh": "地铁比公交车快。"
+    },
+    {
+     "ja": "兄は父より背が高いです。",
+     "en": "My older brother is taller than my father.",
+     "zh": "哥哥比我爸爸高。"
+    }
+   ]
+  },
+  {
+   "id": "g081",
+   "srcId": "zenzen-nai",
+   "pattern": "全然〜ない",
+   "reading": "ぜんぜん〜ない",
+   "romaji": "zenzen ... nai",
+   "formation": "全然 + Verb-nai / 全然 + i-Adj-ku + ない / 全然 + na-Adj + じゃない",
+   "meaning_zh": "全然没有",
+   "meaning_en": "not at all; not in the least",
+   "notes_zh": "完全不；一点也不",
+   "tags": [
+    "negation",
+    "degree"
+   ],
+   "examples": [
+    {
+     "ja": "この問題は全然わかりません。",
+     "en": "I don't understand this question at all.",
+     "zh": "这个问题完全不懂。"
+    },
+    {
+     "ja": "今日は全然寒くないです。",
+     "en": "It's not cold at all today.",
+     "zh": "今天一点都不冷。"
+    },
+    {
+     "ja": "弟は全然勉強しません。",
+     "en": "My younger brother doesn't study at all.",
+     "zh": "弟弟完全不学习。"
+    }
+   ]
+  }
+ ]
+}

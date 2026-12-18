@@ -1,0 +1,140 @@
+{
+ "id": "K2",
+ "name": "かずの小屋",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 12,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "id": "K2-out",
+   "kind": "door",
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 43,
+    "y": 44,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "npc_sentinel",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 2,
+   "npcId": "n-wrench-2"
+  },
+  {
+   "type": "bed",
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 15,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 16,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 3,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 16,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "npcs": [
+  {
+   "id": "n-wrench-2",
+   "portrait": "sentinel",
+   "name": "かずの先生",
+   "lines": [
+    {
+     "who": "かずの先生",
+     "ja": "いち、に、さん…… かぞえかたは だいじだぞ。",
+     "zh": "一、二、三……会数数很重要哦。",
+     "jaRuby": "いち、に、さん…… かぞえかたは だいじだぞ。"
+    },
+    {
+     "who": "かずの先生",
+     "ja": "ものを かぞえる ときは、ひとつ、ふたつ、と いうんだ。",
+     "zh": "数东西的时候要说「ひとつ、ふたつ」。",
+     "jaRuby": "ものを かぞえる ときは、ひとつ、ふたつ、と いうんだ。"
+    },
+    {
+     "who": "かずの先生",
+     "ja": "{多|おお}いか {少|すく}ないか、それが わかれば もう はんぶん できたもんだ。",
+     "zh": "能分清多是少，就等于会了一半。",
+     "jaRuby": "{多|おお}いか {少|すく}ないか、それが わかれば もう はんぶん できたもんだ。"
+    }
+   ],
+   "role": "teacher",
+   "layer": 2
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [],
+  "monsters": []
+ },
+ "shops": [],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": []
+}

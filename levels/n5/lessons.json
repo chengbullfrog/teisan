@@ -1,0 +1,2838 @@
+{
+ "level": "n5",
+ "version": 2,
+ "lessons": {
+  "L1": {
+   "lecture": {
+    "1": {
+     "title": "第1層 名まえ",
+     "grammar": [
+      "g010",
+      "g003",
+      "g008",
+      "g007"
+     ],
+     "lines": [
+      {
+       "who": "大祭司",
+       "ja": "よく 来たね。まず 名まえから はじめよう。",
+       "zh": "你来了。先从名字开始吧。",
+       "jaRuby": "よく 来たね。まず 名まえから はじめよう。"
+      },
+      {
+       "who": "大祭司",
+       "ja": "これは 青です。",
+       "zh": "这是蓝色。",
+       "jaRuby": "これは 青です。"
+      },
+      {
+       "who": "大祭司",
+       "ja": "これは 赤です。白も おぼえよう。",
+       "zh": "这是红色。白色也记住吧。",
+       "jaRuby": "これは 赤です。白も おぼえよう。"
+      },
+      {
+       "who": "大祭司",
+       "ja": "「です」は ていねいな 言い方だよ。",
+       "zh": "「です」是礼貌的说法。",
+       "jaRuby": "「です」は ていねいな 言い方だよ。"
+      }
+     ]
+    },
+    "2": {
+     "title": "第2層 つなぎ方",
+     "grammar": [
+      "g009",
+      "g020",
+      "g050",
+      "g079",
+      "g025"
+     ],
+     "lines": [
+      {
+       "who": "大祭司",
+       "ja": "つぎは つなぎ方だ。「これ」「それ」「あれ」を つかおう。",
+       "zh": "接下来是连接。用「这个」「那个」「那个（远）」。",
+       "jaRuby": "つぎは つなぎ方だ。「これ」「それ」「あれ」を つかおう。"
+      },
+      {
+       "who": "大祭司",
+       "ja": "これは 水ですか。",
+       "zh": "这是水吗？",
+       "jaRuby": "これは 水ですか。"
+      },
+      {
+       "who": "大祭司",
+       "ja": "はい、そうです。あれは 山ですよ。",
+       "zh": "是的。那是山哦。",
+       "jaRuby": "はい、そうです。あれは 山ですよ。"
+      }
+     ]
+    },
+    "3": {
+     "title": "第3層 使い分け",
+     "grammar": [
+      "g023",
+      "g024",
+      "g048",
+      "g074",
+      "g019"
+     ],
+     "lines": [
+      {
+       "who": "大祭司",
+       "ja": "さいごは 使い分けだ。「ここ」「そこ」「あそこ」を くらべよう。",
+       "zh": "最后是区别使用。比较「这里」「那里」「那里（远）」。",
+       "jaRuby": "さいごは 使い分けだ。「ここ」「そこ」「あそこ」を くらべよう。"
+      },
+      {
+       "who": "大祭司",
+       "ja": "ここは 村です。あそこは 森です。",
+       "zh": "这里是村庄。那里是森林。",
+       "jaRuby": "ここは 村です。あそこは 森です。"
+      },
+      {
+       "who": "大祭司",
+       "ja": "「です」は ていねい、「だ」は ふつうの 言い方。",
+       "zh": "「です」是礼貌体，「だ」是普通体。",
+       "jaRuby": "「です」は ていねい、「だ」は ふつうの 言い方。"
+      }
+     ]
+    }
+   },
+   "teacherQuiz": {
+    "1": [
+     {
+      "wordId": "w001",
+      "ask": "「青」の 読みは？",
+      "answer": "あお",
+      "choices": [
+       "あお",
+       "あか",
+       "しろ"
+      ],
+      "askZh": "「青」的读音是？"
+     },
+     {
+      "wordId": "w002",
+      "ask": "「赤」の 読みは？",
+      "answer": "あか",
+      "choices": [
+       "きいろ",
+       "あか",
+       "あお"
+      ],
+      "askZh": "「赤」的读音是？"
+     },
+     {
+      "wordId": "w053",
+      "ask": "「白」の 読みは？",
+      "answer": "しろ",
+      "choices": [
+       "くろ",
+       "あお",
+       "しろ"
+      ],
+      "askZh": "「白」的读音是？"
+     }
+    ],
+    "2": [
+     {
+      "wordId": "w102",
+      "ask": "「これは ___ ですか」に入るのは？",
+      "answer": "みず",
+      "choices": [
+       "やま",
+       "かわ",
+       "みず"
+      ],
+      "askZh": "「これは ___ ですか」里填什么？"
+     },
+     {
+      "wordId": "w112",
+      "ask": "「あれは ___ です」に入るのは？",
+      "answer": "やま",
+      "choices": [
+       "やま",
+       "みず",
+       "うみ"
+      ],
+      "askZh": "「あれは ___ です」里填什么？"
+     },
+     {
+      "wordId": "w034",
+      "ask": "「これは 川です ___」文末は？",
+      "answer": "か",
+      "choices": [
+       "よ",
+       "か",
+       "ね"
+      ],
+      "askZh": "「これは 川です ___」，句尾用什么？"
+     }
+    ],
+    "3": [
+     {
+      "wordId": "w108",
+      "ask": "「___ は 村です」場所を指す言葉は？",
+      "answer": "ここ",
+      "choices": [
+       "ここ",
+       "これ",
+       "この"
+      ],
+      "askZh": "「___ は 村です」，哪个词指地点？"
+     },
+     {
+      "wordId": "w001",
+      "ask": "ていねいな言い方は どちら？",
+      "answer": "森です",
+      "choices": [
+       "森か",
+       "森だ",
+       "森です"
+      ],
+      "askZh": "哪个是礼貌说法？"
+     },
+     {
+      "wordId": "w012",
+      "ask": "「あの 家」の「あの」は どこに つく？",
+      "answer": "名詞の前",
+      "choices": [
+       "文の終わり",
+       "名詞の前",
+       "動詞の前"
+      ],
+      "askZh": "「あの 家」的「あの」放在哪？"
+     }
+    ]
+   },
+   "gateQuiz": [
+    {
+     "wordId": "w001",
+     "ask": "「青」の 読みは？",
+     "answer": "あお",
+     "choices": [
+      "あお",
+      "あか",
+      "しろ"
+     ],
+     "askZh": "「青」的读音是？"
+    },
+    {
+     "wordId": "w102",
+     "ask": "「これは 水です___」質問にするには？",
+     "answer": "か",
+     "choices": [
+      "よ",
+      "ね",
+      "か"
+     ],
+     "askZh": "「これは 水です___」，怎么变成疑问句？"
+    },
+    {
+     "wordId": "w108",
+     "ask": "「ここは 村です」の「ここ」は？",
+     "answer": "場所",
+     "choices": [
+      "もの",
+      "場所",
+      "人"
+     ],
+     "askZh": "「ここは 村です」里的「ここ」指什么？"
+    }
+   ],
+   "phases": [
+    {
+     "id": 1,
+     "title": "名まえ",
+     "grammar": [
+      "g010",
+      "g003",
+      "g008",
+      "g007"
+     ],
+     "sections": [
+      {
+       "id": "kosoado",
+       "name": "こそあど",
+       "token": "kosoado",
+       "words": [
+        {
+         "id": "w233",
+         "word": "これ",
+         "reading": "これ",
+         "romaji": "kore",
+         "zh": "这个（近处的东西）",
+         "example": "これは 本です。",
+         "exampleRuby": "これは {本|ほん}です。",
+         "exampleZh": "这是书。"
+        },
+        {
+         "id": "w286",
+         "word": "それ",
+         "reading": "それ",
+         "romaji": "sore",
+         "zh": "那个（对方身边的东西）",
+         "example": "それは 傘です。",
+         "exampleRuby": "それは {傘|かさ}です。",
+         "exampleZh": "那是伞。"
+        },
+        {
+         "id": "w133",
+         "word": "あれ",
+         "reading": "あれ",
+         "romaji": "are",
+         "zh": "那个（远处的东西）",
+         "example": "あれは 山です。",
+         "exampleRuby": "あれは {山|やま}です。",
+         "exampleZh": "那是山。"
+        },
+        {
+         "id": "w327",
+         "word": "どれ",
+         "reading": "どれ",
+         "romaji": "dore",
+         "zh": "哪个",
+         "example": "どれが 青ですか。",
+         "exampleRuby": "どれが {青|あお}ですか。",
+         "exampleZh": "哪个是蓝色的？"
+        },
+        {
+         "id": "w225",
+         "word": "ここ",
+         "reading": "ここ",
+         "romaji": "koko",
+         "zh": "这里",
+         "example": "ここは 駅です。",
+         "exampleRuby": "ここは {駅|えき}です。",
+         "exampleZh": "这里是车站。"
+        },
+        {
+         "id": "w283",
+         "word": "そこ",
+         "reading": "そこ",
+         "romaji": "soko",
+         "zh": "那里",
+         "example": "そこは 店です。",
+         "exampleRuby": "そこは {店|みせ}です。",
+         "exampleZh": "那里是商店。"
+        },
+        {
+         "id": "w325",
+         "word": "どこ",
+         "reading": "どこ",
+         "romaji": "doko",
+         "zh": "哪里",
+         "example": "駅は どこですか。",
+         "exampleRuby": "{駅|えき}は どこですか。",
+         "exampleZh": "车站在哪里？"
+        },
+        {
+         "id": "w231",
+         "word": "この",
+         "reading": "この",
+         "romaji": "kono",
+         "zh": "这个（＋名词）",
+         "example": "この 本は 赤です。",
+         "exampleRuby": "この {本|ほん}は {赤|あか}です。",
+         "exampleZh": "这本书是红色的。"
+        },
+        {
+         "id": "w284",
+         "word": "その",
+         "reading": "その",
+         "romaji": "sono",
+         "zh": "那个（＋名词）",
+         "example": "その 犬は 白です。",
+         "exampleRuby": "その {犬|いぬ}は {白|しろ}です。",
+         "exampleZh": "那只狗是白色的。"
+        },
+        {
+         "id": "w128",
+         "word": "あの",
+         "reading": "あの",
+         "romaji": "ano",
+         "zh": "那个（＋名词，远处）",
+         "example": "あの 山は 高いです。",
+         "exampleRuby": "あの {山|やま}は {高|たか}いです。",
+         "exampleZh": "那座山很高。"
+        },
+        {
+         "id": "w326",
+         "word": "どの",
+         "reading": "どの",
+         "romaji": "dono",
+         "zh": "哪个（＋名词）",
+         "example": "どの 本ですか。",
+         "exampleRuby": "どの {本|ほん}ですか。",
+         "exampleZh": "是哪本书？"
+        },
+        {
+         "id": "w060",
+         "word": "誰",
+         "reading": "だれ",
+         "romaji": "dare",
+         "zh": "谁",
+         "example": "あの 人は 誰ですか。",
+         "exampleRuby": "あの {人|ひと}は {誰|だれ}ですか。",
+         "exampleZh": "那个人是谁？"
+        },
+        {
+         "id": "w071",
+         "word": "何",
+         "reading": "なん",
+         "romaji": "nan",
+         "zh": "什么",
+         "example": "これは 何ですか。",
+         "exampleRuby": "これは {何|なん}ですか。",
+         "exampleZh": "这是什么？"
+        },
+        {
+         "id": "w142",
+         "word": "いつ",
+         "reading": "いつ",
+         "romaji": "itsu",
+         "zh": "什么时候",
+         "example": "誕生日は いつですか。",
+         "exampleRuby": "{誕生日|たんじょうび}は いつですか。",
+         "exampleZh": "生日是什么时候？"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "kosoadob1",
+         "words": [
+          "w233",
+          "w286",
+          "w133",
+          "w327",
+          "w225",
+          "w283"
+         ]
+        },
+        {
+         "id": "kosoadob2",
+         "words": [
+          "w325",
+          "w231",
+          "w284",
+          "w128",
+          "w326",
+          "w060"
+         ]
+        },
+        {
+         "id": "kosoadob3",
+         "words": [
+          "w071",
+          "w142"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "kazu",
+       "name": "かず",
+       "token": "kazu",
+       "words": [
+        {
+         "id": "w116",
+         "word": "零",
+         "reading": "れい",
+         "romaji": "rei",
+         "zh": "零",
+         "example": "零の 次は 一です。",
+         "exampleRuby": "{零|れい}の {次|つぎ}は {一|いち}です。",
+         "exampleZh": "零的下一个是一。"
+        },
+        {
+         "id": "w014",
+         "word": "一",
+         "reading": "いち",
+         "romaji": "ichi",
+         "zh": "一",
+         "example": "一月は 冬です。",
+         "exampleRuby": "{一月|いちがつ}は {冬|ふゆ}です。",
+         "exampleZh": "一月是冬天。"
+        },
+        {
+         "id": "w072",
+         "word": "二",
+         "reading": "に",
+         "romaji": "ni",
+         "zh": "二",
+         "example": "二の 次は 三です。",
+         "exampleRuby": "{二|に}の {次|つぎ}は {三|さん}です。",
+         "exampleZh": "二的下一个是三。"
+        },
+        {
+         "id": "w048",
+         "word": "三",
+         "reading": "さん",
+         "romaji": "san",
+         "zh": "三",
+         "example": "家族は 三人です。",
+         "exampleRuby": "{家族|かぞく}は {三人|さんにん}です。",
+         "exampleZh": "家人是三个人。"
+        },
+        {
+         "id": "w049",
+         "word": "四",
+         "reading": "し",
+         "romaji": "shi",
+         "zh": "四",
+         "example": "四月は 春です。",
+         "exampleRuby": "{四月|しがつ}は {春|はる}です。",
+         "exampleZh": "四月是春天。"
+        },
+        {
+         "id": "w045",
+         "word": "五",
+         "reading": "ご",
+         "romaji": "go",
+         "zh": "五",
+         "example": "ゆびは 五本です。",
+         "exampleRuby": "ゆびは {五本|ごほん}です。",
+         "exampleZh": "手指是五根。"
+        },
+        {
+         "id": "w117",
+         "word": "六",
+         "reading": "ろく",
+         "romaji": "roku",
+         "zh": "六",
+         "example": "六月は 雨が 多いです。",
+         "exampleRuby": "{六月|ろくがつ}は {雨|あめ}が {多|おお}いです。",
+         "exampleZh": "六月雨多。"
+        },
+        {
+         "id": "w052",
+         "word": "七",
+         "reading": "しち",
+         "romaji": "shichi",
+         "zh": "七",
+         "example": "七時は 朝です。",
+         "exampleRuby": "{七時|しちじ}は {朝|あさ}です。",
+         "exampleZh": "七点是早上。"
+        },
+        {
+         "id": "w080",
+         "word": "八",
+         "reading": "はち",
+         "romaji": "hachi",
+         "zh": "八",
+         "example": "朝の 八時です。",
+         "exampleRuby": "{朝|あさ}の {八時|はちじ}です。",
+         "exampleZh": "是早上八点。"
+        },
+        {
+         "id": "w037",
+         "word": "九",
+         "reading": "きゅう",
+         "romaji": "kyuu",
+         "zh": "九",
+         "example": "答えは 九です。",
+         "exampleRuby": "{答|こた}えは {九|きゅう}です。",
+         "exampleZh": "答案是九。"
+        },
+        {
+         "id": "w054",
+         "word": "十",
+         "reading": "じゅう",
+         "romaji": "juu",
+         "zh": "十",
+         "example": "今は 十時です。",
+         "exampleRuby": "{今|いま}は {十時|じゅうじ}です。",
+         "exampleZh": "现在是十点。"
+        },
+        {
+         "id": "w091",
+         "word": "百",
+         "reading": "ひゃく",
+         "romaji": "hyaku",
+         "zh": "一百",
+         "example": "これは 百円です。",
+         "exampleRuby": "これは {百円|ひゃくえん}です。",
+         "exampleZh": "这个是一百日元。"
+        },
+        {
+         "id": "w056",
+         "word": "千",
+         "reading": "せん",
+         "romaji": "sen",
+         "zh": "一千",
+         "example": "この 本は 千円です。",
+         "exampleRuby": "この {本|ほん}は {千円|せんえん}です。",
+         "exampleZh": "这本书是一千日元。"
+        },
+        {
+         "id": "w100",
+         "word": "万",
+         "reading": "まん",
+         "romaji": "man",
+         "zh": "一万",
+         "example": "靴は 一万円です。",
+         "exampleRuby": "{靴|くつ}は {一万円|いちまんえん}です。",
+         "exampleZh": "鞋子是一万日元。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "kazub1",
+         "words": [
+          "w116",
+          "w014",
+          "w072",
+          "w048",
+          "w049",
+          "w045"
+         ]
+        },
+        {
+         "id": "kazub2",
+         "words": [
+          "w117",
+          "w052",
+          "w080",
+          "w037",
+          "w054",
+          "w091"
+         ]
+        },
+        {
+         "id": "kazub3",
+         "words": [
+          "w056",
+          "w100"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "iro",
+       "name": "いろ・たべもの",
+       "token": "iro",
+       "words": [
+        {
+         "id": "w019",
+         "word": "色",
+         "reading": "いろ",
+         "romaji": "iro",
+         "zh": "颜色",
+         "example": "この 色は 青です。",
+         "exampleRuby": "この {色|いろ}は {青|あお}です。",
+         "exampleZh": "这个颜色是蓝色。"
+        },
+        {
+         "id": "w001",
+         "word": "青",
+         "reading": "あお",
+         "romaji": "ao",
+         "zh": "蓝色",
+         "example": "海は 青です。",
+         "exampleRuby": "{海|うみ}は {青|あお}です。",
+         "exampleZh": "大海是蓝色的。"
+        },
+        {
+         "id": "w002",
+         "word": "赤",
+         "reading": "あか",
+         "romaji": "aka",
+         "zh": "红色",
+         "example": "りんごは 赤です。",
+         "exampleRuby": "りんごは {赤|あか}です。",
+         "exampleZh": "苹果是红色的。"
+        },
+        {
+         "id": "w043",
+         "word": "黒",
+         "reading": "くろ",
+         "romaji": "kuro",
+         "zh": "黑色",
+         "example": "私の かばんは 黒です。",
+         "exampleRuby": "{私|わたし}の かばんは {黒|くろ}です。",
+         "exampleZh": "我的包是黑色的。"
+        },
+        {
+         "id": "w053",
+         "word": "白",
+         "reading": "しろ",
+         "romaji": "shiro",
+         "zh": "白色",
+         "example": "紙は 白です。",
+         "exampleRuby": "{紙|かみ}は {白|しろ}です。",
+         "exampleZh": "纸是白色的。"
+        },
+        {
+         "id": "w011",
+         "word": "飴",
+         "reading": "あめ",
+         "romaji": "ame",
+         "zh": "糖果",
+         "example": "この 飴は 赤です。",
+         "exampleRuby": "この {飴|あめ}は {赤|あか}です。",
+         "exampleZh": "这颗糖是红色的。"
+        },
+        {
+         "id": "w050",
+         "word": "塩",
+         "reading": "しお",
+         "romaji": "shio",
+         "zh": "盐",
+         "example": "これは 塩ですか。",
+         "exampleRuby": "これは {塩|しお}ですか。",
+         "exampleZh": "这是盐吗？"
+        },
+        {
+         "id": "w073",
+         "word": "肉",
+         "reading": "にく",
+         "romaji": "niku",
+         "zh": "肉",
+         "example": "今日は 肉です。",
+         "exampleRuby": "{今日|きょう}は {肉|にく}です。",
+         "exampleZh": "今天是肉。"
+        },
+        {
+         "id": "w102",
+         "word": "水",
+         "reading": "みず",
+         "romaji": "mizu",
+         "zh": "水",
+         "example": "これは 水です。",
+         "exampleRuby": "これは {水|みず}です。",
+         "exampleZh": "这是水。"
+        },
+        {
+         "id": "w167",
+         "word": "お茶",
+         "reading": "おちゃ",
+         "romaji": "ocha",
+         "zh": "茶",
+         "example": "お茶が 好きです。",
+         "exampleRuby": "お{茶|ちゃ}が {好|す}きです。",
+         "exampleZh": "喜欢茶。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "irob1",
+         "words": [
+          "w019",
+          "w001",
+          "w002",
+          "w043",
+          "w053",
+          "w011"
+         ]
+        },
+        {
+         "id": "irob2",
+         "words": [
+          "w050",
+          "w073",
+          "w102",
+          "w167"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mono",
+       "name": "もの",
+       "token": "iro",
+       "words": [
+        {
+         "id": "w028",
+         "word": "傘",
+         "reading": "かさ",
+         "romaji": "kasa",
+         "zh": "伞",
+         "example": "それは 誰の 傘ですか。",
+         "exampleRuby": "それは {誰|だれ}の {傘|かさ}ですか。",
+         "exampleZh": "那是谁的伞？"
+        },
+        {
+         "id": "w032",
+         "word": "紙",
+         "reading": "かみ",
+         "romaji": "kami",
+         "zh": "纸",
+         "example": "これは 紙ですか。",
+         "exampleRuby": "これは {紙|かみ}ですか。",
+         "exampleZh": "这是纸吗？"
+        },
+        {
+         "id": "w040",
+         "word": "靴",
+         "reading": "くつ",
+         "romaji": "kutsu",
+         "zh": "鞋",
+         "example": "新しい 靴です。",
+         "exampleRuby": "{新|あたら}しい {靴|くつ}です。",
+         "exampleZh": "是新鞋。"
+        },
+        {
+         "id": "w078",
+         "word": "箱",
+         "reading": "はこ",
+         "romaji": "hako",
+         "zh": "箱子",
+         "example": "箱の 中は 何ですか。",
+         "exampleRuby": "{箱|はこ}の {中|なか}は {何|なん}ですか。",
+         "exampleZh": "箱子里面是什么？"
+        },
+        {
+         "id": "w096",
+         "word": "本",
+         "reading": "ほん",
+         "romaji": "hon",
+         "zh": "书",
+         "example": "これは 日本語の 本です。",
+         "exampleRuby": "これは {日本語|にほんご}の {本|ほん}です。",
+         "exampleZh": "这是日语书。"
+        },
+        {
+         "id": "w093",
+         "word": "服",
+         "reading": "ふく",
+         "romaji": "fuku",
+         "zh": "衣服",
+         "example": "あの 服は 赤です。",
+         "exampleRuby": "あの {服|ふく}は {赤|あか}です。",
+         "exampleZh": "那件衣服是红色的。"
+        },
+        {
+         "id": "w110",
+         "word": "物",
+         "reading": "もの",
+         "romaji": "mono",
+         "zh": "东西",
+         "example": "これは 母の 物です。",
+         "exampleRuby": "これは {母|はは}の {物|もの}です。",
+         "exampleZh": "这是妈妈的东西。"
+        },
+        {
+         "id": "w138",
+         "word": "いす",
+         "reading": "いす",
+         "romaji": "isu",
+         "zh": "椅子",
+         "example": "いすは どこですか。",
+         "exampleRuby": "いすは どこですか。",
+         "exampleZh": "椅子在哪里？"
+        },
+        {
+         "id": "w179",
+         "word": "かぎ",
+         "reading": "かぎ",
+         "romaji": "kagi",
+         "zh": "钥匙",
+         "example": "かぎは 箱の 中です。",
+         "exampleRuby": "かぎは {箱|はこ}の {中|なか}です。",
+         "exampleZh": "钥匙在箱子里面。"
+        },
+        {
+         "id": "w260",
+         "word": "辞書",
+         "reading": "じしょ",
+         "romaji": "jisho",
+         "zh": "词典",
+         "example": "辞書は いすの 上です。",
+         "exampleRuby": "{辞書|じしょ}は いすの {上|うえ}です。",
+         "exampleZh": "词典在椅子上面。"
+        },
+        {
+         "id": "w299",
+         "word": "地図",
+         "reading": "ちず",
+         "romaji": "chizu",
+         "zh": "地图",
+         "example": "これは 村の 地図です。",
+         "exampleRuby": "これは {村|むら}の {地図|ちず}です。",
+         "exampleZh": "这是村子的地图。"
+        },
+        {
+         "id": "w350",
+         "word": "はし",
+         "reading": "はし",
+         "romaji": "hashi",
+         "zh": "筷子",
+         "example": "これは 私の はしです。",
+         "exampleRuby": "これは {私|わたし}の はしです。",
+         "exampleZh": "这是我的筷子。"
+        },
+        {
+         "id": "w023",
+         "word": "絵",
+         "reading": "え",
+         "romaji": "e",
+         "zh": "画",
+         "example": "これは 山の 絵です。",
+         "exampleRuby": "これは {山|やま}の {絵|え}です。",
+         "exampleZh": "这是山的画。"
+        },
+        {
+         "id": "w021",
+         "word": "歌",
+         "reading": "うた",
+         "romaji": "uta",
+         "zh": "歌",
+         "example": "日本の 歌です。",
+         "exampleRuby": "{日本|にほん}の {歌|うた}です。",
+         "exampleZh": "是日本的歌。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "monob1",
+         "words": [
+          "w028",
+          "w032",
+          "w040",
+          "w078",
+          "w096",
+          "w093"
+         ]
+        },
+        {
+         "id": "monob2",
+         "words": [
+          "w110",
+          "w138",
+          "w179",
+          "w260",
+          "w299",
+          "w350"
+         ]
+        },
+        {
+         "id": "monob3",
+         "words": [
+          "w023",
+          "w021"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "shizen",
+       "name": "しぜん",
+       "token": "iro",
+       "words": [
+        {
+         "id": "w015",
+         "word": "犬",
+         "reading": "いぬ",
+         "romaji": "inu",
+         "zh": "狗",
+         "example": "あれは 私の 犬です。",
+         "exampleRuby": "あれは {私|わたし}の {犬|いぬ}です。",
+         "exampleZh": "那是我的狗。"
+        },
+        {
+         "id": "w076",
+         "word": "猫",
+         "reading": "ねこ",
+         "romaji": "neko",
+         "zh": "猫",
+         "example": "あれは 猫ですか。",
+         "exampleRuby": "あれは {猫|ねこ}ですか。",
+         "exampleZh": "那是猫吗？"
+        },
+        {
+         "id": "w068",
+         "word": "鳥",
+         "reading": "とり",
+         "romaji": "tori",
+         "zh": "鸟",
+         "example": "小さい 鳥ですね。",
+         "exampleRuby": "{小|ちい}さい {鳥|とり}ですね。",
+         "exampleZh": "好小的鸟啊。"
+        },
+        {
+         "id": "w081",
+         "word": "花",
+         "reading": "はな",
+         "romaji": "hana",
+         "zh": "花",
+         "example": "赤い 花です。",
+         "exampleRuby": "{赤|あか}い {花|はな}です。",
+         "exampleZh": "是红色的花。"
+        },
+        {
+         "id": "w035",
+         "word": "木",
+         "reading": "き",
+         "romaji": "ki",
+         "zh": "树；木头",
+         "example": "大きい 木です。",
+         "exampleRuby": "{大|おお}きい {木|き}です。",
+         "exampleZh": "是一棵大树。"
+        },
+        {
+         "id": "w010",
+         "word": "雨",
+         "reading": "あめ",
+         "romaji": "ame",
+         "zh": "雨",
+         "example": "今日も 雨です。",
+         "exampleRuby": "{今日|きょう}も {雨|あめ}です。",
+         "exampleZh": "今天也是雨天。"
+        },
+        {
+         "id": "w113",
+         "word": "雪",
+         "reading": "ゆき",
+         "romaji": "yuki",
+         "zh": "雪",
+         "example": "冬は 雪ですね。",
+         "exampleRuby": "{冬|ふゆ}は {雪|ゆき}ですね。",
+         "exampleZh": "冬天是雪天呢。"
+        },
+        {
+         "id": "w029",
+         "word": "風",
+         "reading": "かぜ",
+         "romaji": "kaze",
+         "zh": "风",
+         "example": "今日は 風が 強いです。",
+         "exampleRuby": "{今日|きょう}は {風|かぜ}が {強|つよ}いです。",
+         "exampleZh": "今天风很大。"
+        },
+        {
+         "id": "w058",
+         "word": "空",
+         "reading": "そら",
+         "romaji": "sora",
+         "zh": "天空",
+         "example": "今日の 空は きれいです。",
+         "exampleRuby": "{今日|きょう}の {空|そら}は きれいです。",
+         "exampleZh": "今天的天空很美。"
+        },
+        {
+         "id": "w112",
+         "word": "山",
+         "reading": "やま",
+         "romaji": "yama",
+         "zh": "山",
+         "example": "山の 上は 雪です。",
+         "exampleRuby": "{山|やま}の {上|うえ}は {雪|ゆき}です。",
+         "exampleZh": "山上面是雪。"
+        },
+        {
+         "id": "w034",
+         "word": "川",
+         "reading": "かわ",
+         "romaji": "kawa",
+         "zh": "河",
+         "example": "この 川は 長いです。",
+         "exampleRuby": "この {川|かわ}は {長|なが}いです。",
+         "exampleZh": "这条河很长。"
+        },
+        {
+         "id": "w022",
+         "word": "海",
+         "reading": "うみ",
+         "romaji": "umi",
+         "zh": "海",
+         "example": "海は 広いです。",
+         "exampleRuby": "{海|うみ}は {広|ひろ}いです。",
+         "exampleZh": "大海很宽。"
+        },
+        {
+         "id": "w013",
+         "word": "池",
+         "reading": "いけ",
+         "romaji": "ike",
+         "zh": "池塘",
+         "example": "庭の 池です。",
+         "exampleRuby": "{庭|にわ}の {池|いけ}です。",
+         "exampleZh": "是院子里的池塘。"
+        },
+        {
+         "id": "w358",
+         "word": "晴れ",
+         "reading": "はれ",
+         "romaji": "hare",
+         "zh": "晴天",
+         "example": "明日は 晴れです。",
+         "exampleRuby": "{明日|あした}は {晴|は}れです。",
+         "exampleZh": "明天是晴天。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "shizenb1",
+         "words": [
+          "w015",
+          "w076",
+          "w068",
+          "w081",
+          "w035",
+          "w010"
+         ]
+        },
+        {
+         "id": "shizenb2",
+         "words": [
+          "w113",
+          "w029",
+          "w058",
+          "w112",
+          "w034",
+          "w022"
+         ]
+        },
+        {
+         "id": "shizenb3",
+         "words": [
+          "w013",
+          "w358"
+         ]
+        }
+       ]
+      }
+     ],
+     "tokens": [
+      {
+       "id": "kosoado",
+       "name": "こそあどの あかし",
+       "npc": "n-vinyl-1"
+      },
+      {
+       "id": "kazu",
+       "name": "かずの あかし",
+       "npc": "n-wrench-2"
+      },
+      {
+       "id": "iro",
+       "name": "いろと ものの あかし",
+       "npc": "n-sprout-1"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "ひと・ばしょ",
+     "grammar": [
+      "g010",
+      "g003",
+      "g008",
+      "g007"
+     ],
+     "sections": [
+      {
+       "id": "hito",
+       "name": "ひと・からだ",
+       "token": "hito",
+       "words": [
+        {
+         "id": "w089",
+         "word": "人",
+         "reading": "ひと",
+         "romaji": "hito",
+         "zh": "人",
+         "example": "あの 人は 先生です。",
+         "exampleRuby": "あの {人|ひと}は {先生|せんせい}です。",
+         "exampleZh": "那个人是老师。"
+        },
+        {
+         "id": "w008",
+         "word": "兄",
+         "reading": "あに",
+         "romaji": "ani",
+         "zh": "哥哥",
+         "example": "兄は 学生です。",
+         "exampleRuby": "{兄|あに}は {学生|がくせい}です。",
+         "exampleZh": "哥哥是学生。"
+        },
+        {
+         "id": "w009",
+         "word": "姉",
+         "reading": "あね",
+         "romaji": "ane",
+         "zh": "姐姐",
+         "example": "姉は 先生です。",
+         "exampleRuby": "{姉|あね}は {先生|せんせい}です。",
+         "exampleZh": "姐姐是老师。"
+        },
+        {
+         "id": "w137",
+         "word": "医者",
+         "reading": "いしゃ",
+         "romaji": "isha",
+         "zh": "医生",
+         "example": "父は 医者です。",
+         "exampleRuby": "{父|ちち}は {医者|いしゃ}です。",
+         "exampleZh": "爸爸是医生。"
+        },
+        {
+         "id": "w005",
+         "word": "足",
+         "reading": "あし",
+         "romaji": "ashi",
+         "zh": "脚；腿",
+         "example": "足が 長いです。",
+         "exampleRuby": "{足|あし}が {長|なが}いです。",
+         "exampleZh": "腿很长。"
+        },
+        {
+         "id": "w039",
+         "word": "口",
+         "reading": "くち",
+         "romaji": "kuchi",
+         "zh": "嘴",
+         "example": "口が 大きいです。",
+         "exampleRuby": "{口|くち}が {大|おお}きいです。",
+         "exampleZh": "嘴很大。"
+        },
+        {
+         "id": "w063",
+         "word": "手",
+         "reading": "て",
+         "romaji": "te",
+         "zh": "手",
+         "example": "手が 白いです。",
+         "exampleRuby": "{手|て}が {白|しろ}いです。",
+         "exampleZh": "手很白。"
+        },
+        {
+         "id": "w055",
+         "word": "背",
+         "reading": "せ",
+         "romaji": "se",
+         "zh": "个子；背",
+         "example": "兄は 背が 高いです。",
+         "exampleRuby": "{兄|あに}は {背|せ}が {高|たか}いです。",
+         "exampleZh": "哥哥个子高。"
+        },
+        {
+         "id": "w077",
+         "word": "歯",
+         "reading": "は",
+         "romaji": "ha",
+         "zh": "牙齿",
+         "example": "歯が 痛いです。",
+         "exampleRuby": "{歯|は}が {痛|いた}いです。",
+         "exampleZh": "牙疼。"
+        },
+        {
+         "id": "w082",
+         "word": "鼻",
+         "reading": "はな",
+         "romaji": "hana",
+         "zh": "鼻子",
+         "example": "鼻が 赤いです。",
+         "exampleRuby": "{鼻|はな}が {赤|あか}いです。",
+         "exampleZh": "鼻子是红的。"
+        },
+        {
+         "id": "w109",
+         "word": "目",
+         "reading": "め",
+         "romaji": "me",
+         "zh": "眼睛",
+         "example": "猫の 目は 青です。",
+         "exampleRuby": "{猫|ねこ}の {目|め}は {青|あお}です。",
+         "exampleZh": "猫的眼睛是蓝色的。"
+        },
+        {
+         "id": "w107",
+         "word": "耳",
+         "reading": "みみ",
+         "romaji": "mimi",
+         "zh": "耳朵",
+         "example": "うさぎは 耳が 長いです。",
+         "exampleRuby": "うさぎは {耳|みみ}が {長|なが}いです。",
+         "exampleZh": "兔子耳朵长。"
+        },
+        {
+         "id": "w044",
+         "word": "声",
+         "reading": "こえ",
+         "romaji": "koe",
+         "zh": "声音",
+         "example": "きれいな 声ですね。",
+         "exampleRuby": "きれいな {声|こえ}ですね。",
+         "exampleZh": "好好听的声音啊。"
+        },
+        {
+         "id": "w182",
+         "word": "風邪",
+         "reading": "かぜ",
+         "romaji": "kaze",
+         "zh": "感冒",
+         "example": "姉は 風邪です。",
+         "exampleRuby": "{姉|あね}は {風邪|かぜ}です。",
+         "exampleZh": "姐姐感冒了。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "hitob1",
+         "words": [
+          "w089",
+          "w008",
+          "w009",
+          "w137",
+          "w005",
+          "w039"
+         ]
+        },
+        {
+         "id": "hitob2",
+         "words": [
+          "w063",
+          "w055",
+          "w077",
+          "w082",
+          "w109",
+          "w107"
+         ]
+        },
+        {
+         "id": "hitob3",
+         "words": [
+          "w044",
+          "w182"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ie",
+       "name": "いえ・まち",
+       "token": "basho",
+       "words": [
+        {
+         "id": "w012",
+         "word": "家",
+         "reading": "いえ",
+         "romaji": "ie",
+         "zh": "房子；家",
+         "example": "大きい 家ですね。",
+         "exampleRuby": "{大|おお}きい {家|いえ}ですね。",
+         "exampleZh": "好大的房子啊。"
+        },
+        {
+         "id": "w382",
+         "word": "部屋",
+         "reading": "へや",
+         "romaji": "heya",
+         "zh": "房间",
+         "example": "私の 部屋は 二階です。",
+         "exampleRuby": "{私|わたし}の {部屋|へや}は {二階|にかい}です。",
+         "exampleZh": "我的房间在二楼。"
+        },
+        {
+         "id": "w378",
+         "word": "ふろ",
+         "reading": "ふろ",
+         "romaji": "furo",
+         "zh": "浴室；洗澡",
+         "example": "ふろは どこですか。",
+         "exampleRuby": "ふろは どこですか。",
+         "exampleZh": "浴室在哪里？"
+        },
+        {
+         "id": "w099",
+         "word": "窓",
+         "reading": "まど",
+         "romaji": "mado",
+         "zh": "窗户",
+         "example": "あれは 部屋の 窓です。",
+         "exampleRuby": "あれは {部屋|へや}の {窓|まど}です。",
+         "exampleZh": "那是房间的窗户。"
+        },
+        {
+         "id": "w064",
+         "word": "戸",
+         "reading": "と",
+         "romaji": "to",
+         "zh": "（日式）门",
+         "example": "この 戸は 木です。",
+         "exampleRuby": "この {戸|と}は {木|き}です。",
+         "exampleZh": "这扇门是木头的。"
+        },
+        {
+         "id": "w111",
+         "word": "門",
+         "reading": "もん",
+         "romaji": "mon",
+         "zh": "大门",
+         "example": "大きい 門です。",
+         "exampleRuby": "{大|おお}きい {門|もん}です。",
+         "exampleZh": "是一座大门。"
+        },
+        {
+         "id": "w075",
+         "word": "庭",
+         "reading": "にわ",
+         "romaji": "niwa",
+         "zh": "院子",
+         "example": "きれいな 庭ですね。",
+         "exampleRuby": "きれいな {庭|にわ}ですね。",
+         "exampleZh": "好漂亮的院子啊。"
+        },
+        {
+         "id": "w103",
+         "word": "店",
+         "reading": "みせ",
+         "romaji": "mise",
+         "zh": "商店",
+         "example": "この 店は 安いです。",
+         "exampleRuby": "この {店|みせ}は {安|やす}いです。",
+         "exampleZh": "这家店便宜。"
+        },
+        {
+         "id": "w024",
+         "word": "駅",
+         "reading": "えき",
+         "romaji": "eki",
+         "zh": "车站",
+         "example": "駅は あそこです。",
+         "exampleRuby": "{駅|えき}は あそこです。",
+         "exampleZh": "车站在那边。"
+        },
+        {
+         "id": "w104",
+         "word": "道",
+         "reading": "みち",
+         "romaji": "michi",
+         "zh": "路",
+         "example": "この 道は 広いです。",
+         "exampleRuby": "この {道|みち}は {広|ひろ}いです。",
+         "exampleZh": "这条路很宽。"
+        },
+        {
+         "id": "w079",
+         "word": "橋",
+         "reading": "はし",
+         "romaji": "hashi",
+         "zh": "桥",
+         "example": "古い 橋です。",
+         "exampleRuby": "{古|ふる}い {橋|はし}です。",
+         "exampleZh": "是一座旧桥。"
+        },
+        {
+         "id": "w098",
+         "word": "町",
+         "reading": "まち",
+         "romaji": "machi",
+         "zh": "城镇",
+         "example": "小さい 町です。",
+         "exampleRuby": "{小|ちい}さい {町|まち}です。",
+         "exampleZh": "是个小镇。"
+        },
+        {
+         "id": "w108",
+         "word": "村",
+         "reading": "むら",
+         "romaji": "mura",
+         "zh": "村子",
+         "example": "ここは 私の 村です。",
+         "exampleRuby": "ここは {私|わたし}の {村|むら}です。",
+         "exampleZh": "这里是我的村子。"
+        },
+        {
+         "id": "w041",
+         "word": "国",
+         "reading": "くに",
+         "romaji": "kuni",
+         "zh": "国家",
+         "example": "どこの 国の 人ですか。",
+         "exampleRuby": "どこの {国|くに}の {人|ひと}ですか。",
+         "exampleZh": "是哪个国家的人？"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "ieb1",
+         "words": [
+          "w012",
+          "w382",
+          "w378",
+          "w099",
+          "w064",
+          "w111"
+         ]
+        },
+        {
+         "id": "ieb2",
+         "words": [
+          "w075",
+          "w103",
+          "w024",
+          "w104",
+          "w079",
+          "w098"
+         ]
+        },
+        {
+         "id": "ieb3",
+         "words": [
+          "w108",
+          "w041"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ichi",
+       "name": "いち・ほうこう",
+       "token": "basho",
+       "words": [
+        {
+         "id": "w020",
+         "word": "上",
+         "reading": "うえ",
+         "romaji": "ue",
+         "zh": "上面",
+         "example": "本は 机の 上です。",
+         "exampleRuby": "{本|ほん}は {机|つくえ}の {上|うえ}です。",
+         "exampleZh": "书在桌子上面。"
+        },
+        {
+         "id": "w051",
+         "word": "下",
+         "reading": "した",
+         "romaji": "shita",
+         "zh": "下面",
+         "example": "猫は いすの 下です。",
+         "exampleRuby": "{猫|ねこ}は いすの {下|した}です。",
+         "exampleZh": "猫在椅子下面。"
+        },
+        {
+         "id": "w069",
+         "word": "中",
+         "reading": "なか",
+         "romaji": "naka",
+         "zh": "里面；中间",
+         "example": "店の 中は 広いです。",
+         "exampleRuby": "{店|みせ}の {中|なか}は {広|ひろ}いです。",
+         "exampleZh": "店里面很宽。"
+        },
+        {
+         "id": "w057",
+         "word": "外",
+         "reading": "そと",
+         "romaji": "soto",
+         "zh": "外面",
+         "example": "外は 雨です。",
+         "exampleRuby": "{外|そと}は {雨|あめ}です。",
+         "exampleZh": "外面在下雨。"
+        },
+        {
+         "id": "w097",
+         "word": "前",
+         "reading": "まえ",
+         "romaji": "mae",
+         "zh": "前面",
+         "example": "駅の 前です。",
+         "exampleRuby": "{駅|えき}の {前|まえ}です。",
+         "exampleZh": "在车站前面。"
+        },
+        {
+         "id": "w007",
+         "word": "後",
+         "reading": "あと",
+         "romaji": "ato",
+         "zh": "之后；后面",
+         "example": "その 後は 雨でした。",
+         "exampleRuby": "その {後|あと}は {雨|あめ}でした。",
+         "exampleZh": "那之后下雨了。"
+        },
+        {
+         "id": "w114",
+         "word": "横",
+         "reading": "よこ",
+         "romaji": "yoko",
+         "zh": "旁边；横",
+         "example": "家の 横は 店です。",
+         "exampleRuby": "{家|いえ}の {横|よこ}は {店|みせ}です。",
+         "exampleZh": "房子旁边是商店。"
+        },
+        {
+         "id": "w101",
+         "word": "右",
+         "reading": "みぎ",
+         "romaji": "migi",
+         "zh": "右边",
+         "example": "駅は 右です。",
+         "exampleRuby": "{駅|えき}は {右|みぎ}です。",
+         "exampleZh": "车站在右边。"
+        },
+        {
+         "id": "w036",
+         "word": "北",
+         "reading": "きた",
+         "romaji": "kita",
+         "zh": "北",
+         "example": "北は 寒いです。",
+         "exampleRuby": "{北|きた}は {寒|さむ}いです。",
+         "exampleZh": "北边冷。"
+        },
+        {
+         "id": "w074",
+         "word": "西",
+         "reading": "にし",
+         "romaji": "nishi",
+         "zh": "西",
+         "example": "西の 空は 赤いです。",
+         "exampleRuby": "{西|にし}の {空|そら}は {赤|あか}いです。",
+         "exampleZh": "西边的天空是红的。"
+        },
+        {
+         "id": "w031",
+         "word": "角",
+         "reading": "かど",
+         "romaji": "kado",
+         "zh": "拐角",
+         "example": "店は あの 角です。",
+         "exampleRuby": "{店|みせ}は あの {角|かど}です。",
+         "exampleZh": "商店在那个拐角。"
+        },
+        {
+         "id": "w095",
+         "word": "辺",
+         "reading": "へん",
+         "romaji": "hen",
+         "zh": "一带；附近",
+         "example": "この 辺は 静かです。",
+         "exampleRuby": "この {辺|へん}は {静|しず}かです。",
+         "exampleZh": "这一带很安静。"
+        },
+        {
+         "id": "w285",
+         "word": "そば",
+         "reading": "そば",
+         "romaji": "soba",
+         "zh": "旁边；附近",
+         "example": "家は 駅の そばです。",
+         "exampleRuby": "{家|いえ}は {駅|えき}の そばです。",
+         "exampleZh": "家在车站旁边。"
+        },
+        {
+         "id": "w290",
+         "word": "たて",
+         "reading": "たて",
+         "romaji": "tate",
+         "zh": "竖；纵长",
+         "example": "たては 二メートルです。",
+         "exampleRuby": "たては {二|に}メートルです。",
+         "exampleZh": "竖着是两米。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "ichib1",
+         "words": [
+          "w020",
+          "w051",
+          "w069",
+          "w057",
+          "w097",
+          "w007"
+         ]
+        },
+        {
+         "id": "ichib2",
+         "words": [
+          "w114",
+          "w101",
+          "w036",
+          "w074",
+          "w031",
+          "w095"
+         ]
+        },
+        {
+         "id": "ichib3",
+         "words": [
+          "w285",
+          "w290"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "toki",
+       "name": "とき",
+       "token": "basho",
+       "words": [
+        {
+         "id": "w084",
+         "word": "春",
+         "reading": "はる",
+         "romaji": "haru",
+         "zh": "春天",
+         "example": "春が 好きです。",
+         "exampleRuby": "{春|はる}が {好|す}きです。",
+         "exampleZh": "喜欢春天。"
+        },
+        {
+         "id": "w070",
+         "word": "夏",
+         "reading": "なつ",
+         "romaji": "natsu",
+         "zh": "夏天",
+         "example": "夏は 暑いです。",
+         "exampleRuby": "{夏|なつ}は {暑|あつ}いです。",
+         "exampleZh": "夏天热。"
+        },
+        {
+         "id": "w003",
+         "word": "秋",
+         "reading": "あき",
+         "romaji": "aki",
+         "zh": "秋天",
+         "example": "秋の 空は 高いです。",
+         "exampleRuby": "{秋|あき}の {空|そら}は {高|たか}いです。",
+         "exampleZh": "秋天的天空很高。"
+        },
+        {
+         "id": "w094",
+         "word": "冬",
+         "reading": "ふゆ",
+         "romaji": "fuyu",
+         "zh": "冬天",
+         "example": "冬は 寒いですね。",
+         "exampleRuby": "{冬|ふゆ}は {寒|さむ}いですね。",
+         "exampleZh": "冬天冷呢。"
+        },
+        {
+         "id": "w004",
+         "word": "朝",
+         "reading": "あさ",
+         "romaji": "asa",
+         "zh": "早上",
+         "example": "朝は パンです。",
+         "exampleRuby": "{朝|あさ}は パンです。",
+         "exampleZh": "早上是面包。"
+        },
+        {
+         "id": "w092",
+         "word": "昼",
+         "reading": "ひる",
+         "romaji": "hiru",
+         "zh": "中午",
+         "example": "今は 昼です。",
+         "exampleRuby": "{今|いま}は {昼|ひる}です。",
+         "exampleZh": "现在是中午。"
+        },
+        {
+         "id": "w086",
+         "word": "晩",
+         "reading": "ばん",
+         "romaji": "ban",
+         "zh": "晚上",
+         "example": "晩ご飯は 何ですか。",
+         "exampleRuby": "{晩|ばん}ご{飯|はん}は {何|なん}ですか。",
+         "exampleZh": "晚饭是什么？"
+        },
+        {
+         "id": "w115",
+         "word": "夜",
+         "reading": "よる",
+         "romaji": "yoru",
+         "zh": "夜里",
+         "example": "夜は 暗いです。",
+         "exampleRuby": "{夜|よる}は {暗|くら}いです。",
+         "exampleZh": "夜里很暗。"
+        },
+        {
+         "id": "w016",
+         "word": "今",
+         "reading": "いま",
+         "romaji": "ima",
+         "zh": "现在",
+         "example": "今は 何時ですか。",
+         "exampleRuby": "{今|いま}は {何時|なんじ}ですか。",
+         "exampleZh": "现在几点？"
+        },
+        {
+         "id": "w198",
+         "word": "今日",
+         "reading": "きょう",
+         "romaji": "kyou",
+         "zh": "今天",
+         "example": "今日は 日曜日です。",
+         "exampleRuby": "{今日|きょう}は {日曜日|にちようび}です。",
+         "exampleZh": "今天是星期天。"
+        },
+        {
+         "id": "w216",
+         "word": "今朝",
+         "reading": "けさ",
+         "romaji": "kesa",
+         "zh": "今天早上",
+         "example": "今朝は 雨でした。",
+         "exampleRuby": "{今朝|けさ}は {雨|あめ}でした。",
+         "exampleZh": "今天早上下雨了。"
+        },
+        {
+         "id": "w237",
+         "word": "午後",
+         "reading": "ごご",
+         "romaji": "gogo",
+         "zh": "下午",
+         "example": "午後は 学校です。",
+         "exampleRuby": "{午後|ごご}は {学校|がっこう}です。",
+         "exampleZh": "下午在学校。"
+        },
+        {
+         "id": "w066",
+         "word": "年",
+         "reading": "とし",
+         "romaji": "toshi",
+         "zh": "年",
+         "example": "いい 年でした。",
+         "exampleRuby": "いい {年|とし}でした。",
+         "exampleZh": "是很好的一年。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "tokib1",
+         "words": [
+          "w084",
+          "w070",
+          "w003",
+          "w094",
+          "w004",
+          "w092"
+         ]
+        },
+        {
+         "id": "tokib2",
+         "words": [
+          "w086",
+          "w115",
+          "w016",
+          "w198",
+          "w216",
+          "w237"
+         ]
+        },
+        {
+         "id": "tokib3",
+         "words": [
+          "w066"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "yousu",
+       "name": "ようす",
+       "token": "hito",
+       "words": [
+        {
+         "id": "w047",
+         "word": "先",
+         "reading": "さき",
+         "romaji": "saki",
+         "zh": "前方；先",
+         "example": "駅は この 先です。",
+         "exampleRuby": "{駅|えき}は この {先|さき}です。",
+         "exampleZh": "车站在这前面。"
+        },
+        {
+         "id": "w061",
+         "word": "次",
+         "reading": "つぎ",
+         "romaji": "tsugi",
+         "zh": "下一个",
+         "example": "次は 私です。",
+         "exampleRuby": "{次|つぎ}は {私|わたし}です。",
+         "exampleZh": "下一个是我。"
+        },
+        {
+         "id": "w385",
+         "word": "ほか",
+         "reading": "ほか",
+         "romaji": "hoka",
+         "zh": "其他",
+         "example": "ほかの 人は 誰ですか。",
+         "exampleRuby": "ほかの {人|ひと}は {誰|だれ}ですか。",
+         "exampleZh": "其他的人是谁？"
+        },
+        {
+         "id": "w030",
+         "word": "方",
+         "reading": "かた",
+         "romaji": "kata",
+         "zh": "位（人的敬称）；方法",
+         "example": "あの 方は 先生です。",
+         "exampleRuby": "あの {方|かた}は {先生|せんせい}です。",
+         "exampleZh": "那位是老师。"
+        },
+        {
+         "id": "w018",
+         "word": "嫌",
+         "reading": "いや",
+         "romaji": "iya",
+         "zh": "讨厌",
+         "example": "雨は 嫌です。",
+         "exampleRuby": "{雨|あめ}は {嫌|いや}です。",
+         "exampleZh": "讨厌下雨。"
+        },
+        {
+         "id": "w268",
+         "word": "好き",
+         "reading": "すき",
+         "romaji": "suki",
+         "zh": "喜欢",
+         "example": "犬が 好きです。",
+         "exampleRuby": "{犬|いぬ}が {好|す}きです。",
+         "exampleZh": "喜欢狗。"
+        },
+        {
+         "id": "w381",
+         "word": "下手",
+         "reading": "へた",
+         "romaji": "heta",
+         "zh": "不擅长",
+         "example": "私は 歌が 下手です。",
+         "exampleRuby": "{私|わたし}は {歌|うた}が {下手|へた}です。",
+         "exampleZh": "我唱歌不好。"
+        },
+        {
+         "id": "w134",
+         "word": "いい",
+         "reading": "いい",
+         "romaji": "ii",
+         "zh": "好",
+         "example": "いい 天気ですね。",
+         "exampleRuby": "いい {天気|てんき}ですね。",
+         "exampleZh": "天气真好啊。"
+        },
+        {
+         "id": "w090",
+         "word": "暇",
+         "reading": "ひま",
+         "romaji": "hima",
+         "zh": "空闲",
+         "example": "今日は 暇です。",
+         "exampleRuby": "{今日|きょう}は {暇|ひま}です。",
+         "exampleZh": "今天有空。"
+        },
+        {
+         "id": "w145",
+         "word": "意味",
+         "reading": "いみ",
+         "romaji": "imi",
+         "zh": "意思",
+         "example": "この 言葉の 意味は 何ですか。",
+         "exampleRuby": "この {言葉|ことば}の {意味|いみ}は {何|なん}ですか。",
+         "exampleZh": "这个词的意思是什么？"
+        },
+        {
+         "id": "w085",
+         "word": "半",
+         "reading": "はん",
+         "romaji": "han",
+         "zh": "一半；半",
+         "example": "今は 三時半です。",
+         "exampleRuby": "{今|いま}は {三時半|さんじはん}です。",
+         "exampleZh": "现在是三点半。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "yousub1",
+         "words": [
+          "w047",
+          "w061",
+          "w385",
+          "w030",
+          "w018",
+          "w268"
+         ]
+        },
+        {
+         "id": "yousub2",
+         "words": [
+          "w381",
+          "w134",
+          "w090",
+          "w145",
+          "w085"
+         ]
+        }
+       ]
+      }
+     ],
+     "tokens": [
+      {
+       "id": "hito",
+       "name": "ひとの あかし",
+       "npc": "n-vinyl-1"
+      },
+      {
+       "id": "basho",
+       "name": "ばしょの あかし",
+       "npc": "n-sprout-2"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "うごき",
+     "grammar": [
+      "g010",
+      "g003",
+      "g008",
+      "g007"
+     ],
+     "sections": [
+      {
+       "id": "iku",
+       "name": "いく・くる",
+       "token": "ugoki",
+       "words": [
+        {
+         "id": "w136",
+         "word": "行く",
+         "reading": "いく",
+         "romaji": "iku",
+         "zh": "去",
+         "example": "駅へ 行く。",
+         "exampleRuby": "{駅|えき}へ {行|い}く。",
+         "exampleZh": "去车站。"
+        },
+        {
+         "id": "w213",
+         "word": "来る",
+         "reading": "くる",
+         "romaji": "kuru",
+         "zh": "来",
+         "example": "友だちが 来る。",
+         "exampleRuby": "{友|とも}だちが {来|く}る。",
+         "exampleZh": "朋友来。"
+        },
+        {
+         "id": "w310",
+         "word": "出る",
+         "reading": "でる",
+         "romaji": "deru",
+         "zh": "出去；离开",
+         "example": "家を 出る。",
+         "exampleRuby": "{家|いえ}を {出|で}る。",
+         "exampleZh": "离开家。"
+        },
+        {
+         "id": "w302",
+         "word": "着く",
+         "reading": "つく",
+         "romaji": "tsuku",
+         "zh": "到达",
+         "example": "駅に 着く。",
+         "exampleRuby": "{駅|えき}に {着|つ}く。",
+         "exampleZh": "到达车站。"
+        },
+        {
+         "id": "w344",
+         "word": "乗る",
+         "reading": "のる",
+         "romaji": "noru",
+         "zh": "乘坐",
+         "example": "バスに 乗る。",
+         "exampleRuby": "バスに {乗|の}る。",
+         "exampleZh": "坐公交车。"
+        },
+        {
+         "id": "w318",
+         "word": "飛ぶ",
+         "reading": "とぶ",
+         "romaji": "tobu",
+         "zh": "飞",
+         "example": "鳥が 飛ぶ。",
+         "exampleRuby": "{鳥|とり}が {飛|と}ぶ。",
+         "exampleZh": "鸟飞。"
+        },
+        {
+         "id": "w289",
+         "word": "立つ",
+         "reading": "たつ",
+         "romaji": "tatsu",
+         "zh": "站",
+         "example": "門の 前に 立つ。",
+         "exampleRuby": "{門|もん}の {前|まえ}に {立|た}つ。",
+         "exampleZh": "站在大门前面。"
+        },
+        {
+         "id": "w341",
+         "word": "寝る",
+         "reading": "ねる",
+         "romaji": "neru",
+         "zh": "睡觉",
+         "example": "夜 十時に 寝る。",
+         "exampleRuby": "{夜|よる} {十時|じゅうじ}に {寝|ね}る。",
+         "exampleZh": "晚上十点睡觉。"
+        },
+        {
+         "id": "w271",
+         "word": "住む",
+         "reading": "すむ",
+         "romaji": "sumu",
+         "zh": "居住",
+         "example": "村に 住む。",
+         "exampleRuby": "{村|むら}に {住|す}む。",
+         "exampleZh": "住在村子里。"
+        },
+        {
+         "id": "w119",
+         "word": "会う",
+         "reading": "あう",
+         "romaji": "au",
+         "zh": "见面",
+         "example": "駅で 友だちに 会う。",
+         "exampleRuby": "{駅|えき}で {友|とも}だちに {会|あ}う。",
+         "exampleZh": "在车站和朋友见面。"
+        },
+        {
+         "id": "w398",
+         "word": "待つ",
+         "reading": "まつ",
+         "romaji": "matsu",
+         "zh": "等待",
+         "example": "ここで 待つ。",
+         "exampleRuby": "ここで {待|ま}つ。",
+         "exampleZh": "在这里等。"
+        },
+        {
+         "id": "w426",
+         "word": "呼ぶ",
+         "reading": "よぶ",
+         "romaji": "yobu",
+         "zh": "叫；呼唤",
+         "example": "犬を 呼ぶ。",
+         "exampleRuby": "{犬|いぬ}を {呼|よ}ぶ。",
+         "exampleZh": "叫狗。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "ikub1",
+         "words": [
+          "w136",
+          "w213",
+          "w310",
+          "w302",
+          "w344",
+          "w318"
+         ]
+        },
+        {
+         "id": "ikub2",
+         "words": [
+          "w289",
+          "w341",
+          "w271",
+          "w119",
+          "w398",
+          "w426"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "miru",
+       "name": "みる・きく",
+       "token": "ugoki",
+       "words": [
+        {
+         "id": "w404",
+         "word": "見る",
+         "reading": "みる",
+         "romaji": "miru",
+         "zh": "看",
+         "example": "空を 見る。",
+         "exampleRuby": "{空|そら}を {見|み}る。",
+         "exampleZh": "看天空。"
+        },
+        {
+         "id": "w193",
+         "word": "聞く",
+         "reading": "きく",
+         "romaji": "kiku",
+         "zh": "听",
+         "example": "歌を 聞く。",
+         "exampleRuby": "{歌|うた}を {聞|き}く。",
+         "exampleZh": "听歌。"
+        },
+        {
+         "id": "w135",
+         "word": "言う",
+         "reading": "いう",
+         "romaji": "iu",
+         "zh": "说",
+         "example": "名前を 言う。",
+         "exampleRuby": "{名前|なまえ}を {言|い}う。",
+         "exampleZh": "说名字。"
+        },
+        {
+         "id": "w427",
+         "word": "読む",
+         "reading": "よむ",
+         "romaji": "yomu",
+         "zh": "读",
+         "example": "本を 読む。",
+         "exampleRuby": "{本|ほん}を {読|よ}む。",
+         "exampleZh": "读书。"
+        },
+        {
+         "id": "w180",
+         "word": "書く",
+         "reading": "かく",
+         "romaji": "kaku",
+         "zh": "写",
+         "example": "紙に 字を 書く。",
+         "exampleRuby": "{紙|かみ}に {字|じ}を {書|か}く。",
+         "exampleZh": "在纸上写字。"
+        },
+        {
+         "id": "w256",
+         "word": "知る",
+         "reading": "しる",
+         "romaji": "shiru",
+         "zh": "知道；得知",
+         "example": "答えを 知る。",
+         "exampleRuby": "{答|こた}えを {知|し}る。",
+         "exampleZh": "知道答案。",
+         "note": "知る 是瞬间动词，辞书形表示「得知」；日常表示「知道」多用「知っています」"
+        },
+        {
+         "id": "w322",
+         "word": "撮る",
+         "reading": "とる",
+         "romaji": "toru",
+         "zh": "拍（照）",
+         "example": "写真を 撮る。",
+         "exampleRuby": "{写真|しゃしん}を {撮|と}る。",
+         "exampleZh": "拍照片。"
+        },
+        {
+         "id": "w361",
+         "word": "弾く",
+         "reading": "ひく",
+         "romaji": "hiku",
+         "zh": "弹（乐器）",
+         "example": "ピアノを 弾く。",
+         "exampleRuby": "ピアノを {弾|ひ}く。",
+         "exampleZh": "弹钢琴。"
+        },
+        {
+         "id": "w329",
+         "word": "鳴く",
+         "reading": "なく",
+         "romaji": "naku",
+         "zh": "（动物）叫",
+         "example": "猫が 鳴く。",
+         "exampleRuby": "{猫|ねこ}が {鳴|な}く。",
+         "exampleZh": "猫叫。"
+        },
+        {
+         "id": "w371",
+         "word": "吹く",
+         "reading": "ふく",
+         "romaji": "fuku",
+         "zh": "吹；刮",
+         "example": "風が 吹く。",
+         "exampleRuby": "{風|かぜ}が {吹|ふ}く。",
+         "exampleZh": "刮风。"
+        },
+        {
+         "id": "w242",
+         "word": "咲く",
+         "reading": "さく",
+         "romaji": "saku",
+         "zh": "开（花）",
+         "example": "花が 咲く。",
+         "exampleRuby": "{花|はな}が {咲|さ}く。",
+         "exampleZh": "花开。"
+        },
+        {
+         "id": "w376",
+         "word": "降る",
+         "reading": "ふる",
+         "romaji": "furu",
+         "zh": "下（雨、雪）",
+         "example": "雨が 降る。",
+         "exampleRuby": "{雨|あめ}が {降|ふ}る。",
+         "exampleZh": "下雨。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "mirub1",
+         "words": [
+          "w404",
+          "w193",
+          "w135",
+          "w427",
+          "w180",
+          "w256"
+         ]
+        },
+        {
+         "id": "mirub2",
+         "words": [
+          "w322",
+          "w361",
+          "w329",
+          "w371",
+          "w242",
+          "w376"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "motsu",
+       "name": "もつ・おく",
+       "token": "ugoki",
+       "words": [
+        {
+         "id": "w409",
+         "word": "持つ",
+         "reading": "もつ",
+         "romaji": "motsu",
+         "zh": "拿着",
+         "example": "かばんを 持つ。",
+         "exampleRuby": "かばんを {持|も}つ。",
+         "exampleZh": "拿着包。"
+        },
+        {
+         "id": "w321",
+         "word": "取る",
+         "reading": "とる",
+         "romaji": "toru",
+         "zh": "拿；取",
+         "example": "塩を 取る。",
+         "exampleRuby": "{塩|しお}を {取|と}る。",
+         "exampleZh": "拿盐。"
+        },
+        {
+         "id": "w162",
+         "word": "置く",
+         "reading": "おく",
+         "romaji": "oku",
+         "zh": "放",
+         "example": "本を 机に 置く。",
+         "exampleRuby": "{本|ほん}を {机|つくえ}に {置|お}く。",
+         "exampleZh": "把书放在桌子上。"
+        },
+        {
+         "id": "w295",
+         "word": "出す",
+         "reading": "だす",
+         "romaji": "dasu",
+         "zh": "拿出；寄出",
+         "example": "手紙を 出す。",
+         "exampleRuby": "{手紙|てがみ}を {出|だ}す。",
+         "exampleZh": "寄信。"
+        },
+        {
+         "id": "w165",
+         "word": "押す",
+         "reading": "おす",
+         "romaji": "osu",
+         "zh": "按；推",
+         "example": "ボタンを 押す。",
+         "exampleRuby": "ボタンを {押|お}す。",
+         "exampleZh": "按按钮。"
+        },
+        {
+         "id": "w362",
+         "word": "引く",
+         "reading": "ひく",
+         "romaji": "hiku",
+         "zh": "拉",
+         "example": "戸を 引く。",
+         "exampleRuby": "{戸|と}を {引|ひ}く。",
+         "exampleZh": "拉门。"
+        },
+        {
+         "id": "w357",
+         "word": "貼る",
+         "reading": "はる",
+         "romaji": "haru",
+         "zh": "贴",
+         "example": "切手を 貼る。",
+         "exampleRuby": "{切手|きって}を {貼|は}る。",
+         "exampleZh": "贴邮票。"
+        },
+        {
+         "id": "w204",
+         "word": "切る",
+         "reading": "きる",
+         "romaji": "kiru",
+         "zh": "切；剪",
+         "example": "紙を 切る。",
+         "exampleRuby": "{紙|かみ}を {切|き}る。",
+         "exampleZh": "剪纸。"
+        },
+        {
+         "id": "w122",
+         "word": "開く",
+         "reading": "あく",
+         "romaji": "aku",
+         "zh": "开（门窗自己开）",
+         "example": "窓が 開く。",
+         "exampleRuby": "{窓|まど}が {開|あ}く。",
+         "exampleZh": "窗户开了。"
+        },
+        {
+         "id": "w217",
+         "word": "消す",
+         "reading": "けす",
+         "romaji": "kesu",
+         "zh": "关掉；擦掉",
+         "example": "電気を 消す。",
+         "exampleRuby": "{電気|でんき}を {消|け}す。",
+         "exampleZh": "关灯。"
+        },
+        {
+         "id": "w181",
+         "word": "貸す",
+         "reading": "かす",
+         "romaji": "kasu",
+         "zh": "借出",
+         "example": "友だちに 本を 貸す。",
+         "exampleRuby": "{友|とも}だちに {本|ほん}を {貸|か}す。",
+         "exampleZh": "把书借给朋友。"
+        },
+        {
+         "id": "w152",
+         "word": "売る",
+         "reading": "うる",
+         "romaji": "uru",
+         "zh": "卖",
+         "example": "店で 肉を 売る。",
+         "exampleRuby": "{店|みせ}で {肉|にく}を {売|う}る。",
+         "exampleZh": "在店里卖肉。"
+        },
+        {
+         "id": "w176",
+         "word": "買う",
+         "reading": "かう",
+         "romaji": "kau",
+         "zh": "买",
+         "example": "傘を 買う。",
+         "exampleRuby": "{傘|かさ}を {買|か}う。",
+         "exampleZh": "买伞。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "motsub1",
+         "words": [
+          "w409",
+          "w321",
+          "w162",
+          "w295",
+          "w165",
+          "w362"
+         ]
+        },
+        {
+         "id": "motsub2",
+         "words": [
+          "w357",
+          "w204",
+          "w122",
+          "w217",
+          "w181",
+          "w152"
+         ]
+        },
+        {
+         "id": "motsub3",
+         "words": [
+          "w176"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "kiru",
+       "name": "きる・のむ",
+       "token": "ugoki",
+       "words": [
+        {
+         "id": "w203",
+         "word": "着る",
+         "reading": "きる",
+         "romaji": "kiru",
+         "zh": "穿（上衣）",
+         "example": "服を 着る。",
+         "exampleRuby": "{服|ふく}を {着|き}る。",
+         "exampleZh": "穿衣服。"
+        },
+        {
+         "id": "w349",
+         "word": "はく",
+         "reading": "はく",
+         "romaji": "haku",
+         "zh": "穿（鞋、裤子）",
+         "example": "靴を はく。",
+         "exampleRuby": "{靴|くつ}を はく。",
+         "exampleZh": "穿鞋。"
+        },
+        {
+         "id": "w339",
+         "word": "脱ぐ",
+         "reading": "ぬぐ",
+         "romaji": "nugu",
+         "zh": "脱",
+         "example": "靴を 脱ぐ。",
+         "exampleRuby": "{靴|くつ}を {脱|ぬ}ぐ。",
+         "exampleZh": "脱鞋。"
+        },
+        {
+         "id": "w343",
+         "word": "飲む",
+         "reading": "のむ",
+         "romaji": "nomu",
+         "zh": "喝",
+         "example": "お茶を 飲む。",
+         "exampleRuby": "お{茶|ちゃ}を {飲|の}む。",
+         "exampleZh": "喝茶。"
+        },
+        {
+         "id": "w267",
+         "word": "吸う",
+         "reading": "すう",
+         "romaji": "suu",
+         "zh": "吸",
+         "example": "空気を 吸う。",
+         "exampleRuby": "{空気|くうき}を {吸|す}う。",
+         "exampleZh": "吸空气。"
+        },
+        {
+         "id": "w244",
+         "word": "差す",
+         "reading": "さす",
+         "romaji": "sasu",
+         "zh": "撑（伞）",
+         "example": "傘を 差す。",
+         "exampleRuby": "{傘|かさ}を {差|さ}す。",
+         "exampleZh": "撑伞。"
+        },
+        {
+         "id": "w131",
+         "word": "ある",
+         "reading": "ある",
+         "romaji": "aru",
+         "zh": "有（东西）",
+         "example": "箱に かぎが ある。",
+         "exampleRuby": "{箱|はこ}に かぎが ある。",
+         "exampleZh": "箱子里有钥匙。"
+        },
+        {
+         "id": "w148",
+         "word": "いる",
+         "reading": "いる",
+         "romaji": "iru",
+         "zh": "有；在（人、动物）",
+         "example": "庭に 猫が いる。",
+         "exampleRuby": "{庭|にわ}に {猫|ねこ}が いる。",
+         "exampleZh": "院子里有猫。"
+        },
+        {
+         "id": "w147",
+         "word": "要る",
+         "reading": "いる",
+         "romaji": "iru",
+         "zh": "需要",
+         "example": "お金が 要る。",
+         "exampleRuby": "お{金|かね}が {要|い}る。",
+         "exampleZh": "需要钱。"
+        },
+        {
+         "id": "w272",
+         "word": "する",
+         "reading": "する",
+         "romaji": "suru",
+         "zh": "做",
+         "example": "宿題を する。",
+         "exampleRuby": "{宿題|しゅくだい}を する。",
+         "exampleZh": "做作业。"
+        },
+        {
+         "id": "w416",
+         "word": "やる",
+         "reading": "やる",
+         "romaji": "yaru",
+         "zh": "做；玩",
+         "example": "ゲームを やる。",
+         "exampleRuby": "ゲームを やる。",
+         "exampleZh": "玩游戏。"
+        },
+        {
+         "id": "w337",
+         "word": "なる",
+         "reading": "なる",
+         "romaji": "naru",
+         "zh": "变成",
+         "example": "春に なる。",
+         "exampleRuby": "{春|はる}に なる。",
+         "exampleZh": "到春天了。"
+        },
+        {
+         "id": "w252",
+         "word": "死ぬ",
+         "reading": "しぬ",
+         "romaji": "shinu",
+         "zh": "死",
+         "example": "虫が 死ぬ。",
+         "exampleRuby": "{虫|むし}が {死|し}ぬ。",
+         "exampleZh": "虫子死去。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "kirub1",
+         "words": [
+          "w203",
+          "w349",
+          "w339",
+          "w343",
+          "w267",
+          "w244"
+         ]
+        },
+        {
+         "id": "kirub2",
+         "words": [
+          "w131",
+          "w148",
+          "w147",
+          "w272",
+          "w416",
+          "w337"
+         ]
+        },
+        {
+         "id": "kirub3",
+         "words": [
+          "w252"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tsunagi",
+       "name": "ことばの つなぎ",
+       "token": "kotoba",
+       "words": [
+        {
+         "id": "w269",
+         "word": "すぐ",
+         "reading": "すぐ",
+         "romaji": "sugu",
+         "zh": "马上；就在附近",
+         "example": "駅は すぐ そこです。",
+         "exampleRuby": "{駅|えき}は すぐ そこです。",
+         "exampleZh": "车站就在那里。"
+        },
+        {
+         "id": "w323",
+         "word": "どう",
+         "reading": "どう",
+         "romaji": "dou",
+         "zh": "怎么样",
+         "example": "日本は どうですか。",
+         "exampleRuby": "{日本|にほん}は どうですか。",
+         "exampleZh": "日本怎么样？"
+        },
+        {
+         "id": "w330",
+         "word": "なぜ",
+         "reading": "なぜ",
+         "romaji": "naze",
+         "zh": "为什么",
+         "example": "それは なぜですか。",
+         "exampleRuby": "それは なぜですか。",
+         "exampleZh": "那是为什么？"
+        },
+        {
+         "id": "w396",
+         "word": "また",
+         "reading": "また",
+         "romaji": "mata",
+         "zh": "又；再",
+         "example": "また 雨です。",
+         "exampleRuby": "また {雨|あめ}です。",
+         "exampleZh": "又是雨天。"
+        },
+        {
+         "id": "w397",
+         "word": "まだ",
+         "reading": "まだ",
+         "romaji": "mada",
+         "zh": "还；仍然",
+         "example": "まだ 朝です。",
+         "exampleRuby": "まだ {朝|あさ}です。",
+         "exampleZh": "还是早上。"
+        },
+        {
+         "id": "w408",
+         "word": "もう",
+         "reading": "もう",
+         "romaji": "mou",
+         "zh": "已经",
+         "example": "もう 夜です。",
+         "exampleRuby": "もう {夜|よる}です。",
+         "exampleZh": "已经是晚上了。"
+        },
+        {
+         "id": "w423",
+         "word": "よく",
+         "reading": "よく",
+         "romaji": "yoku",
+         "zh": "好好地；常常",
+         "example": "よく 見る。",
+         "exampleRuby": "よく {見|み}る。",
+         "exampleZh": "好好看。"
+        },
+        {
+         "id": "w157",
+         "word": "ええ",
+         "reading": "ええ",
+         "romaji": "ee",
+         "zh": "嗯；是",
+         "example": "ええ、そうです。",
+         "exampleRuby": "ええ、そうです。",
+         "exampleZh": "嗯，是的。"
+        },
+        {
+         "id": "w345",
+         "word": "はい",
+         "reading": "はい",
+         "romaji": "hai",
+         "zh": "是的",
+         "example": "はい、私です。",
+         "exampleRuby": "はい、{私|わたし}です。",
+         "exampleZh": "是的，是我。"
+        },
+        {
+         "id": "w240",
+         "word": "さあ",
+         "reading": "さあ",
+         "romaji": "saa",
+         "zh": "来吧；好啦",
+         "example": "さあ、どうぞ。",
+         "exampleRuby": "さあ、どうぞ。",
+         "exampleZh": "来，请。"
+        },
+        {
+         "id": "w263",
+         "word": "じゃ",
+         "reading": "じゃ",
+         "romaji": "ja",
+         "zh": "那么",
+         "example": "じゃ、また。",
+         "exampleRuby": "じゃ、また。",
+         "exampleZh": "那么，再见。"
+        },
+        {
+         "id": "w308",
+         "word": "では",
+         "reading": "では",
+         "romaji": "dewa",
+         "zh": "那么（郑重）",
+         "example": "では、次です。",
+         "exampleRuby": "では、{次|つぎ}です。",
+         "exampleZh": "那么，下一个。"
+        },
+        {
+         "id": "w309",
+         "word": "でも",
+         "reading": "でも",
+         "romaji": "demo",
+         "zh": "但是",
+         "example": "でも、雨です。",
+         "exampleRuby": "でも、{雨|あめ}です。",
+         "exampleZh": "但是，在下雨。"
+        },
+        {
+         "id": "w331",
+         "word": "など",
+         "reading": "など",
+         "romaji": "nado",
+         "zh": "等等",
+         "example": "肉や 魚などです。",
+         "exampleRuby": "{肉|にく}や {魚|さかな}などです。",
+         "exampleZh": "是肉和鱼等等。"
+        },
+        {
+         "id": "w428",
+         "word": "より",
+         "reading": "より",
+         "romaji": "yori",
+         "zh": "比",
+         "example": "犬より 猫が 好きです。",
+         "exampleRuby": "{犬|いぬ}より {猫|ねこ}が {好|す}きです。",
+         "exampleZh": "比起狗，更喜欢猫。"
+        }
+       ],
+       "blocks": [
+        {
+         "id": "tsunagib1",
+         "words": [
+          "w269",
+          "w323",
+          "w330",
+          "w396",
+          "w397",
+          "w408"
+         ]
+        },
+        {
+         "id": "tsunagib2",
+         "words": [
+          "w423",
+          "w157",
+          "w345",
+          "w240",
+          "w263",
+          "w308"
+         ]
+        },
+        {
+         "id": "tsunagib3",
+         "words": [
+          "w309",
+          "w331",
+          "w428"
+         ]
+        }
+       ]
+      }
+     ],
+     "tokens": [
+      {
+       "id": "ugoki",
+       "name": "うごきの あかし",
+       "npc": "n-wrench-2"
+      },
+      {
+       "id": "kotoba",
+       "name": "つなぎの あかし",
+       "npc": "n-wrench-2"
+      }
+     ]
+    }
+   ],
+   "tokenQuiz": {
+    "passRate": 0.8,
+    "questions": 5
+   }
+  }
+ }
+}

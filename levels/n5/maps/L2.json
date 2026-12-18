@@ -1,0 +1,151 @@
+{
+ "id": "L2",
+ "name": "峡谷の足跡",
+ "type": "overworld",
+ "cols": 96,
+ "rows": 72,
+ "map": [
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "........................................................MMMMM...................................",
+  "........................................................MMMMM...................................",
+  "...........s...................s.........s.s..s.........MMMMM.............ss....................",
+  ".............................................s..s.s.....MMMMM..............s.......s............",
+  "..................s........s...s......s.............s...MMDMM..........................s........",
+  "...................s.....s......................s.........=.....s...........................s...",
+  "..................s................ss.....................=................................s....",
+  "..............................s.........s.................=..............s......s.....s.........",
+  "..........................................................=................s...........s........",
+  "........................................................s.=.....................................",
+  "........................s.......s..........s..............=.....................................",
+  "................................s.....s...................=.s......s.............s..............",
+  "........................s...............s.................=........s..................s.........",
+  "....s......................s...........................ss.=..s....................s.............",
+  ".......s...s..........................ss....s.............=.s...s.......s............s..........",
+  "..........s...............s........s......................=........................s..s.s.......",
+  "................................s......................s..=.....................................",
+  "..............s.................................s.........=.....................................",
+  ".............s............................................=...............................s.s...",
+  ".....s............s...........s..............s...........s=......................s..............",
+  ".==============================================================================================.",
+  "...s..............s..................................................ss..s...s......s...........",
+  "..........................s..............s..........s.............s.......s.....................",
+  "..................................................s..s..........................................",
+  ".....................s.....s................s..................................s................",
+  "....s..............................................s.............s..............................",
+  "........................................s....s...........................s.................s....",
+  "...............................................................s................................",
+  ".................................................................s........s.............s.......",
+  "....s......................................s............................................s.......",
+  "........s................................................s......................................",
+  "...........................s.............................s..............s......s...s............",
+  ".............s................s.....s................s...s..................s...................",
+  ".......s....s...................s....................s...................s......................",
+  "..........s.................................................................s..s................",
+  "..........s.....s..........s...........s.......s.....s..........................................",
+  "...............................s...........................s....................................",
+  ".................................s...............................s..............................",
+  ".....................................s....................s.......................s.............",
+  "................................................................................................",
+  "................................................................................................",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+ ],
+ "spawn": {
+  "x": 3,
+  "y": 36,
+  "dir": "right"
+ },
+ "objects": [],
+ "mountains": [],
+ "exits": [
+  {
+   "id": "L2-to-L1",
+   "kind": "level",
+   "at": {
+    "x": 2,
+    "y": 36
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 90,
+    "y": 36,
+    "dir": "left"
+   },
+   "promptText": "平野へ 戻りますか？"
+  },
+  {
+   "id": "L2-to-L3",
+   "kind": "level",
+   "at": {
+    "x": 94,
+    "y": 36
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L3"
+   },
+   "spawnAt": {
+    "x": 3,
+    "y": 36,
+    "dir": "right"
+   },
+   "require": {
+    "item": "small_boat"
+   },
+   "denyText": "ここから 先は 海だ。小船が 要る。",
+   "promptText": "海辺へ 向かいますか？"
+  }
+ ],
+ "encounter": {
+  "chance": 0.08,
+  "minSteps": 6,
+  "safeRadius": 3,
+  "tiles": [
+   "."
+  ],
+  "monsters": []
+ },
+ "penalty": {},
+ "progression": {},
+ "shops": [],
+ "npcs": [],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": [],
+ "story": [],
+ "battle": [],
+ "grammar": [],
+ "unlock": []
+}

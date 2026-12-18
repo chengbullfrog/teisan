@@ -1,0 +1,24 @@
+{
+  "bgm": {
+    "title": "theme",
+    "village": "village",
+    "field": "field",
+    "learn": "learn",
+    "battle": "battle",
+    "intro": "intro"
+  },
+  "sfx": {
+    "shipLand": "ship-land",
+    "typewriter": "text-blip",
+    "spellOk": "spell-ok",
+    "spellNg": "spell-ng",
+    "timeout": "timeout",
+    "shieldBreak": "shield-break",
+    "enrage": "enrage",
+    "victory": "victory",
+    "defeat": "defeat",
+    "menuOpen": "menu-open",
+    "menuClose": "menu-close",
+    "save": "save"
+  }
+}

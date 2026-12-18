@@ -1,0 +1,2875 @@
+{
+ "version": 2,
+ "level": "n5",
+ "note": "每个模板绑定一张语法卡；槽位 pos 为精确匹配；scene 声明可复用场景",
+ "posGroups": {
+  "N": [
+   "n",
+   "pn",
+   "num",
+   "adj-no",
+   "exp",
+   "int"
+  ],
+  "PN": [
+   "pn"
+  ],
+  "NUM": [
+   "num"
+  ],
+  "VT": [
+   "vt",
+   "vs"
+  ],
+  "VI": [
+   "vi"
+  ],
+  "V": [
+   "vt",
+   "vi",
+   "v1",
+   "v5r",
+   "v5k",
+   "v5u",
+   "v5s",
+   "v5m",
+   "v5b",
+   "vs"
+  ],
+  "AI": [
+   "adj-i",
+   "adj-no"
+  ],
+  "AN": [
+   "adj-na"
+  ],
+  "ADV": [
+   "adv"
+  ]
+ },
+ "templates": [
+  {
+   "id": "tpl_001",
+   "grammarId": "g001",
+   "stage": 3,
+   "pattern": "あまり{0}くない",
+   "zh": "不太……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_002",
+   "grammarId": "g002",
+   "stage": 3,
+   "pattern": "{0}の後で",
+   "zh": "在……之后",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_003",
+   "grammarId": "g003",
+   "stage": 1,
+   "pattern": "{0}は{1}だ",
+   "zh": "……是……（口语）",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_004",
+   "grammarId": "g004",
+   "stage": 3,
+   "pattern": "{0}だけ",
+   "zh": "只有……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_005",
+   "grammarId": "g005",
+   "stage": 2,
+   "pattern": "{0}で{1}",
+   "zh": "用……做……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_006",
+   "grammarId": "g006",
+   "stage": 2,
+   "pattern": "{0}で{1}",
+   "zh": "在……做……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_007",
+   "grammarId": "g007",
+   "stage": 1,
+   "pattern": "{0}は{1}ではありません",
+   "zh": "……不是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_008",
+   "grammarId": "g008",
+   "stage": 1,
+   "pattern": "{0}は{1}でした",
+   "zh": "……过去是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_009",
+   "grammarId": "g009",
+   "stage": 1,
+   "pattern": "{0}は{1}でしょう",
+   "zh": "……大概是……吧",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_010",
+   "grammarId": "g010",
+   "stage": 1,
+   "pattern": "{0}は{1}です",
+   "zh": "……是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_011",
+   "grammarId": "g011",
+   "stage": 2,
+   "pattern": "{0}へ{1}",
+   "zh": "向……（去）",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vi"
+     ],
+     "posGroup": "VI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_012",
+   "grammarId": "g012",
+   "stage": 3,
+   "pattern": "{0}に{1}がある",
+   "zh": "……有……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_013",
+   "grammarId": "g013",
+   "stage": 2,
+   "pattern": "{0}ですが{1}です",
+   "zh": "虽然……但是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_014",
+   "grammarId": "g014",
+   "stage": 3,
+   "pattern": "{0}がほしい",
+   "zh": "想要……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_015",
+   "grammarId": "g015",
+   "stage": 3,
+   "pattern": "{0}は{1}が上手です",
+   "zh": "……擅长……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_016",
+   "grammarId": "g016",
+   "stage": 2,
+   "pattern": "{0}が{1}",
+   "zh": "……（主语）是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_017",
+   "grammarId": "g017",
+   "stage": 3,
+   "pattern": "{0}は{1}が好きです",
+   "zh": "……喜欢……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_018",
+   "grammarId": "g018",
+   "stage": 3,
+   "pattern": "{0}ごろ",
+   "zh": "……左右（时间）",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_019",
+   "grammarId": "g019",
+   "stage": 1,
+   "pattern": "{0}か{1}",
+   "zh": "……或者……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_020",
+   "grammarId": "g020",
+   "stage": 1,
+   "pattern": "{0}は{1}ですか",
+   "zh": "……是……吗？",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_021",
+   "grammarId": "g021",
+   "stage": 2,
+   "pattern": "{0}から{1}まで",
+   "zh": "从……到……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_022",
+   "grammarId": "g022",
+   "stage": 2,
+   "pattern": "{0}ですから{1}",
+   "zh": "因为……所以……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_023",
+   "grammarId": "g023",
+   "stage": 1,
+   "pattern": "{0}は{1}です",
+   "zh": "这里是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "pn"
+     ],
+     "posGroup": "PN"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_024",
+   "grammarId": "g024",
+   "stage": 1,
+   "pattern": "{0}{1}は{2}です",
+   "zh": "这……是……",
+   "damage": 26,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 2,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_025",
+   "grammarId": "g025",
+   "stage": 1,
+   "pattern": "{0}は{1}です",
+   "zh": "这个是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "pn"
+     ],
+     "posGroup": "PN"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_026",
+   "grammarId": "g026",
+   "stage": 3,
+   "pattern": "{0}くない",
+   "zh": "不……（形容词否定）",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_027",
+   "grammarId": "g027",
+   "stage": 3,
+   "pattern": "{0}くなりました",
+   "zh": "变得……了",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_028",
+   "grammarId": "g028",
+   "stage": 3,
+   "pattern": "{0}ぐらい",
+   "zh": "大约……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_029",
+   "grammarId": "g029",
+   "stage": 3,
+   "pattern": "{0}くて{1}",
+   "zh": "又……又……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_030",
+   "grammarId": "g030",
+   "stage": 3,
+   "pattern": "まだ{0}ていません",
+   "zh": "还没有……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_031",
+   "grammarId": "g031",
+   "stage": 2,
+   "pattern": "{0}まで{1}",
+   "zh": "到……为止",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vi"
+     ],
+     "posGroup": "VI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_032",
+   "grammarId": "g032",
+   "stage": 3,
+   "pattern": "{0}の前に",
+   "zh": "在……之前",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_033",
+   "grammarId": "g033",
+   "stage": 3,
+   "pattern": "{0}を{1}ません",
+   "zh": "不……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_034",
+   "grammarId": "g034",
+   "stage": 3,
+   "pattern": "{0}を{1}ませんでした",
+   "zh": "没有……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_035",
+   "grammarId": "g035",
+   "stage": 3,
+   "pattern": "{0}ませんか",
+   "zh": "要不要……？",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_036",
+   "grammarId": "g036",
+   "stage": 3,
+   "pattern": "{0}を{1}ました",
+   "zh": "……了",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_037",
+   "grammarId": "g037",
+   "stage": 3,
+   "pattern": "{0}ましょう",
+   "zh": "一起……吧",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_038",
+   "grammarId": "g038",
+   "stage": 3,
+   "pattern": "{0}ましょうか",
+   "zh": "要不要我……？",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_039",
+   "grammarId": "g039",
+   "stage": 3,
+   "pattern": "{0}を{1}ます",
+   "zh": "……（敬体）",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_040",
+   "grammarId": "g040",
+   "stage": 2,
+   "pattern": "{0}も{1}です",
+   "zh": "……也是……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_041",
+   "grammarId": "g041",
+   "stage": 3,
+   "pattern": "もう{0}ました",
+   "zh": "已经……了",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_042",
+   "grammarId": "g042",
+   "stage": 3,
+   "pattern": "{0}な{1}",
+   "zh": "……的……（な形容词）",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "adj-na"
+     ],
+     "posGroup": "AN"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_043",
+   "grammarId": "g043",
+   "stage": 3,
+   "pattern": "{0}ながら{1}",
+   "zh": "一边……一边……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_044",
+   "grammarId": "g044",
+   "stage": 3,
+   "pattern": "{0}ない",
+   "zh": "不……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_045",
+   "grammarId": "g045",
+   "stage": 3,
+   "pattern": "{0}ないでください",
+   "zh": "请不要……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_046",
+   "grammarId": "g046",
+   "stage": 3,
+   "pattern": "{0}なければなりません",
+   "zh": "必须……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_047",
+   "grammarId": "g047",
+   "stage": 3,
+   "pattern": "{0}なくてもいいです",
+   "zh": "不必……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_048",
+   "grammarId": "g048",
+   "stage": 1,
+   "pattern": "{0}を{1}ました",
+   "zh": "做了某个……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_049",
+   "grammarId": "g049",
+   "stage": 3,
+   "pattern": "何も{0}ません",
+   "zh": "什么都没……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_050",
+   "grammarId": "g050",
+   "stage": 1,
+   "pattern": "{0}は{1}ですね",
+   "zh": "……是……吧",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_051",
+   "grammarId": "g051",
+   "stage": 2,
+   "pattern": "{0}に{1}",
+   "zh": "去……／在……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vi"
+     ],
+     "posGroup": "VI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_052",
+   "grammarId": "g052",
+   "stage": 2,
+   "pattern": "{0}に{1}回",
+   "zh": "每……次",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "num"
+     ],
+     "posGroup": "NUM"
+    }
+   ]
+  },
+  {
+   "id": "tpl_053",
+   "grammarId": "g053",
+   "stage": 3,
+   "pattern": "{0}へ{1}に行きます",
+   "zh": "去……做……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_054",
+   "grammarId": "g054",
+   "stage": 2,
+   "pattern": "{0}に{1}をあげます",
+   "zh": "给……送……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_055",
+   "grammarId": "g055",
+   "stage": 2,
+   "pattern": "{0}に{1}があります",
+   "zh": "……有……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_056",
+   "grammarId": "g056",
+   "stage": 3,
+   "pattern": "{0}にします",
+   "zh": "决定要……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_057",
+   "grammarId": "g057",
+   "stage": 2,
+   "pattern": "{0}に{1}",
+   "zh": "在……（时间）做……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vi"
+     ],
+     "posGroup": "VI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_058",
+   "grammarId": "g058",
+   "stage": 2,
+   "pattern": "{0}の{1}",
+   "zh": "……的……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_059",
+   "grammarId": "g059",
+   "stage": 3,
+   "pattern": "{0}の方が{1}より{2}",
+   "zh": "……比……更……",
+   "damage": 26,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 2,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_060",
+   "grammarId": "g060",
+   "stage": 3,
+   "pattern": "{0}の中で{1}が一番{2}",
+   "zh": "……中最……",
+   "damage": 26,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 2,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_061",
+   "grammarId": "g061",
+   "stage": 2,
+   "pattern": "{0}を{1}",
+   "zh": "把……（做）",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_062",
+   "grammarId": "g062",
+   "stage": 3,
+   "pattern": "{0}をください",
+   "zh": "请给我……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_063",
+   "grammarId": "g063",
+   "stage": 3,
+   "pattern": "{0}た",
+   "zh": "……了（过去）",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_064",
+   "grammarId": "g064",
+   "stage": 3,
+   "pattern": "{0}たことがあります",
+   "zh": "曾经……过",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_065",
+   "grammarId": "g065",
+   "stage": 3,
+   "pattern": "{0}たい",
+   "zh": "想……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_066",
+   "grammarId": "g066",
+   "stage": 3,
+   "pattern": "{0}たり{1}たりします",
+   "zh": "又……又……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_067",
+   "grammarId": "g067",
+   "stage": 3,
+   "pattern": "{0}て{1}",
+   "zh": "……然后……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_068",
+   "grammarId": "g068",
+   "stage": 3,
+   "pattern": "{0}を{1}ています",
+   "zh": "正在……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  },
+  {
+   "id": "tpl_069",
+   "grammarId": "g069",
+   "stage": 3,
+   "pattern": "{0}てから{1}",
+   "zh": "……之后……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_070",
+   "grammarId": "g070",
+   "stage": 3,
+   "pattern": "{0}てください",
+   "zh": "请……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_071",
+   "grammarId": "g071",
+   "stage": 3,
+   "pattern": "{0}てもいいですか",
+   "zh": "可以……吗？",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_072",
+   "grammarId": "g072",
+   "stage": 3,
+   "pattern": "{0}てはいけません",
+   "zh": "不可以……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vi",
+      "v1",
+      "v5r",
+      "v5k",
+      "v5u",
+      "v5s",
+      "v5m",
+      "v5b",
+      "vs"
+     ],
+     "posGroup": "V"
+    }
+   ]
+  },
+  {
+   "id": "tpl_073",
+   "grammarId": "g073",
+   "stage": 2,
+   "pattern": "{0}と{1}",
+   "zh": "……和……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_074",
+   "grammarId": "g074",
+   "stage": 1,
+   "pattern": "{0}という{1}",
+   "zh": "叫做……的……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_075",
+   "grammarId": "g075",
+   "stage": 3,
+   "pattern": "{0}と{1}とどちらが{2}",
+   "zh": "……和……哪个更……？",
+   "damage": 26,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 2,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_076",
+   "grammarId": "g076",
+   "stage": 2,
+   "pattern": "{0}と{1}",
+   "zh": "和……一起……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "vi"
+     ],
+     "posGroup": "VI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_077",
+   "grammarId": "g077",
+   "stage": 2,
+   "pattern": "{0}は{1}",
+   "zh": "……是……（主题）",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_078",
+   "grammarId": "g078",
+   "stage": 2,
+   "pattern": "{0}や{1}",
+   "zh": "……和……等",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_079",
+   "grammarId": "g079",
+   "stage": 1,
+   "pattern": "{0}は{1}ですよ",
+   "zh": "……是……哦",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    }
+   ]
+  },
+  {
+   "id": "tpl_080",
+   "grammarId": "g080",
+   "stage": 3,
+   "pattern": "{0}より{1}",
+   "zh": "比……更……",
+   "damage": 22,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop",
+    "quiz"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "n",
+      "pn",
+      "num",
+      "adj-no",
+      "exp",
+      "int"
+     ],
+     "posGroup": "N"
+    },
+    {
+     "index": 1,
+     "pos": [
+      "adj-i",
+      "adj-no"
+     ],
+     "posGroup": "AI"
+    }
+   ]
+  },
+  {
+   "id": "tpl_081",
+   "grammarId": "g081",
+   "stage": 3,
+   "pattern": "全然{0}ません",
+   "zh": "完全不……",
+   "damage": 20,
+   "scenes": [
+    "boss",
+    "learn",
+    "shop"
+   ],
+   "slots": [
+    {
+     "index": 0,
+     "pos": [
+      "vt",
+      "vs"
+     ],
+     "posGroup": "VT"
+    }
+   ]
+  }
+ ]
+}

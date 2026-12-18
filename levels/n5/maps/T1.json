@@ -1,0 +1,198 @@
+{
+ "id": "T1",
+ "name": "道具屋",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffXfffffffffw",
+  "wffffffffXfffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 12,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "id": "T1-out",
+   "kind": "door",
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 18,
+    "y": 31,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "npc_scavenger",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 2,
+   "npcId": "n-wrench-1"
+  },
+  {
+   "type": "shelf",
+   "x": 3,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 4,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 14,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 15,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 16,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "container",
+   "x": 3,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "wreck",
+   "x": 16,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 2,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 17,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "sign",
+   "x": 12,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "npcs": [
+  {
+   "id": "n-wrench-1",
+   "portrait": "scavenger",
+   "name": "道具屋の親方",
+   "lines": [
+    {
+     "who": "道具屋の親方",
+     "ja": "やあ、{旅人|たびびと}。{機械|きかい}の{調子|ちょうし}はどうだい？",
+     "zh": "嘿，旅人。机器还好使吗？",
+     "jaRuby": "やあ、{旅人|たびびと}。{機械|きかい}の{調子|ちょうし}はどうだい？"
+    }
+   ]
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [],
+  "monsters": []
+ },
+ "shops": [],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": []
+}

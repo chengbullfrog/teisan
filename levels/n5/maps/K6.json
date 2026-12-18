@@ -1,0 +1,138 @@
+{
+ "id": "K6",
+ "name": "レコード屋の小屋",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 12,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "id": "K6-out",
+   "kind": "door",
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 78,
+    "y": 34,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "npc_vinyl",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 2,
+   "npcId": "n-vinyl-3"
+  },
+  {
+   "type": "bed",
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 15,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 16,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 3,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 16,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "npcs": [
+  {
+   "id": "n-vinyl-3",
+   "portrait": "vinyl",
+   "name": "レコード屋",
+   "lines": [
+    {
+     "who": "レコード屋",
+     "ja": "{古|ふる}い{歌|うた}を{聴|き}くかい？　{言葉|ことば}が{残|のこ}ってるのは、{歌|うた}だけさ。",
+     "zh": "要听老歌吗？词语还留着的，只剩歌了。",
+     "jaRuby": "{古|ふる}い{歌|うた}を{聴|き}くかい？　{言葉|ことば}が{残|のこ}ってるのは、{歌|うた}だけさ。"
+    },
+    {
+     "who": "レコード屋",
+     "ja": "{歌詞|かし}を{覚|おぼ}えると、{言葉|ことば}が{身|み}につくよ。",
+     "zh": "记住歌词，词语就上身了。",
+     "jaRuby": "{歌詞|かし}を{覚|おぼ}えると、{言葉|ことば}が{身|み}につくよ。"
+    },
+    {
+     "who": "レコード屋",
+     "ja": "また{寄|よ}っておくれ。",
+     "zh": "再来坐坐。",
+     "jaRuby": "また{寄|よ}っておくれ。"
+    }
+   ]
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [],
+  "monsters": []
+ },
+ "shops": [],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": []
+}

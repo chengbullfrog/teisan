@@ -1,0 +1,2812 @@
+{
+ "level": "n4",
+ "source": "OpenJLPT (CC BY-SA 4.0)",
+ "count": 98,
+ "zh_missing": 5,
+ "points": [
+  {
+   "id": "g001",
+   "srcId": "ageru-kureru-morau",
+   "pattern": "あげる / くれる / もらう",
+   "reading": "",
+   "romaji": "ageru / kureru / morau",
+   "formation": "Noun (receiver) + に + Noun + を + あげる / Noun (giver) + が + Noun + を + くれる / Noun (giver) + に + Noun + を + もらう",
+   "meaning_zh": "给予/被给予/获得",
+   "meaning_en": "give (to someone else); give (to me or my group); receive",
+   "notes_zh": "给予某人；某人给予；获得",
+   "tags": [
+    "giving-receiving"
+   ],
+   "examples": [
+    {
+     "ja": "私は弟に古いゲームをあげた。",
+     "en": "I gave my old game to my little brother."
+    },
+    {
+     "ja": "姉が誕生日にかわいいかばんをくれました。",
+     "en": "My older sister gave me a cute bag for my birthday."
+    },
+    {
+     "ja": "友達から旅行のおみやげをもらった。",
+     "en": "I got a souvenir from my friend's trip."
+    }
+   ]
+  },
+  {
+   "id": "g002",
+   "srcId": "aida-aida-ni",
+   "pattern": "〜間 / 〜間に",
+   "reading": "〜あいだ / 〜あいだに",
+   "romaji": "aida / aida ni",
+   "formation": "Verb-te + いる / Verb-dict / Noun + の + 間（に）",
+   "meaning_zh": "在...期间",
+   "meaning_en": "while; during (the whole time); at some point during",
+   "notes_zh": "在某个时间段内；整个时间段里",
+   "tags": [
+    "time",
+    "simultaneity"
+   ],
+   "examples": [
+    {
+     "ja": "夏休みの間、祖父の家にいました。",
+     "en": "I stayed at my grandfather's house during the summer vacation."
+    },
+    {
+     "ja": "母が寝ている間に、部屋を掃除した。",
+     "en": "I cleaned my room while my mother was asleep."
+    },
+    {
+     "ja": "電車を待っている間、ずっと本を読んでいた。",
+     "en": "I read a book the whole time I was waiting for the train."
+    }
+   ]
+  },
+  {
+   "id": "g003",
+   "srcId": "ba",
+   "pattern": "〜ば",
+   "reading": "",
+   "romaji": "ba",
+   "formation": "Verb-ba / i-Adj stem + ければ / na-Adj + なら / Noun + なら",
+   "meaning_zh": "如果",
+   "meaning_en": "if",
+   "notes_zh": "如果",
+   "tags": [
+    "condition"
+   ],
+   "examples": [
+    {
+     "ja": "この道をまっすぐ行けば、駅に着きます。",
+     "en": "If you go straight along this road, you'll reach the station."
+    },
+    {
+     "ja": "安ければ、買いたいです。",
+     "en": "If it's cheap, I'd like to buy it."
+    },
+    {
+     "ja": "分からないことがあれば、いつでも聞いてください。",
+     "en": "If there's anything you don't understand, feel free to ask anytime."
+    }
+   ]
+  },
+  {
+   "id": "g004",
+   "srcId": "ba-yokatta",
+   "pattern": "〜ばよかった",
+   "reading": "",
+   "romaji": "ba yokatta",
+   "formation": "Verb-ba + よかった / Verb-nai stem + なければよかった",
+   "meaning_zh": "本该...就好了",
+   "meaning_en": "should have (done); I wish I had",
+   "notes_zh": "本来应该做却没有做；我希望我做了",
+   "tags": [
+    "regret"
+   ],
+   "examples": [
+    {
+     "ja": "もっと早く家を出ればよかった。",
+     "en": "I should have left home earlier."
+    },
+    {
+     "ja": "あんなこと、言わなければよかった。",
+     "en": "I wish I hadn't said that."
+    },
+    {
+     "ja": "傘を持ってくればよかったなあ。",
+     "en": "I wish I'd brought an umbrella."
+    }
+   ]
+  },
+  {
+   "id": "g005",
+   "srcId": "bakari",
+   "pattern": "〜ばかり",
+   "reading": "",
+   "romaji": "bakari",
+   "formation": "Noun + ばかり",
+   "meaning_zh": "只有...才",
+   "meaning_en": "nothing but; only; all",
+   "notes_zh": "仅仅；全部都是",
+   "tags": [
+    "limitation",
+    "criticism"
+   ],
+   "examples": [
+    {
+     "ja": "弟は肉ばかり食べて、野菜を食べない。",
+     "en": "My little brother eats nothing but meat and won't touch vegetables."
+    },
+    {
+     "ja": "このクラスは女の子ばかりだ。",
+     "en": "This class is all girls."
+    },
+    {
+     "ja": "最近は雨の日ばかりで、洗濯ができない。",
+     "en": "It's been nothing but rainy days lately, so I can't do the laundry."
+    }
+   ]
+  },
+  {
+   "id": "g006",
+   "srcId": "chuu-juu",
+   "pattern": "〜中",
+   "reading": "〜ちゅう / 〜じゅう",
+   "romaji": "chuu / juu",
+   "formation": "Noun + 中",
+   "meaning_zh": "在...中",
+   "meaning_en": "in the middle of; during (ちゅう); throughout; all over (じゅう)",
+   "notes_zh": "在...期间；到处",
+   "tags": [
+    "time",
+    "range"
+   ],
+   "examples": [
+    {
+     "ja": "父は今、電話中です。",
+     "en": "My father is on the phone right now."
+    },
+    {
+     "ja": "昨日は一日中雨が降っていた。",
+     "en": "It rained all day yesterday."
+    },
+    {
+     "ja": "この歌は世界中で知られている。",
+     "en": "This song is known all over the world."
+    }
+   ]
+  },
+  {
+   "id": "g007",
+   "srcId": "darou",
+   "pattern": "〜だろう",
+   "reading": "",
+   "romaji": "darou",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + だろう",
+   "meaning_zh": "大概",
+   "meaning_en": "probably; I suppose (plain form of でしょう)",
+   "notes_zh": "可能；我猜",
+   "tags": [
+    "conjecture"
+   ],
+   "examples": [
+    {
+     "ja": "明日はたぶん晴れるだろう。",
+     "en": "It will probably be sunny tomorrow."
+    },
+    {
+     "ja": "彼女はもう家に着いただろう。",
+     "en": "She has probably gotten home by now."
+    },
+    {
+     "ja": "この問題は子どもには難しいだろうと思います。",
+     "en": "I think this problem is probably too hard for children."
+    }
+   ]
+  },
+  {
+   "id": "g008",
+   "srcId": "dasu",
+   "pattern": "〜出す",
+   "reading": "〜だす",
+   "romaji": "dasu",
+   "formation": "Verb-stem + 出す",
+   "meaning_zh": "突然开始做",
+   "meaning_en": "suddenly start doing; burst out",
+   "notes_zh": "突然做起某事",
+   "tags": [
+    "time",
+    "surprise"
+   ],
+   "examples": [
+    {
+     "ja": "赤ちゃんが急に泣き出した。",
+     "en": "The baby suddenly burst out crying."
+    },
+    {
+     "ja": "さっきまで晴れていたのに、急に雨が降り出した。",
+     "en": "It was sunny until a moment ago, but suddenly it started to rain."
+    }
+   ]
+  },
+  {
+   "id": "g009",
+   "srcId": "de-gozaimasu",
+   "pattern": "〜でございます",
+   "reading": "",
+   "romaji": "de gozaimasu",
+   "formation": "Noun / na-Adj + でございます",
+   "meaning_zh": "是(非常礼貌)",
+   "meaning_en": "is; am; are (very polite copula)",
+   "notes_zh": "是；我是；你们是(敬语)",
+   "tags": [
+    "politeness",
+    "formal"
+   ],
+   "examples": [
+    {
+     "ja": "お手洗いはあちらでございます。",
+     "en": "The restroom is over there."
+    },
+    {
+     "ja": "こちらが、お部屋のかぎでございます。",
+     "en": "Here is your room key."
+    },
+    {
+     "ja": "はい、山田商店でございます。",
+     "en": "Hello, Yamada Shoten speaking."
+    }
+   ]
+  },
+  {
+   "id": "g010",
+   "srcId": "de-mo-suggestion",
+   "pattern": "〜でも（suggestion）",
+   "reading": "",
+   "romaji": "de mo (suggestion)",
+   "formation": "Noun + でも",
+   "meaning_zh": "或者什么",
+   "meaning_en": "or something (softening a suggestion)",
+   "notes_zh": "软化建议时使用",
+   "tags": [
+    "suggestion",
+    "example"
+   ],
+   "examples": [
+    {
+     "ja": "ちょっと休んで、コーヒーでも飲みませんか。",
+     "en": "Why don't we take a break and have a coffee or something?"
+    },
+    {
+     "ja": "雨だから、家でゲームでもしよう。",
+     "en": "It's raining, so let's play a game or something at home."
+    },
+    {
+     "ja": "暇なら、本でも読んだら？",
+     "en": "If you're bored, why not read a book or something?"
+    }
+   ]
+  },
+  {
+   "id": "g011",
+   "srcId": "e-ro",
+   "pattern": "〜え / 〜ろ",
+   "reading": "",
+   "romaji": "e / ro",
+   "formation": "Verb-dict (Group 1: final u → e) / Verb-stem + ろ (Group 2)",
+   "meaning_zh": "做吧！（命令式；直白的指令）",
+   "meaning_en": "do it! (imperative form; blunt command)",
+   "notes_zh": "表示命令或请求，语气较粗鲁。",
+   "tags": [
+    "command",
+    "conjugation"
+   ],
+   "examples": [
+    {
+     "ja": "早く起きろ！遅刻するぞ。",
+     "en": "Get up already! You'll be late."
+    },
+    {
+     "ja": "危ない！止まれ！",
+     "en": "Look out! Stop!"
+    },
+    {
+     "ja": "がんばれ！あと少しだ！",
+     "en": "Go for it! Just a little more!"
+    }
+   ]
+  },
+  {
+   "id": "g012",
+   "srcId": "eru-rareru-potential",
+   "pattern": "〜える / 〜られる（potential）",
+   "reading": "",
+   "romaji": "eru / rareru (potential)",
+   "formation": "Verb-dict (Group 1: final u → e) + る / Verb-nai stem + られる (Group 2)",
+   "meaning_zh": "能... / 能被...（可能态）",
+   "meaning_en": "can; be able to (potential form)",
+   "notes_zh": "表示能够或可以做某事。",
+   "tags": [
+    "ability",
+    "conjugation"
+   ],
+   "examples": [
+    {
+     "ja": "私は漢字が二百ぐらい読めます。",
+     "en": "I can read about two hundred kanji."
+    },
+    {
+     "ja": "兄は辛い料理が食べられない。",
+     "en": "My older brother can't eat spicy food."
+    },
+    {
+     "ja": "明日のパーティーに来られますか。",
+     "en": "Can you come to the party tomorrow?"
+    }
+   ]
+  },
+  {
+   "id": "g013",
+   "srcId": "ga-suru",
+   "pattern": "〜がする",
+   "reading": "",
+   "romaji": "ga suru",
+   "formation": "Noun + がする",
+   "meaning_zh": "感知到...",
+   "meaning_en": "(a smell, sound, taste or feeling) is perceived",
+   "notes_zh": "感知到某种气味、声音、味道或感觉。",
+   "tags": [
+    "state",
+    "emotion"
+   ],
+   "examples": [
+    {
+     "ja": "台所からいいにおいがする。",
+     "en": "There's a nice smell coming from the kitchen."
+    },
+    {
+     "ja": "外で変な音がしました。",
+     "en": "I heard a strange noise outside."
+    },
+    {
+     "ja": "このお茶は少し甘い味がする。",
+     "en": "This tea tastes slightly sweet."
+    }
+   ]
+  },
+  {
+   "id": "g014",
+   "srcId": "garu",
+   "pattern": "〜がる",
+   "reading": "",
+   "romaji": "garu",
+   "formation": "i-Adj stem / na-Adj + がる",
+   "meaning_zh": "显得...",
+   "meaning_en": "(someone else) feels; shows signs of feeling",
+   "notes_zh": "表现出某种感受。",
+   "tags": [
+    "emotion",
+    "appearance"
+   ],
+   "examples": [
+    {
+     "ja": "妹は暗い所を怖がる。",
+     "en": "My little sister is scared of dark places."
+    },
+    {
+     "ja": "祖母は孫に会えなくて寂しがっている。",
+     "en": "My grandmother is lonely because she can't see her grandchildren."
+    },
+    {
+     "ja": "息子は新しい自転車をほしがっている。",
+     "en": "My son wants a new bicycle."
+    }
+   ]
+  },
+  {
+   "id": "g015",
+   "srcId": "hajimeru-owaru-tsuzukeru",
+   "pattern": "〜始める / 〜終わる / 〜続ける",
+   "reading": "〜はじめる / 〜おわる / 〜つづける",
+   "romaji": "hajimeru / owaru / tsuzukeru",
+   "formation": "Verb-stem + 始める / Verb-stem + 終わる / Verb-stem + 続ける",
+   "meaning_zh": "开始做... / 结束做... / 继续做...",
+   "meaning_en": "start doing; finish doing; keep doing",
+   "notes_zh": "表示开始、结束或持续进行的动作。",
+   "tags": [
+    "time",
+    "sequence"
+   ],
+   "examples": [
+    {
+     "ja": "去年からギターを習い始めました。",
+     "en": "I started learning guitar last year."
+    },
+    {
+     "ja": "その本、読み終わったら貸してくれない？",
+     "en": "When you finish reading that book, could you lend it to me?"
+    },
+    {
+     "ja": "三時間も歩き続けて、足が痛くなった。",
+     "en": "My feet started to hurt after walking for three hours straight."
+    }
+   ]
+  },
+  {
+   "id": "g016",
+   "srcId": "hazu-da",
+   "pattern": "〜はずだ",
+   "reading": "",
+   "romaji": "hazu da",
+   "formation": "Verb-plain / i-Adj + はずだ / na-Adj + な + はずだ / Noun + の + はずだ",
+   "meaning_zh": "应该；理所当然",
+   "meaning_en": "should be; is expected to (based on reasoning)",
+   "notes_zh": "基于推理认为是这样",
+   "tags": [
+    "conjecture"
+   ],
+   "examples": [
+    {
+     "ja": "荷物は明日届くはずです。",
+     "en": "The package should arrive tomorrow."
+    },
+    {
+     "ja": "彼は十年もアメリカに住んでいたから、英語が上手なはずだ。",
+     "en": "He lived in America for ten years, so his English should be good."
+    },
+    {
+     "ja": "おかしいな。かぎはここに置いたはずなのに。",
+     "en": "That's strange. I'm sure I put the keys here."
+    }
+   ]
+  },
+  {
+   "id": "g017",
+   "srcId": "hazu-ga-nai",
+   "pattern": "〜はずがない",
+   "reading": "",
+   "romaji": "hazu ga nai",
+   "formation": "Verb-plain / i-Adj + はずがない / na-Adj + な + はずがない / Noun + の + はずがない",
+   "meaning_zh": "不可能；绝无可能",
+   "meaning_en": "can't be; there's no way that",
+   "notes_zh": "完全排除某事的可能性",
+   "tags": [
+    "conjecture",
+    "negation"
+   ],
+   "examples": [
+    {
+     "ja": "あんなにまじめな人がうそをつくはずがない。",
+     "en": "There's no way someone that earnest would lie."
+    },
+    {
+     "ja": "今日は日曜日だから、銀行が開いているはずがない。",
+     "en": "It's Sunday, so the bank can't be open."
+    },
+    {
+     "ja": "かぎはちゃんとかけたから、ドアが開いているはずがない。",
+     "en": "I definitely locked it, so there's no way the door is open."
+    }
+   ]
+  },
+  {
+   "id": "g018",
+   "srcId": "hodo-nai",
+   "pattern": "〜ほど〜ない",
+   "reading": "",
+   "romaji": "hodo ... nai",
+   "formation": "Noun / Verb-plain + ほど + i-Adj-ku + ない / na-Adj + ではない",
+   "meaning_zh": "不如...那么...",
+   "meaning_en": "not as ... as",
+   "notes_zh": "不如同样程度的另一事物",
+   "tags": [
+    "comparison",
+    "negation"
+   ],
+   "examples": [
+    {
+     "ja": "今年の夏は去年ほど暑くない。",
+     "en": "This summer isn't as hot as last year."
+    },
+    {
+     "ja": "私の町は東京ほどにぎやかではありません。",
+     "en": "My town isn't as lively as Tokyo."
+    },
+    {
+     "ja": "テストは思ったほど難しくなかった。",
+     "en": "The test wasn't as hard as I'd expected."
+    }
+   ]
+  },
+  {
+   "id": "g019",
+   "srcId": "hou-ga-ii",
+   "pattern": "〜ほうがいい",
+   "reading": "",
+   "romaji": "hou ga ii",
+   "formation": "Verb-ta / Verb-nai + ほうがいい",
+   "meaning_zh": "最好选择后者",
+   "meaning_en": "had better; should",
+   "notes_zh": "更合适，更适合",
+   "tags": [
+    "advice"
+   ],
+   "examples": [
+    {
+     "ja": "熱があるなら、病院に行ったほうがいいですよ。",
+     "en": "If you have a fever, you'd better go to the hospital."
+    },
+    {
+     "ja": "夜遅くに一人で歩かないほうがいい。",
+     "en": "You'd better not walk alone late at night."
+    },
+    {
+     "ja": "大事な書類は、コピーしておいたほうがいいですよ。",
+     "en": "It's a good idea to make copies of important documents."
+    }
+   ]
+  },
+  {
+   "id": "g020",
+   "srcId": "ka-dou-ka",
+   "pattern": "〜かどうか",
+   "reading": "",
+   "romaji": "ka dou ka",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + かどうか",
+   "meaning_zh": "是否",
+   "meaning_en": "whether or not",
+   "notes_zh": "是否做某事",
+   "tags": [
+    "question"
+   ],
+   "examples": [
+    {
+     "ja": "明日行けるかどうか、まだ分かりません。",
+     "en": "I don't know yet whether I can go tomorrow."
+    },
+    {
+     "ja": "この服が似合うかどうか、ちょっと着てみます。",
+     "en": "I'll try this on to see whether it suits me."
+    },
+    {
+     "ja": "そのレストランがおいしいかどうか、友達に聞いてみよう。",
+     "en": "I'll ask my friend whether that restaurant is any good."
+    }
+   ]
+  },
+  {
+   "id": "g021",
+   "srcId": "ka-embedded-question",
+   "pattern": "〜か（embedded question）",
+   "reading": "",
+   "romaji": "ka (embedded question)",
+   "formation": "Question word + ... + Verb-plain / i-Adj / na-Adj / Noun + か",
+   "meaning_zh": "嵌入疑问句",
+   "meaning_en": "embedded question (what, where, who, etc.)",
+   "notes_zh": "表示询问",
+   "tags": [
+    "question"
+   ],
+   "examples": [
+    {
+     "ja": "会議が何時に始まるか、教えてください。",
+     "en": "Please tell me what time the meeting starts."
+    },
+    {
+     "ja": "どこで財布をなくしたか、覚えていません。",
+     "en": "I don't remember where I lost my wallet."
+    },
+    {
+     "ja": "誰が窓を割ったか、知っていますか。",
+     "en": "Do you know who broke the window?"
+    }
+   ]
+  },
+  {
+   "id": "g022",
+   "srcId": "kamo-shirenai",
+   "pattern": "〜かもしれない",
+   "reading": "",
+   "romaji": "kamo shirenai",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + かもしれない",
+   "meaning_zh": "可能吗",
+   "meaning_en": "might; may; possibly",
+   "notes_zh": "表示可能性",
+   "tags": [
+    "possibility",
+    "conjecture"
+   ],
+   "examples": [
+    {
+     "ja": "午後から雨が降るかもしれません。",
+     "en": "It might rain in the afternoon."
+    },
+    {
+     "ja": "かぎがない。電車の中で落としたかもしれない。",
+     "en": "My keys are gone. I might have dropped them on the train."
+    },
+    {
+     "ja": "その話は本当かもしれない。",
+     "en": "That story might be true."
+    }
+   ]
+  },
+  {
+   "id": "g023",
+   "srcId": "kana-kashira",
+   "pattern": "〜かな / 〜かしら",
+   "reading": "",
+   "romaji": "kana / kashira",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + かな / かしら",
+   "meaning_zh": "呢/吗",
+   "meaning_en": "I wonder",
+   "notes_zh": "表示猜测或疑问",
+   "tags": [
+    "question",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "明日は晴れるかな。",
+     "en": "I wonder if it'll be sunny tomorrow."
+    },
+    {
+     "ja": "このお菓子、誰が買ってきたのかな。",
+     "en": "I wonder who bought these snacks."
+    },
+    {
+     "ja": "この服、私に似合うかしら。",
+     "en": "I wonder if this outfit suits me."
+    }
+   ]
+  },
+  {
+   "id": "g024",
+   "srcId": "kata",
+   "pattern": "〜方",
+   "reading": "〜かた",
+   "romaji": "kata",
+   "formation": "Verb-stem + 方",
+   "meaning_zh": "怎么做",
+   "meaning_en": "how to; way of doing",
+   "notes_zh": "表示方法",
+   "tags": [
+    "manner",
+    "nominalization"
+   ],
+   "examples": [
+    {
+     "ja": "この機械の使い方を教えてください。",
+     "en": "Please show me how to use this machine."
+    },
+    {
+     "ja": "この漢字の読み方が分かりません。",
+     "en": "I don't know how to read this kanji."
+    },
+    {
+     "ja": "祖母においしいみそ汁の作り方を習った。",
+     "en": "I learned how to make tasty miso soup from my grandmother."
+    }
+   ]
+  },
+  {
+   "id": "g025",
+   "srcId": "kedo-keredomo",
+   "pattern": "〜けど / 〜けれども",
+   "reading": "",
+   "romaji": "kedo / keredomo",
+   "formation": "Sentence + けど / けれども",
+   "meaning_zh": "但是/虽然",
+   "meaning_en": "but; although; (soft lead-in)",
+   "notes_zh": "转折连词",
+   "tags": [
+    "contrast",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "この店は高いけど、おいしい。",
+     "en": "This place is expensive, but the food is good."
+    },
+    {
+     "ja": "すみません、駅に行きたいんですけど、どう行けばいいですか。",
+     "en": "Excuse me, I'd like to get to the station. How do I get there?"
+    },
+    {
+     "ja": "何度も電話したけれども、誰も出なかった。",
+     "en": "I called several times, but nobody answered."
+    }
+   ]
+  },
+  {
+   "id": "g026",
+   "srcId": "kenjougo",
+   "pattern": "謙譲語",
+   "reading": "けんじょうご",
+   "romaji": "kenjougo",
+   "formation": "参る（行く・来る） / おる（いる） / いただく（食べる・飲む・もらう） / 申す（言う） / いたす（する） / 拝見する（見る） / 伺う（聞く・訪ねる）",
+   "meaning_zh": "謙譲語",
+   "meaning_en": "humble verbs; modest language for one's own actions",
+   "notes_zh": "表示自己的行为时谦逊",
+   "tags": [
+    "humble",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "明日の午後、そちらに伺います。",
+     "en": "I'll come to your office tomorrow afternoon."
+    },
+    {
+     "ja": "初めまして。リンと申します。",
+     "en": "Nice to meet you. My name is Lin."
+    },
+    {
+     "ja": "お手紙、拝見しました。",
+     "en": "I have read your letter."
+    }
+   ]
+  },
+  {
+   "id": "g027",
+   "srcId": "koto-ga-aru",
+   "pattern": "〜ことがある",
+   "reading": "",
+   "romaji": "koto ga aru",
+   "formation": "Verb-dict / Verb-nai + ことがある",
+   "meaning_zh": "〜ことがある",
+   "meaning_en": "sometimes; there are times when",
+   "notes_zh": "有时会有",
+   "tags": [
+    "tendency",
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "忙しいときは、朝ご飯を食べないことがあります。",
+     "en": "When I'm busy, I sometimes skip breakfast."
+    },
+    {
+     "ja": "この道は冬になると、雪で通れなくなることがある。",
+     "en": "In winter, this road sometimes becomes impassable because of snow."
+    },
+    {
+     "ja": "週末は家族で料理をすることがある。",
+     "en": "On weekends, my family sometimes cooks together."
+    }
+   ]
+  },
+  {
+   "id": "g028",
+   "srcId": "koto-ga-dekiru",
+   "pattern": "〜ことができる",
+   "reading": "",
+   "romaji": "koto ga dekiru",
+   "formation": "Verb-dict + ことができる",
+   "meaning_zh": "〜ことができる",
+   "meaning_en": "can; be able to; be possible to",
+   "notes_zh": "能够；可以；可能",
+   "tags": [
+    "ability",
+    "possibility"
+   ],
+   "examples": [
+    {
+     "ja": "この図書館では、本を二週間借りることができます。",
+     "en": "At this library, you can borrow books for two weeks."
+    },
+    {
+     "ja": "妹はピアノを弾くことができる。",
+     "en": "My little sister can play the piano."
+    },
+    {
+     "ja": "ここからは富士山を見ることができません。",
+     "en": "You can't see Mt. Fuji from here."
+    }
+   ]
+  },
+  {
+   "id": "g029",
+   "srcId": "koto-ni-naru",
+   "pattern": "〜ことになる",
+   "reading": "",
+   "romaji": "koto ni naru",
+   "formation": "Verb-dict / Verb-nai + ことになる",
+   "meaning_zh": "〜ことになる",
+   "meaning_en": "it has been decided that; it turns out that",
+   "notes_zh": "决定为；结果是",
+   "tags": [
+    "decision",
+    "result"
+   ],
+   "examples": [
+    {
+     "ja": "来年の春から、名古屋の店で働くことになりました。",
+     "en": "It's been decided that I'll work at the Nagoya store from next spring."
+    },
+    {
+     "ja": "今度の日曜日、クラスのみんなでバーベキューをすることになった。",
+     "en": "It's been settled that the whole class will have a barbecue this Sunday."
+    },
+    {
+     "ja": "友達の結婚式で、私がスピーチをすることになりました。",
+     "en": "It turns out I'll be giving a speech at my friend's wedding."
+    }
+   ]
+  },
+  {
+   "id": "g030",
+   "srcId": "koto-ni-suru",
+   "pattern": "〜ことにする",
+   "reading": "",
+   "romaji": "koto ni suru",
+   "formation": "Verb-dict / Verb-nai + ことにする",
+   "meaning_zh": "〜ことにする",
+   "meaning_en": "decide to",
+   "notes_zh": "决定做",
+   "tags": [
+    "decision"
+   ],
+   "examples": [
+    {
+     "ja": "健康のために、毎朝歩くことにした。",
+     "en": "I decided to walk every morning for my health."
+    },
+    {
+     "ja": "高かったので、買わないことにしました。",
+     "en": "It was expensive, so I decided not to buy it."
+    },
+    {
+     "ja": "もう遅いから、タクシーで帰ることにしよう。",
+     "en": "It's already late, so let's take a taxi home."
+    }
+   ]
+  },
+  {
+   "id": "g031",
+   "srcId": "ku-suru-ni-suru",
+   "pattern": "〜くする / 〜にする（make）",
+   "reading": "",
+   "romaji": "ku suru / ni suru",
+   "formation": "i-Adj-ku + する / na-Adj + に + する / Noun + に + する",
+   "meaning_zh": "使役",
+   "meaning_en": "make (something) ...; change something to a state",
+   "notes_zh": "让某物处于某种状态；改变某物的状态",
+   "tags": [
+    "change"
+   ],
+   "examples": [
+    {
+     "ja": "テレビの音を小さくしてください。",
+     "en": "Please turn the TV down."
+    },
+    {
+     "ja": "お客さんが来るから、部屋をきれいにしよう。",
+     "en": "We have guests coming, so let's tidy up the room."
+    },
+    {
+     "ja": "暑いので、髪を短くしました。",
+     "en": "It's hot, so I had my hair cut short."
+    }
+   ]
+  },
+  {
+   "id": "g032",
+   "srcId": "made-ni",
+   "pattern": "〜までに",
+   "reading": "",
+   "romaji": "made ni",
+   "formation": "Noun / Verb-dict + までに",
+   "meaning_zh": "截止到",
+   "meaning_en": "by (a deadline); before",
+   "notes_zh": "在...之前完成",
+   "tags": [
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "レポートは金曜日までに出してください。",
+     "en": "Please hand in the report by Friday."
+    },
+    {
+     "ja": "六時までに家に帰らなければならない。",
+     "en": "I have to be home by six."
+    },
+    {
+     "ja": "暗くなるまでに山を下りよう。",
+     "en": "Let's get down the mountain before it gets dark."
+    }
+   ]
+  },
+  {
+   "id": "g033",
+   "srcId": "me",
+   "pattern": "〜目",
+   "reading": "〜め",
+   "romaji": "me",
+   "formation": "Noun (number + counter) + 目",
+   "meaning_zh": "序数词",
+   "meaning_en": "-th (ordinal: first, second, third ...)",
+   "notes_zh": "第几",
+   "tags": [
+    "quantity"
+   ],
+   "examples": [
+    {
+     "ja": "右から三つ目の建物が図書館です。",
+     "en": "The third building from the right is the library."
+    },
+    {
+     "ja": "日本に来るのは今回で二回目です。",
+     "en": "This is my second time coming to Japan."
+    },
+    {
+     "ja": "二つ目の角を左に曲がってください。",
+     "en": "Please turn left at the second corner."
+    }
+   ]
+  },
+  {
+   "id": "g034",
+   "srcId": "mitai",
+   "pattern": "〜みたい",
+   "reading": "",
+   "romaji": "mitai",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + みたい",
+   "meaning_zh": "看起来像",
+   "meaning_en": "seems like; looks like; like (casual)",
+   "notes_zh": "似乎；好像（口语）",
+   "tags": [
+    "conjecture",
+    "appearance",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "隣の部屋に誰か来たみたい。",
+     "en": "Sounds like someone has come to the room next door."
+    },
+    {
+     "ja": "今日の彼女は元気がないみたいだね。",
+     "en": "She doesn't seem very cheerful today, does she?"
+    },
+    {
+     "ja": "このケーキ、お店のケーキみたい！",
+     "en": "This cake is just like a store-bought one!"
+    }
+   ]
+  },
+  {
+   "id": "g035",
+   "srcId": "mo-emphasis",
+   "pattern": "〜も（emphasis）",
+   "reading": "",
+   "romaji": "mo (emphasis)",
+   "formation": "Noun (number + counter) + も",
+   "meaning_zh": "也",
+   "meaning_en": "as many as; as much as; (with a negative) not even one",
+   "notes_zh": "和...一样多；一点不",
+   "tags": [
+    "emphasis",
+    "quantity"
+   ],
+   "examples": [
+    {
+     "ja": "昨日は十時間も寝てしまった。",
+     "en": "I slept for a whole ten hours yesterday."
+    },
+    {
+     "ja": "このかばんは五万円もするんですか。",
+     "en": "This bag costs as much as 50,000 yen?"
+    },
+    {
+     "ja": "財布の中に一円もない。",
+     "en": "I don't have a single yen in my wallet."
+    }
+   ]
+  },
+  {
+   "id": "g036",
+   "srcId": "n-desu-no-desu",
+   "pattern": "〜んです / 〜のです",
+   "reading": "",
+   "romaji": "n desu / no desu",
+   "formation": "Verb-plain / i-Adj + んです / na-Adj + な + んです / Noun + な + んです",
+   "meaning_zh": "那是...",
+   "meaning_en": "it's that ...; (explaining or asking for an explanation)",
+   "notes_zh": "说明或询问解释",
+   "tags": [
+    "reason",
+    "emphasis"
+   ],
+   "examples": [
+    {
+     "ja": "どうしたんですか。顔色が悪いですよ。",
+     "en": "What's the matter? You look pale."
+    },
+    {
+     "ja": "すみません、遅れました。電車が止まっていたんです。",
+     "en": "Sorry I'm late. The trains had stopped."
+    },
+    {
+     "ja": "日本語で手紙を書きたいんですが、手伝ってくれませんか。",
+     "en": "I want to write a letter in Japanese. Could you help me?"
+    }
+   ]
+  },
+  {
+   "id": "g037",
+   "srcId": "na-prohibition",
+   "pattern": "〜な（prohibition）",
+   "reading": "",
+   "romaji": "na (prohibition)",
+   "formation": "Verb-dict + な",
+   "meaning_zh": "不要！（强烈禁止）",
+   "meaning_en": "don't! (strong prohibition)",
+   "notes_zh": "强烈的禁止",
+   "tags": [
+    "prohibition",
+    "command"
+   ],
+   "examples": [
+    {
+     "ja": "危ないから、この川では泳ぐな。",
+     "en": "It's dangerous, so don't swim in this river."
+    },
+    {
+     "ja": "もう泣くな。大丈夫だよ。",
+     "en": "Don't cry anymore. It's all right."
+    },
+    {
+     "ja": "壁に「ここにごみを捨てるな」と書いてある。",
+     "en": "It says \"Don't dump garbage here\" on the wall."
+    }
+   ]
+  },
+  {
+   "id": "g038",
+   "srcId": "nado",
+   "pattern": "〜など",
+   "reading": "",
+   "romaji": "nado",
+   "formation": "Noun + など",
+   "meaning_zh": "等等",
+   "meaning_en": "etc.; and so on; such as",
+   "notes_zh": "等等，例如",
+   "tags": [
+    "example"
+   ],
+   "examples": [
+    {
+     "ja": "机の上に本やノートなどがあります。",
+     "en": "On the desk there are books, notebooks and so on."
+    },
+    {
+     "ja": "夏休みに京都や奈良などに行きました。",
+     "en": "During summer vacation I went to places like Kyoto and Nara."
+    },
+    {
+     "ja": "お茶など、いかがですか。",
+     "en": "Would you care for some tea or something?"
+    }
+   ]
+  },
+  {
+   "id": "g039",
+   "srcId": "nai-to-ikenai-nakucha",
+   "pattern": "〜ないといけない / 〜なくちゃ",
+   "reading": "",
+   "romaji": "nai to ikenai / nakucha",
+   "formation": "Verb-nai + といけない / Verb-nai stem + なくちゃ",
+   "meaning_zh": "必须；得",
+   "meaning_en": "have to; must (conversational)",
+   "notes_zh": "必须做某事（口语）",
+   "tags": [
+    "obligation",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "明日は早いから、もう寝ないといけない。",
+     "en": "I have an early start tomorrow, so I need to go to bed now."
+    },
+    {
+     "ja": "あ、もうこんな時間！帰らなくちゃ。",
+     "en": "Oh, look at the time! I have to go home."
+    },
+    {
+     "ja": "この薬は毎日飲まないといけません。",
+     "en": "You have to take this medicine every day."
+    }
+   ]
+  },
+  {
+   "id": "g040",
+   "srcId": "naide",
+   "pattern": "〜ないで",
+   "reading": "",
+   "romaji": "naide",
+   "formation": "Verb-nai + で",
+   "meaning_zh": "不做；不干",
+   "meaning_en": "without doing; instead of doing",
+   "notes_zh": "没有做某事，或者相反的做法",
+   "tags": [
+    "negation",
+    "manner"
+   ],
+   "examples": [
+    {
+     "ja": "今朝は朝ご飯を食べないで学校に行った。",
+     "en": "This morning I went to school without eating breakfast."
+    },
+    {
+     "ja": "傘を持たないで出かけて、雨にぬれてしまった。",
+     "en": "I went out without an umbrella and got soaked."
+    },
+    {
+     "ja": "エレベーターを使わないで、階段で上がりましょう。",
+     "en": "Let's take the stairs instead of the elevator."
+    }
+   ]
+  },
+  {
+   "id": "g041",
+   "srcId": "nakanaka-nai",
+   "pattern": "なかなか〜ない",
+   "reading": "",
+   "romaji": "nakanaka ... nai",
+   "formation": "なかなか + Verb-nai",
+   "meaning_zh": "不容易；就是不行",
+   "meaning_en": "not easily; just won't; not readily",
+   "notes_zh": "不容易做到，或不愿意做某事",
+   "tags": [
+    "negation",
+    "degree"
+   ],
+   "examples": [
+    {
+     "ja": "バスがなかなか来ない。",
+     "en": "The bus just isn't coming."
+    },
+    {
+     "ja": "漢字がなかなか覚えられません。",
+     "en": "I just can't seem to memorize kanji."
+    },
+    {
+     "ja": "子どもがなかなか寝てくれない。",
+     "en": "The kids just won't go to sleep."
+    }
+   ]
+  },
+  {
+   "id": "g042",
+   "srcId": "nara",
+   "pattern": "〜なら",
+   "reading": "",
+   "romaji": "nara",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + なら",
+   "meaning_zh": "如果；要是说到",
+   "meaning_en": "if (it's the case that); if you're talking about",
+   "notes_zh": "假设情况的表达方式",
+   "tags": [
+    "condition",
+    "topic"
+   ],
+   "examples": [
+    {
+     "ja": "京都へ行くなら、秋がいいですよ。",
+     "en": "If you're going to Kyoto, autumn is a good time."
+    },
+    {
+     "ja": "パソコンのことなら、兄に聞くといいよ。",
+     "en": "If it's about computers, you should ask my older brother."
+    },
+    {
+     "ja": "そんなに眠いなら、今日は早く寝たら？",
+     "en": "If you're that sleepy, why not go to bed early today?"
+    }
+   ]
+  },
+  {
+   "id": "g043",
+   "srcId": "nasai",
+   "pattern": "〜なさい",
+   "reading": "",
+   "romaji": "nasai",
+   "formation": "Verb-stem + なさい",
+   "meaning_zh": "做吧（长辈对晚辈）",
+   "meaning_en": "do (instruction from a parent, teacher, etc.)",
+   "notes_zh": "来做吧（来自家长、老师等的指令）",
+   "tags": [
+    "command"
+   ],
+   "examples": [
+    {
+     "ja": "もう九時よ。早く寝なさい。",
+     "en": "It's already nine. Go to bed now."
+    },
+    {
+     "ja": "次の文を読んで、質問に答えなさい。",
+     "en": "Read the following passage and answer the questions."
+    },
+    {
+     "ja": "ご飯の前に手を洗いなさい。",
+     "en": "Wash your hands before eating."
+    }
+   ]
+  },
+  {
+   "id": "g044",
+   "srcId": "no-koto-nominalizer",
+   "pattern": "〜の / 〜こと（nominalizer）",
+   "reading": "",
+   "romaji": "no / koto (nominalizer)",
+   "formation": "Verb-plain + の / Verb-plain + こと",
+   "meaning_zh": "动词名词化",
+   "meaning_en": "the act of doing (turns a verb phrase into a noun)",
+   "notes_zh": "将动词短语转换为名词",
+   "tags": [
+    "nominalization"
+   ],
+   "examples": [
+    {
+     "ja": "私は写真を撮るのが好きです。",
+     "en": "I like taking photos."
+    },
+    {
+     "ja": "趣味は古い映画を見ることです。",
+     "en": "My hobby is watching old movies."
+    },
+    {
+     "ja": "かぎをかけるのを忘れました。",
+     "en": "I forgot to lock the door."
+    }
+   ]
+  },
+  {
+   "id": "g045",
+   "srcId": "node",
+   "pattern": "〜ので",
+   "reading": "",
+   "romaji": "node",
+   "formation": "Verb-plain / i-Adj + ので / na-Adj + な + ので / Noun + な + ので",
+   "meaning_zh": "因为；由于",
+   "meaning_en": "because; since",
+   "notes_zh": "表示原因",
+   "tags": [
+    "reason"
+   ],
+   "examples": [
+    {
+     "ja": "頭が痛いので、今日は早く帰ります。",
+     "en": "I have a headache, so I'm going home early today."
+    },
+    {
+     "ja": "明日はテストなので、今夜は勉強します。",
+     "en": "I have a test tomorrow, so I'm studying tonight."
+    },
+    {
+     "ja": "道がこんでいたので、少し遅れました。",
+     "en": "The roads were crowded, so I was a little late."
+    }
+   ]
+  },
+  {
+   "id": "g046",
+   "srcId": "noni-although",
+   "pattern": "〜のに（although）",
+   "reading": "",
+   "romaji": "noni (although)",
+   "formation": "Verb-plain / i-Adj + のに / na-Adj + な + のに / Noun + な + のに",
+   "meaning_zh": "虽然",
+   "meaning_en": "although; even though (with surprise or dissatisfaction)",
+   "notes_zh": "尽管；即使（带有惊讶或不满）",
+   "tags": [
+    "concession",
+    "criticism"
+   ],
+   "examples": [
+    {
+     "ja": "一生懸命勉強したのに、試験に落ちてしまった。",
+     "en": "Even though I studied really hard, I failed the exam."
+    },
+    {
+     "ja": "日曜日なのに、会社に行かなければならない。",
+     "en": "Even though it's Sunday, I have to go to work."
+    },
+    {
+     "ja": "約束したのに、彼は来なかった。",
+     "en": "He didn't come, even though he promised."
+    }
+   ]
+  },
+  {
+   "id": "g047",
+   "srcId": "noni-purpose",
+   "pattern": "〜のに（purpose）",
+   "reading": "",
+   "romaji": "noni (purpose)",
+   "formation": "Verb-dict + のに / Noun + に",
+   "meaning_zh": "为了",
+   "meaning_en": "for; in order to (with use, time or cost)",
+   "notes_zh": "为了；以便（涉及使用、时间或花费）",
+   "tags": [
+    "purpose"
+   ],
+   "examples": [
+    {
+     "ja": "このかばんは旅行に行くのに便利です。",
+     "en": "This bag is handy for traveling."
+    },
+    {
+     "ja": "家から駅まで歩くのに二十分かかります。",
+     "en": "It takes twenty minutes to walk from my house to the station."
+    },
+    {
+     "ja": "引っ越しするのに十万円ぐらいかかった。",
+     "en": "It cost about 100,000 yen to move."
+    }
+   ]
+  },
+  {
+   "id": "g048",
+   "srcId": "o-ni-naru",
+   "pattern": "お〜になる",
+   "reading": "",
+   "romaji": "o ... ni naru",
+   "formation": "お + Verb-stem + になる",
+   "meaning_zh": "某人尊敬地做",
+   "meaning_en": "(honorific) someone respected does",
+   "notes_zh": "用于尊敬的人所做的动作",
+   "tags": [
+    "honorific"
+   ],
+   "examples": [
+    {
+     "ja": "先生はもうお帰りになりました。",
+     "en": "The teacher has already gone home."
+    },
+    {
+     "ja": "この本をお読みになりましたか。",
+     "en": "Have you read this book?"
+    },
+    {
+     "ja": "社長はいつもこのホテルにお泊まりになります。",
+     "en": "The company president always stays at this hotel."
+    }
+   ]
+  },
+  {
+   "id": "g049",
+   "srcId": "o-suru",
+   "pattern": "お〜する",
+   "reading": "",
+   "romaji": "o ... suru",
+   "formation": "お + Verb-stem + する / ご + Noun + する",
+   "meaning_zh": "我为某人尊敬地做",
+   "meaning_en": "(humble) I do (for someone respected)",
+   "notes_zh": "谦逊表达，表示为自己尊敬的人做事",
+   "tags": [
+    "humble"
+   ],
+   "examples": [
+    {
+     "ja": "重そうですね。お持ちしましょうか。",
+     "en": "That looks heavy. Shall I carry it for you?"
+    },
+    {
+     "ja": "後で詳しくご説明します。",
+     "en": "I'll explain in detail later."
+    },
+    {
+     "ja": "駅までお送りします。",
+     "en": "I'll see you to the station."
+    }
+   ]
+  },
+  {
+   "id": "g050",
+   "srcId": "oki-ni",
+   "pattern": "〜おきに",
+   "reading": "",
+   "romaji": "oki ni",
+   "formation": "Noun (number + counter) + おきに",
+   "meaning_zh": "每隔",
+   "meaning_en": "every other; at intervals of",
+   "notes_zh": "每隔（用于时间间隔）",
+   "tags": [
+    "time",
+    "quantity"
+   ],
+   "examples": [
+    {
+     "ja": "このバスは十五分おきに来ます。",
+     "en": "This bus comes every fifteen minutes."
+    },
+    {
+     "ja": "一日おきにジョギングをしています。",
+     "en": "I go jogging every other day."
+    },
+    {
+     "ja": "道の両側に、木が五メートルおきに植えてある。",
+     "en": "Trees are planted every five meters on both sides of the road."
+    }
+   ]
+  },
+  {
+   "id": "g051",
+   "srcId": "ou-you",
+   "pattern": "〜おう / 〜よう",
+   "reading": "",
+   "romaji": "ou / you",
+   "formation": "Verb-dict (Group 1: final u → o) + う / Verb-stem + よう (Group 2)",
+   "meaning_zh": "让我们( casual)",
+   "meaning_en": "let's (casual); I'll (volitional form)",
+   "notes_zh": "让我们做吧",
+   "tags": [
+    "conjugation",
+    "invitation",
+    "intention"
+   ],
+   "examples": [
+    {
+     "ja": "疲れたね。少し休もう。",
+     "en": "That was tiring, huh? Let's take a short break."
+    },
+    {
+     "ja": "週末、一緒に映画を見ようよ。",
+     "en": "Let's watch a movie together this weekend."
+    },
+    {
+     "ja": "よし、今日から毎日日記を書こう。",
+     "en": "Right, starting today I'll write in my diary every day."
+    }
+   ]
+  },
+  {
+   "id": "g052",
+   "srcId": "rashii",
+   "pattern": "〜らしい（hearsay/conjecture）",
+   "reading": "",
+   "romaji": "rashii",
+   "formation": "Verb-plain / i-Adj / na-Adj / Noun + らしい",
+   "meaning_zh": "据说/推测",
+   "meaning_en": "apparently; it seems; I hear",
+   "notes_zh": "似乎; 看来",
+   "tags": [
+    "hearsay",
+    "conjecture"
+   ],
+   "examples": [
+    {
+     "ja": "駅の近くに新しいカフェができたらしい。",
+     "en": "Apparently a new café has opened near the station."
+    },
+    {
+     "ja": "部屋の電気が消えている。もう寝たらしい。",
+     "en": "The light in the room is off. Looks like they've already gone to bed."
+    },
+    {
+     "ja": "あの店のラーメンはとても有名らしいです。",
+     "en": "Apparently that shop's ramen is really famous."
+    }
+   ]
+  },
+  {
+   "id": "g053",
+   "srcId": "reru-rareru-passive",
+   "pattern": "〜れる / 〜られる（passive）",
+   "reading": "",
+   "romaji": "reru / rareru (passive)",
+   "formation": "Verb-nai stem + れる (Group 1) / Verb-nai stem + られる (Group 2)",
+   "meaning_zh": "被...（被动语态）",
+   "meaning_en": "be done (by someone); passive voice",
+   "notes_zh": "被...; 被动语态",
+   "tags": [
+    "voice",
+    "conjugation"
+   ],
+   "examples": [
+    {
+     "ja": "先生に作文をほめられました。",
+     "en": "My essay was praised by my teacher."
+    },
+    {
+     "ja": "電車の中で足を踏まれた。",
+     "en": "Someone stepped on my foot on the train."
+    },
+    {
+     "ja": "この寺は六百年前に建てられました。",
+     "en": "This temple was built six hundred years ago."
+    }
+   ]
+  },
+  {
+   "id": "g054",
+   "srcId": "sa",
+   "pattern": "〜さ",
+   "reading": "",
+   "romaji": "sa",
+   "formation": "i-Adj stem + さ / na-Adj + さ",
+   "meaning_zh": "-ness",
+   "meaning_en": "-ness (turns an adjective into a noun of degree)",
+   "notes_zh": "形容词变抽象名词",
+   "tags": [
+    "nominalization",
+    "degree"
+   ],
+   "examples": [
+    {
+     "ja": "この橋の長さはどのくらいですか。",
+     "en": "How long is this bridge?"
+    },
+    {
+     "ja": "山の上の寒さにびっくりした。",
+     "en": "I was surprised by how cold it was at the top of the mountain."
+    },
+    {
+     "ja": "この仕事の大変さは、やってみないと分からない。",
+     "en": "You can't understand how tough this job is until you try it."
+    }
+   ]
+  },
+  {
+   "id": "g055",
+   "srcId": "sasete-kudasai",
+   "pattern": "〜させてください",
+   "reading": "",
+   "romaji": "sasete kudasai",
+   "formation": "Verb-nai stem + せてください (Group 1) / Verb-nai stem + させてください (Group 2)",
+   "meaning_zh": "请让我...",
+   "meaning_en": "please let me (do)",
+   "notes_zh": "请允许我",
+   "tags": [
+    "request",
+    "permission"
+   ],
+   "examples": [
+    {
+     "ja": "少し考えさせてください。",
+     "en": "Please let me think about it for a bit."
+    },
+    {
+     "ja": "今日は私に払わせてください。",
+     "en": "Please let me pay today."
+    },
+    {
+     "ja": "体の調子が悪いので、今日は早く帰らせてください。",
+     "en": "I'm not feeling well, so please let me go home early today."
+    }
+   ]
+  },
+  {
+   "id": "g056",
+   "srcId": "serareru-saserareru",
+   "pattern": "〜せられる / 〜させられる",
+   "reading": "",
+   "romaji": "serareru / saserareru",
+   "formation": "Verb-nai stem + せられる (Group 1; short form される) / Verb-nai stem + させられる (Group 2)",
+   "meaning_zh": "被强迫做某事",
+   "meaning_en": "be made to do (against one's will)",
+   "notes_zh": "被迫去做（违背意愿）",
+   "tags": [
+    "voice",
+    "conjugation"
+   ],
+   "examples": [
+    {
+     "ja": "子どものころ、母に毎日ピアノを練習させられた。",
+     "en": "When I was a child, my mother made me practice the piano every day."
+    },
+    {
+     "ja": "駅で三十分も待たされました。",
+     "en": "I was kept waiting at the station for a whole thirty minutes."
+    },
+    {
+     "ja": "会社の飲み会で歌を歌わされた。",
+     "en": "I was made to sing at the company drinking party."
+    }
+   ]
+  },
+  {
+   "id": "g057",
+   "srcId": "seru-saseru",
+   "pattern": "〜せる / 〜させる",
+   "reading": "",
+   "romaji": "seru / saseru",
+   "formation": "Verb-nai stem + せる (Group 1) / Verb-nai stem + させる (Group 2)",
+   "meaning_zh": "使某人做",
+   "meaning_en": "make someone do; let someone do (causative)",
+   "notes_zh": "让某人做；使役态",
+   "tags": [
+    "voice",
+    "conjugation"
+   ],
+   "examples": [
+    {
+     "ja": "母は毎日弟に野菜を食べさせる。",
+     "en": "My mother makes my little brother eat vegetables every day."
+    },
+    {
+     "ja": "コーチは毎日、選手たちを走らせた。",
+     "en": "The coach made the players run every day."
+    },
+    {
+     "ja": "息子が行きたいと言ったので、一人で旅行に行かせました。",
+     "en": "My son said he wanted to go, so I let him travel on his own."
+    }
+   ]
+  },
+  {
+   "id": "g058",
+   "srcId": "shi",
+   "pattern": "〜し",
+   "reading": "",
+   "romaji": "shi",
+   "formation": "Verb-plain / i-Adj + し / na-Adj + だ + し / Noun + だ + し",
+   "meaning_zh": "而且；再说",
+   "meaning_en": "and what's more; and besides (listing reasons)",
+   "notes_zh": "列举理由时用，表示递进",
+   "tags": [
+    "reason",
+    "addition"
+   ],
+   "examples": [
+    {
+     "ja": "この部屋は広いし、駅から近いし、とても気に入っています。",
+     "en": "This apartment is spacious and close to the station, so I really like it."
+    },
+    {
+     "ja": "今日は雨だし、疲れているし、どこにも行きたくない。",
+     "en": "It's raining and I'm tired, so I don't want to go anywhere today."
+    },
+    {
+     "ja": "もう遅いし、そろそろ帰ろうか。",
+     "en": "It's getting late, so shall we head home?"
+    }
+   ]
+  },
+  {
+   "id": "g059",
+   "srcId": "shika-nai",
+   "pattern": "〜しか〜ない",
+   "reading": "",
+   "romaji": "shika ... nai",
+   "formation": "Noun + しか + Verb-nai",
+   "meaning_zh": "只有；除了……没有其他",
+   "meaning_en": "only; nothing but",
+   "notes_zh": "只能是……别无选择",
+   "tags": [
+    "limitation",
+    "negation"
+   ],
+   "examples": [
+    {
+     "ja": "財布に五百円しかない。",
+     "en": "I only have 500 yen in my wallet."
+    },
+    {
+     "ja": "このことは、あなたにしか話していません。",
+     "en": "I haven't told anyone but you about this."
+    },
+    {
+     "ja": "朝はコーヒーしか飲みません。",
+     "en": "I only drink coffee in the morning."
+    }
+   ]
+  },
+  {
+   "id": "g060",
+   "srcId": "sonkeigo",
+   "pattern": "尊敬語",
+   "reading": "そんけいご",
+   "romaji": "sonkeigo",
+   "formation": "いらっしゃる（行く・来る・いる） / 召し上がる（食べる・飲む） / おっしゃる（言う） / なさる（する） / ご覧になる（見る） / くださる（くれる）",
+   "meaning_zh": "敬语",
+   "meaning_en": "honorific verbs; respectful language for others' actions",
+   "notes_zh": "用于对方行为的尊敬表达",
+   "tags": [
+    "honorific",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "社長は何時ごろいらっしゃいますか。",
+     "en": "Around what time will the company president be here?"
+    },
+    {
+     "ja": "先生、どうぞ召し上がってください。",
+     "en": "Please help yourself, sensei."
+    },
+    {
+     "ja": "部長は会議でそうおっしゃいました。",
+     "en": "The department manager said so at the meeting."
+    }
+   ]
+  },
+  {
+   "id": "g061",
+   "srcId": "sou-da-appearance",
+   "pattern": "〜そうだ（appearance）",
+   "reading": "",
+   "romaji": "sou da (appearance)",
+   "formation": "Verb-stem / i-Adj stem / na-Adj + そうだ",
+   "meaning_zh": "看起来像",
+   "meaning_en": "looks like; seems; looks about to",
+   "notes_zh": "看上去好像；似乎",
+   "tags": [
+    "appearance",
+    "conjecture"
+   ],
+   "examples": [
+    {
+     "ja": "そのカレー、辛そうだね。",
+     "en": "That curry looks spicy."
+    },
+    {
+     "ja": "空が暗いですね。雨が降りそうです。",
+     "en": "The sky is dark. It looks like it's going to rain."
+    },
+    {
+     "ja": "久しぶりに会った祖父は元気そうだった。",
+     "en": "My grandfather, whom I hadn't seen in a while, looked well."
+    }
+   ]
+  },
+  {
+   "id": "g062",
+   "srcId": "sou-da-hearsay",
+   "pattern": "〜そうだ（hearsay）",
+   "reading": "",
+   "romaji": "sou da (hearsay)",
+   "formation": "Verb-plain / i-Adj + そうだ / na-Adj + だ + そうだ / Noun + だ + そうだ",
+   "meaning_zh": "听说",
+   "meaning_en": "I heard that; they say that",
+   "notes_zh": "听说；据说",
+   "tags": [
+    "hearsay"
+   ],
+   "examples": [
+    {
+     "ja": "天気予報では、明日は雪が降るそうです。",
+     "en": "The weather forecast says it will snow tomorrow."
+    },
+    {
+     "ja": "駅前の本屋は来月なくなるそうだ。",
+     "en": "I heard the bookstore in front of the station is closing down next month."
+    },
+    {
+     "ja": "リンさんのお兄さんは医者だそうです。",
+     "en": "I hear Lin's older brother is a doctor."
+    }
+   ]
+  },
+  {
+   "id": "g063",
+   "srcId": "sugiru",
+   "pattern": "〜すぎる",
+   "reading": "",
+   "romaji": "sugiru",
+   "formation": "Verb-stem / i-Adj stem / na-Adj + すぎる",
+   "meaning_zh": "过分了",
+   "meaning_en": "too; too much; excessively",
+   "notes_zh": "太过；太多；过于",
+   "tags": [
+    "degree"
+   ],
+   "examples": [
+    {
+     "ja": "ゆうべ飲みすぎて、頭が痛い。",
+     "en": "I drank too much last night, and now I have a headache."
+    },
+    {
+     "ja": "この靴は私には大きすぎます。",
+     "en": "These shoes are too big for me."
+    },
+    {
+     "ja": "この問題は簡単すぎて、つまらない。",
+     "en": "This question is too easy, so it's boring."
+    }
+   ]
+  },
+  {
+   "id": "g064",
+   "srcId": "ta-bakari",
+   "pattern": "〜たばかり",
+   "reading": "",
+   "romaji": "ta bakari",
+   "formation": "Verb-ta + ばかり",
+   "meaning_zh": "刚刚做",
+   "meaning_en": "have just done",
+   "notes_zh": "刚刚做过",
+   "tags": [
+    "time",
+    "completion"
+   ],
+   "examples": [
+    {
+     "ja": "日本に来たばかりなので、まだ日本語がよく分かりません。",
+     "en": "I've only just come to Japan, so I don't understand Japanese well yet."
+    },
+    {
+     "ja": "さっき昼ご飯を食べたばかりだから、おなかがいっぱいだ。",
+     "en": "I just had lunch, so I'm full."
+    },
+    {
+     "ja": "買ったばかりの傘をなくしてしまった。",
+     "en": "I lost the umbrella I had just bought."
+    }
+   ]
+  },
+  {
+   "id": "g065",
+   "srcId": "tagaru",
+   "pattern": "〜たがる",
+   "reading": "",
+   "romaji": "tagaru",
+   "formation": "Verb-stem + たがる",
+   "meaning_zh": "想要做",
+   "meaning_en": "(someone else) wants to",
+   "notes_zh": "有人想做",
+   "tags": [
+    "desire"
+   ],
+   "examples": [
+    {
+     "ja": "子どもたちは外で遊びたがっている。",
+     "en": "The children want to play outside."
+    },
+    {
+     "ja": "弟はいつも私のゲームをやりたがる。",
+     "en": "My little brother always wants to play my games."
+    },
+    {
+     "ja": "犬が散歩に行きたがっています。",
+     "en": "The dog wants to go for a walk."
+    }
+   ]
+  },
+  {
+   "id": "g066",
+   "srcId": "tame-ni",
+   "pattern": "〜ために",
+   "reading": "",
+   "romaji": "tame ni",
+   "formation": "Verb-dict / Verb-ta / Noun + の + ために",
+   "meaning_zh": "为了；为了；因为",
+   "meaning_en": "in order to; for (the sake of); because of",
+   "notes_zh": "为了；为了；因为",
+   "tags": [
+    "purpose",
+    "reason"
+   ],
+   "examples": [
+    {
+     "ja": "日本の大学に入るために、毎日勉強しています。",
+     "en": "I study every day in order to get into a Japanese university."
+    },
+    {
+     "ja": "家族のために、一生懸命働いている。",
+     "en": "I work hard for my family."
+    },
+    {
+     "ja": "大雪のために、電車が止まりました。",
+     "en": "The trains stopped because of the heavy snow."
+    }
+   ]
+  },
+  {
+   "id": "g067",
+   "srcId": "tara",
+   "pattern": "〜たら",
+   "reading": "",
+   "romaji": "tara",
+   "formation": "Verb-ta + ら / i-Adj stem + かったら / na-Adj + だったら / Noun + だったら",
+   "meaning_zh": "如果；当...时候；之后",
+   "meaning_en": "if; when; after",
+   "notes_zh": "如果；当...时候；之后",
+   "tags": [
+    "condition",
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "駅に着いたら、電話してください。",
+     "en": "Please call me when you get to the station."
+    },
+    {
+     "ja": "もし明日雨だったら、家で映画を見よう。",
+     "en": "If it rains tomorrow, let's watch a movie at home."
+    },
+    {
+     "ja": "暑かったら、窓を開けてもいいですよ。",
+     "en": "If you're hot, feel free to open the window."
+    }
+   ]
+  },
+  {
+   "id": "g068",
+   "srcId": "tara-dou",
+   "pattern": "〜たらどう",
+   "reading": "",
+   "romaji": "tara dou",
+   "formation": "Verb-ta + らどう",
+   "meaning_zh": "为什么不做...呢？；怎么样...如何",
+   "meaning_en": "why don't you ...?; how about ...?",
+   "notes_zh": "为什么不做...呢？；怎么样...如何",
+   "tags": [
+    "suggestion",
+    "advice"
+   ],
+   "examples": [
+    {
+     "ja": "疲れているなら、少し休んだらどう？",
+     "en": "If you're tired, why not rest a bit?"
+    },
+    {
+     "ja": "分からなければ、先生に聞いてみたらどうですか。",
+     "en": "If you don't understand, why don't you try asking the teacher?"
+    }
+   ]
+  },
+  {
+   "id": "g069",
+   "srcId": "te-ageru",
+   "pattern": "〜てあげる",
+   "reading": "",
+   "romaji": "te ageru",
+   "formation": "Verb-te + あげる",
+   "meaning_zh": "为某人做...（帮忙）",
+   "meaning_en": "do something for someone (as a favor)",
+   "notes_zh": "为某人做...（帮忙）",
+   "tags": [
+    "giving-receiving"
+   ],
+   "examples": [
+    {
+     "ja": "妹の宿題を手伝ってあげました。",
+     "en": "I helped my little sister with her homework."
+    },
+    {
+     "ja": "道に迷っている人に、駅までの行き方を教えてあげた。",
+     "en": "I showed someone who was lost how to get to the station."
+    },
+    {
+     "ja": "重そうだね。持ってあげようか。",
+     "en": "That looks heavy. Want me to carry it for you?"
+    }
+   ]
+  },
+  {
+   "id": "g070",
+   "srcId": "te-aru",
+   "pattern": "〜てある",
+   "reading": "",
+   "romaji": "te aru",
+   "formation": "Verb-te + ある",
+   "meaning_zh": "已经做了（保持状态）；结果是",
+   "meaning_en": "has been done (and stays that way); resulting state of a deliberate action",
+   "notes_zh": "已经做了（保持状态）；结果是",
+   "tags": [
+    "state",
+    "result"
+   ],
+   "examples": [
+    {
+     "ja": "入り口に地図がはってあります。",
+     "en": "There's a map put up at the entrance."
+    },
+    {
+     "ja": "テーブルの上にお皿が並べてあった。",
+     "en": "Plates had been set out on the table."
+    },
+    {
+     "ja": "ビールなら冷蔵庫に入れてあるよ。",
+     "en": "If you want beer, I've put some in the fridge."
+    }
+   ]
+  },
+  {
+   "id": "g071",
+   "srcId": "te-hoshii",
+   "pattern": "〜てほしい",
+   "reading": "",
+   "romaji": "te hoshii",
+   "formation": "Verb-te + ほしい / Verb-nai + で + ほしい",
+   "meaning_zh": "希望某人做",
+   "meaning_en": "want someone to do",
+   "notes_zh": "想要某人去做某事",
+   "tags": [
+    "desire",
+    "request"
+   ],
+   "examples": [
+    {
+     "ja": "もう少しゆっくり話してほしいです。",
+     "en": "I'd like you to speak a little more slowly."
+    },
+    {
+     "ja": "この話は誰にも言わないでほしい。",
+     "en": "I don't want you to tell anyone about this."
+    },
+    {
+     "ja": "早く春が来てほしいなあ。",
+     "en": "I wish spring would hurry up and come."
+    }
+   ]
+  },
+  {
+   "id": "g072",
+   "srcId": "te-iku",
+   "pattern": "〜ていく",
+   "reading": "",
+   "romaji": "te iku",
+   "formation": "Verb-te + いく",
+   "meaning_zh": "进行并前往",
+   "meaning_en": "do something and go; go on doing (from now into the future)",
+   "notes_zh": "做某事并且前往；持续做某事（从现在到未来）",
+   "tags": [
+    "change",
+    "sequence"
+   ],
+   "examples": [
+    {
+     "ja": "雨が降りそうだから、傘を持っていきます。",
+     "en": "It looks like rain, so I'll take an umbrella."
+    },
+    {
+     "ja": "これからもっと寒くなっていくでしょう。",
+     "en": "It will probably keep getting colder from now on."
+    },
+    {
+     "ja": "時間があるなら、お茶を飲んでいきませんか。",
+     "en": "If you have time, won't you have some tea before you go?"
+    }
+   ]
+  },
+  {
+   "id": "g073",
+   "srcId": "te-kudasaru-te-itadaku",
+   "pattern": "〜てくださる / 〜ていただく",
+   "reading": "",
+   "romaji": "te kudasaru / te itadaku",
+   "formation": "Verb-te + くださる / Verb-te + いただく",
+   "meaning_zh": "受惠于某人/请某人做",
+   "meaning_en": "(honorific) someone kindly does for me; (humble) I receive the favor of someone doing",
+   "notes_zh": "由他人代劳或恩赐做事",
+   "tags": [
+    "giving-receiving",
+    "honorific",
+    "humble"
+   ],
+   "examples": [
+    {
+     "ja": "先生が私の作文を直してくださいました。",
+     "en": "My teacher kindly corrected my essay."
+    },
+    {
+     "ja": "ホテルの方に、おいしい店を教えていただきました。",
+     "en": "The hotel staff kindly told me about a good restaurant."
+    },
+    {
+     "ja": "今日は来ていただいて、ありがとうございました。",
+     "en": "Thank you very much for coming today."
+    }
+   ]
+  },
+  {
+   "id": "g074",
+   "srcId": "te-kuremasen-ka-te-itadakemasen-ka",
+   "pattern": "〜てくれませんか / 〜ていただけませんか",
+   "reading": "",
+   "romaji": "te kuremasen ka / te itadakemasen ka",
+   "formation": "Verb-te + くれませんか / Verb-te + いただけませんか",
+   "meaning_zh": "请你做...好吗?",
+   "meaning_en": "could you please ...? (polite request)",
+   "notes_zh": "礼貌地请求对方做某事",
+   "tags": [
+    "request",
+    "politeness"
+   ],
+   "examples": [
+    {
+     "ja": "すみません、写真を撮ってくれませんか。",
+     "en": "Excuse me, could you take my picture?"
+    },
+    {
+     "ja": "この書類の書き方を教えていただけませんか。",
+     "en": "Could you please show me how to fill out this form?"
+    },
+    {
+     "ja": "もう少し大きい声で話していただけませんか。",
+     "en": "Could you speak a little louder, please?"
+    }
+   ]
+  },
+  {
+   "id": "g075",
+   "srcId": "te-kureru",
+   "pattern": "〜てくれる",
+   "reading": "",
+   "romaji": "te kureru",
+   "formation": "Verb-te + くれる",
+   "meaning_zh": "有人为你做",
+   "meaning_en": "someone does something for me (or my group)",
+   "notes_zh": "有人为你做了某事",
+   "tags": [
+    "giving-receiving"
+   ],
+   "examples": [
+    {
+     "ja": "友達が引っ越しを手伝ってくれた。",
+     "en": "A friend helped me move."
+    },
+    {
+     "ja": "父が駅まで車で送ってくれました。",
+     "en": "My father drove me to the station."
+    },
+    {
+     "ja": "母が毎朝お弁当を作ってくれます。",
+     "en": "My mother makes me a boxed lunch every morning."
+    }
+   ]
+  },
+  {
+   "id": "g076",
+   "srcId": "te-kuru",
+   "pattern": "〜てくる",
+   "reading": "",
+   "romaji": "te kuru",
+   "formation": "Verb-te + くる",
+   "meaning_zh": "",
+   "meaning_en": "do something and come back; come doing; (change) up to now; start to",
+   "notes_zh": "",
+   "tags": [
+    "change",
+    "sequence"
+   ],
+   "examples": [
+    {
+     "ja": "ちょっとコンビニに行ってきます。",
+     "en": "I'm just popping out to the convenience store."
+    },
+    {
+     "ja": "日本語が少しずつ分かってきた。",
+     "en": "I've gradually started to understand Japanese."
+    },
+    {
+     "ja": "おなかがすいてきた。",
+     "en": "I'm starting to get hungry."
+    }
+   ]
+  },
+  {
+   "id": "g077",
+   "srcId": "te-miru",
+   "pattern": "〜てみる",
+   "reading": "",
+   "romaji": "te miru",
+   "formation": "Verb-te + みる",
+   "meaning_zh": "",
+   "meaning_en": "try doing (to see what it is like)",
+   "notes_zh": "",
+   "tags": [
+    "attempt"
+   ],
+   "examples": [
+    {
+     "ja": "このシャツ、着てみてもいいですか。",
+     "en": "May I try this shirt on?"
+    },
+    {
+     "ja": "新しくできたラーメン屋に行ってみた。",
+     "en": "I went to check out the new ramen shop."
+    },
+    {
+     "ja": "日本の料理を自分で作ってみたいです。",
+     "en": "I want to try making Japanese food myself."
+    }
+   ]
+  },
+  {
+   "id": "g078",
+   "srcId": "te-mo-de-mo",
+   "pattern": "〜ても / 〜でも",
+   "reading": "",
+   "romaji": "te mo / de mo",
+   "formation": "Verb-te + も / i-Adj-ku + ても / na-Adj + でも / Noun + でも",
+   "meaning_zh": "",
+   "meaning_en": "even if; even though",
+   "notes_zh": "",
+   "tags": [
+    "concession",
+    "condition"
+   ],
+   "examples": [
+    {
+     "ja": "雨が降っても、試合はあります。",
+     "en": "Even if it rains, the game will go ahead."
+    },
+    {
+     "ja": "いくら練習しても、なかなか上手になりません。",
+     "en": "No matter how much I practice, I just don't get any better."
+    },
+    {
+     "ja": "日曜日でも、この店は開いています。",
+     "en": "This shop is open even on Sundays."
+    }
+   ]
+  },
+  {
+   "id": "g079",
+   "srcId": "te-mo-kamawanai",
+   "pattern": "〜ても構わない",
+   "reading": "〜てもかまわない",
+   "romaji": "te mo kamawanai",
+   "formation": "Verb-te + も構わない / i-Adj-ku + ても構わない / na-Adj + でも構わない / Noun + でも構わない",
+   "meaning_zh": "",
+   "meaning_en": "don't mind if; it's fine if",
+   "notes_zh": "",
+   "tags": [
+    "permission"
+   ],
+   "examples": [
+    {
+     "ja": "ここに荷物を置いても構いませんか。",
+     "en": "Do you mind if I leave my bags here?"
+    },
+    {
+     "ja": "少しぐらい高くても構わないから、いい辞書を買いたい。",
+     "en": "I don't mind if it's a bit pricey; I want to buy a good dictionary."
+    },
+    {
+     "ja": "返事は明日でも構いませんよ。",
+     "en": "It's fine if you answer tomorrow."
+    }
+   ]
+  },
+  {
+   "id": "g080",
+   "srcId": "te-morau",
+   "pattern": "〜てもらう",
+   "reading": "",
+   "romaji": "te morau",
+   "formation": "Verb-te + もらう",
+   "meaning_zh": "",
+   "meaning_en": "have someone do something (for me); get someone to do",
+   "notes_zh": "",
+   "tags": [
+    "giving-receiving"
+   ],
+   "examples": [
+    {
+     "ja": "先輩にレポートを見てもらった。",
+     "en": "I had a senior student look over my report."
+    },
+    {
+     "ja": "友達に写真を撮ってもらった。",
+     "en": "I had a friend take my picture."
+    },
+    {
+     "ja": "分からないところを先生に説明してもらいました。",
+     "en": "I had the teacher explain the parts I didn't understand."
+    }
+   ]
+  },
+  {
+   "id": "g081",
+   "srcId": "te-oku",
+   "pattern": "〜ておく",
+   "reading": "",
+   "romaji": "te oku",
+   "formation": "Verb-te + おく",
+   "meaning_zh": "提前做好",
+   "meaning_en": "do in advance (to prepare); do and leave as is",
+   "notes_zh": "提前准备或做完某事并留着",
+   "tags": [
+    "purpose",
+    "state"
+   ],
+   "examples": [
+    {
+     "ja": "旅行の前に、ホテルを予約しておきます。",
+     "en": "I'll book the hotel before the trip."
+    },
+    {
+     "ja": "パーティーのために、飲み物を冷やしておいた。",
+     "en": "I chilled the drinks for the party."
+    },
+    {
+     "ja": "エアコンはつけておいてください。",
+     "en": "Please leave the air conditioner on."
+    }
+   ]
+  },
+  {
+   "id": "g082",
+   "srcId": "te-reason",
+   "pattern": "〜て（reason）",
+   "reading": "",
+   "romaji": "te (reason)",
+   "formation": "Verb-te / i-Adj stem + くて / na-Adj + で / Noun + で",
+   "meaning_zh": "因为；所以",
+   "meaning_en": "because; so (cause of a feeling or state)",
+   "notes_zh": "表原因或结果",
+   "tags": [
+    "reason"
+   ],
+   "examples": [
+    {
+     "ja": "ニュースを聞いて、びっくりしました。",
+     "en": "I was surprised to hear the news."
+    },
+    {
+     "ja": "このスープは熱くて、飲めません。",
+     "en": "This soup is too hot to drink."
+    },
+    {
+     "ja": "かぜで学校を休みました。",
+     "en": "I stayed home from school with a cold."
+    }
+   ]
+  },
+  {
+   "id": "g083",
+   "srcId": "te-shimau-chau",
+   "pattern": "〜てしまう / 〜ちゃう",
+   "reading": "",
+   "romaji": "te shimau / chau",
+   "formation": "Verb-te + しまう",
+   "meaning_zh": "完成；不小心做了",
+   "meaning_en": "finish completely; do by accident; end up doing (with regret)",
+   "notes_zh": "做完某事后不再改变状态，或意外做了某事",
+   "tags": [
+    "completion",
+    "regret",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "電車に傘を忘れてしまいました。",
+     "en": "I left my umbrella on the train."
+    },
+    {
+     "ja": "この本はおもしろくて、一晩で読んでしまった。",
+     "en": "This book was so interesting that I read the whole thing in one night."
+    },
+    {
+     "ja": "あ、ケーキを全部食べちゃった。",
+     "en": "Oops, I ate all the cake."
+    }
+   ]
+  },
+  {
+   "id": "g084",
+   "srcId": "to",
+   "pattern": "〜と（conditional）",
+   "reading": "",
+   "romaji": "to",
+   "formation": "Verb-dict / Verb-nai / i-Adj + と / na-Adj + だ + と / Noun + だ + と",
+   "meaning_zh": "当...的时候；如果；每当",
+   "meaning_en": "when; if; whenever (natural or automatic result)",
+   "notes_zh": "当...时，自然发生的结果",
+   "tags": [
+    "condition"
+   ],
+   "examples": [
+    {
+     "ja": "このボタンを押すと、お茶が出ます。",
+     "en": "When you press this button, tea comes out."
+    },
+    {
+     "ja": "春になると、桜が咲きます。",
+     "en": "When spring comes, the cherry blossoms bloom."
+    },
+    {
+     "ja": "この道を右に曲がると、左に郵便局があります。",
+     "en": "If you turn right on this road, there's a post office on the left."
+    }
+   ]
+  },
+  {
+   "id": "g085",
+   "srcId": "to-iu-say",
+   "pattern": "〜と言う",
+   "reading": "〜という",
+   "romaji": "to iu (say)",
+   "formation": "「Sentence」 + と言う / Sentence (plain) + と言う",
+   "meaning_zh": "说...",
+   "meaning_en": "say that; tell (quotation)",
+   "notes_zh": "说某人说了什么（引语）",
+   "tags": [
+    "quotation"
+   ],
+   "examples": [
+    {
+     "ja": "先生は「明日はテストがあります」と言いました。",
+     "en": "The teacher said, \"There's a test tomorrow.\""
+    },
+    {
+     "ja": "兄は今晩、帰りが遅くなると言っていた。",
+     "en": "My older brother said he'd be home late tonight."
+    },
+    {
+     "ja": "日本では食べる前に「いただきます」と言います。",
+     "en": "In Japan, people say \"itadakimasu\" before eating."
+    }
+   ]
+  },
+  {
+   "id": "g086",
+   "srcId": "to-omou",
+   "pattern": "〜と思う",
+   "reading": "〜とおもう",
+   "romaji": "to omou",
+   "formation": "Verb-plain / i-Adj + と思う / na-Adj + だ + と思う / Noun + だ + と思う",
+   "meaning_zh": "我认为",
+   "meaning_en": "I think that",
+   "notes_zh": "认为或想法",
+   "tags": [
+    "quotation",
+    "conjecture"
+   ],
+   "examples": [
+    {
+     "ja": "この映画はきっと人気が出ると思う。",
+     "en": "I'm sure this movie will become popular."
+    },
+    {
+     "ja": "彼女は今日は来ないと思います。",
+     "en": "I don't think she's coming today."
+    },
+    {
+     "ja": "日本の電車はとても便利だと思います。",
+     "en": "I think trains in Japan are very convenient."
+    }
+   ]
+  },
+  {
+   "id": "g087",
+   "srcId": "toka-toka",
+   "pattern": "〜とか〜とか",
+   "reading": "",
+   "romaji": "toka ... toka",
+   "formation": "Noun + とか + Noun + とか / Verb-dict + とか + Verb-dict + とか",
+   "meaning_zh": "像A和B一样",
+   "meaning_en": "things like A and B; A, B and so on (casual)",
+   "notes_zh": "列举事物时的口语表达",
+   "tags": [
+    "example",
+    "casual"
+   ],
+   "examples": [
+    {
+     "ja": "冷蔵庫に卵とか牛乳とかが入っています。",
+     "en": "There are things like eggs and milk in the fridge."
+    },
+    {
+     "ja": "休みの日は、映画とか買い物とかに行きます。",
+     "en": "On my days off, I go to the movies, go shopping, that kind of thing."
+    },
+    {
+     "ja": "健康のために、野菜を食べるとか運動するとか、何かしたほうがいい。",
+     "en": "For your health, you should do something, like eating vegetables or exercising."
+    }
+   ]
+  },
+  {
+   "id": "g088",
+   "srcId": "toki",
+   "pattern": "〜とき",
+   "reading": "",
+   "romaji": "toki",
+   "formation": "Verb-plain / i-Adj / na-Adj + な / Noun + の + とき",
+   "meaning_zh": "在...时候",
+   "meaning_en": "when; at the time when",
+   "notes_zh": "表示时间点或时机",
+   "tags": [
+    "time",
+    "sequence"
+   ],
+   "examples": [
+    {
+     "ja": "子どものとき、よく川で泳ぎました。",
+     "en": "When I was a child, I often swam in the river."
+    },
+    {
+     "ja": "日本へ行くとき、新しいかばんを買いました。",
+     "en": "I bought a new bag before my trip to Japan."
+    },
+    {
+     "ja": "日本へ行ったとき、友達にお土産を買いました。",
+     "en": "When I went to Japan, I bought souvenirs for my friends there."
+    }
+   ]
+  },
+  {
+   "id": "g089",
+   "srcId": "tokoro-da",
+   "pattern": "〜ところだ",
+   "reading": "",
+   "romaji": "tokoro da",
+   "formation": "Verb-dict / Verb-te + いる / Verb-ta + ところだ",
+   "meaning_zh": "正要做...",
+   "meaning_en": "be about to; be in the middle of; have just done",
+   "notes_zh": "即将做某事；正在做某事",
+   "tags": [
+    "time",
+    "state"
+   ],
+   "examples": [
+    {
+     "ja": "今から出かけるところです。",
+     "en": "I'm just about to go out."
+    },
+    {
+     "ja": "今、晩ご飯を作っているところだから、後で電話するね。",
+     "en": "I'm in the middle of making dinner, so I'll call you later."
+    },
+    {
+     "ja": "ちょうど今、駅に着いたところです。",
+     "en": "I've just this moment arrived at the station."
+    }
+   ]
+  },
+  {
+   "id": "g090",
+   "srcId": "tsumori",
+   "pattern": "〜つもり",
+   "reading": "",
+   "romaji": "tsumori",
+   "formation": "Verb-dict / Verb-nai + つもり",
+   "meaning_zh": "打算...",
+   "meaning_en": "intend to; plan to",
+   "notes_zh": "计划去做某事",
+   "tags": [
+    "intention"
+   ],
+   "examples": [
+    {
+     "ja": "夏休みは北海道を旅行するつもりです。",
+     "en": "I intend to travel around Hokkaido during the summer break."
+    },
+    {
+     "ja": "今日はお酒を飲まないつもりです。",
+     "en": "I intend not to drink alcohol today."
+    },
+    {
+     "ja": "大学を出たら、どうするつもりですか。",
+     "en": "What do you plan to do after you graduate from university?"
+    }
+   ]
+  },
+  {
+   "id": "g091",
+   "srcId": "yasui-nikui",
+   "pattern": "〜やすい / 〜にくい",
+   "reading": "",
+   "romaji": "yasui / nikui",
+   "formation": "Verb-stem + やすい / Verb-stem + にくい",
+   "meaning_zh": "容易/不容易",
+   "meaning_en": "easy to; hard to",
+   "notes_zh": "形容词后表示容易或难",
+   "tags": [
+    "degree",
+    "tendency"
+   ],
+   "examples": [
+    {
+     "ja": "このペンは書きやすいです。",
+     "en": "This pen is easy to write with."
+    },
+    {
+     "ja": "先生の説明は分かりやすい。",
+     "en": "The teacher's explanations are easy to understand."
+    },
+    {
+     "ja": "この魚は骨が多くて食べにくい。",
+     "en": "This fish has a lot of bones, so it's hard to eat."
+    }
+   ]
+  },
+  {
+   "id": "g092",
+   "srcId": "yotei",
+   "pattern": "〜予定",
+   "reading": "〜よてい",
+   "romaji": "yotei",
+   "formation": "Verb-dict + 予定 / Noun + の + 予定",
+   "meaning_zh": "计划做/预定做",
+   "meaning_en": "plan to; be scheduled to",
+   "notes_zh": "动词后表示计划或预定",
+   "tags": [
+    "intention",
+    "time"
+   ],
+   "examples": [
+    {
+     "ja": "来月、大阪に引っ越す予定です。",
+     "en": "I'm planning to move to Osaka next month."
+    },
+    {
+     "ja": "会議は三時に終わる予定です。",
+     "en": "The meeting is scheduled to end at three."
+    },
+    {
+     "ja": "出発は朝八時の予定です。",
+     "en": "Departure is scheduled for eight in the morning."
+    }
+   ]
+  },
+  {
+   "id": "g093",
+   "srcId": "you-da",
+   "pattern": "〜ようだ",
+   "reading": "",
+   "romaji": "you da",
+   "formation": "Verb-plain / i-Adj + ようだ / na-Adj + な + ようだ / Noun + の + ようだ",
+   "meaning_zh": "看起来像...",
+   "meaning_en": "it seems; it appears (judging from evidence)",
+   "notes_zh": "根据证据判断",
+   "tags": [
+    "conjecture",
+    "appearance"
+   ],
+   "examples": [
+    {
+     "ja": "誰もいないようですね。",
+     "en": "It seems nobody's here."
+    },
+    {
+     "ja": "かぜをひいたようで、朝からのどが痛い。",
+     "en": "I seem to have caught a cold; my throat has hurt since this morning."
+    },
+    {
+     "ja": "外は寒いようだ。みんなコートを着ている。",
+     "en": "It seems cold outside. Everyone is wearing a coat."
+    }
+   ]
+  },
+  {
+   "id": "g094",
+   "srcId": "you-ni",
+   "pattern": "〜ように（purpose）",
+   "reading": "",
+   "romaji": "you ni",
+   "formation": "Verb-dict / Verb-nai + ように",
+   "meaning_zh": "为了...",
+   "meaning_en": "so that; in order that",
+   "notes_zh": "目的助词",
+   "tags": [
+    "purpose"
+   ],
+   "examples": [
+    {
+     "ja": "後ろの人にも聞こえるように、大きな声で話してください。",
+     "en": "Please speak loudly so that the people in the back can hear too."
+    },
+    {
+     "ja": "忘れないように、手にメモを書いた。",
+     "en": "I wrote a note on my hand so I wouldn't forget."
+    },
+    {
+     "ja": "かぜをひかないように、暖かくして寝てください。",
+     "en": "Keep warm when you sleep so you don't catch a cold."
+    }
+   ]
+  },
+  {
+   "id": "g095",
+   "srcId": "you-ni-naru",
+   "pattern": "〜ようになる",
+   "reading": "",
+   "romaji": "you ni naru",
+   "formation": "Verb-dict / Verb-nai + ようになる",
+   "meaning_zh": "变得...",
+   "meaning_en": "come to; reach the point where (change in ability or habit)",
+   "notes_zh": "能力或习惯的变化",
+   "tags": [
+    "change",
+    "ability"
+   ],
+   "examples": [
+    {
+     "ja": "練習して、自転車に乗れるようになりました。",
+     "en": "After practicing, I became able to ride a bike."
+    },
+    {
+     "ja": "日本に来てから、朝ご飯を食べるようになった。",
+     "en": "Since coming to Japan, I've started eating breakfast."
+    },
+    {
+     "ja": "赤ちゃんが少しずつ話せるようになってきた。",
+     "en": "Our baby is gradually learning to talk."
+    }
+   ]
+  },
+  {
+   "id": "g096",
+   "srcId": "you-ni-suru",
+   "pattern": "〜ようにする",
+   "reading": "",
+   "romaji": "you ni suru",
+   "formation": "Verb-dict / Verb-nai + ようにする",
+   "meaning_zh": "尽量",
+   "meaning_en": "try to; make sure to; make a habit of",
+   "notes_zh": "努力做到",
+   "tags": [
+    "attempt",
+    "intention"
+   ],
+   "examples": [
+    {
+     "ja": "毎日野菜を食べるようにしています。",
+     "en": "I make a point of eating vegetables every day."
+    },
+    {
+     "ja": "これからは遅刻しないようにします。",
+     "en": "From now on, I'll make sure not to be late."
+    },
+    {
+     "ja": "寝る前にスマホを見ないようにしている。",
+     "en": "I try not to look at my phone before bed."
+    }
+   ]
+  },
+  {
+   "id": "g097",
+   "srcId": "you-to-omou",
+   "pattern": "〜(よ)うと思う",
+   "reading": "〜(よ)うとおもう",
+   "romaji": "you to omou",
+   "formation": "Verb-volitional + と思う",
+   "meaning_zh": "计划做",
+   "meaning_en": "be thinking of doing; plan to",
+   "notes_zh": "打算去做",
+   "tags": [
+    "intention"
+   ],
+   "examples": [
+    {
+     "ja": "今年の夏は海に行こうと思っています。",
+     "en": "I'm thinking of going to the beach this summer."
+    },
+    {
+     "ja": "明日は早く起きて、公園を走ろうと思う。",
+     "en": "I think I'll get up early tomorrow and go for a run in the park."
+    },
+    {
+     "ja": "新しいパソコンを買おうと思ったけど、やめました。",
+     "en": "I was going to buy a new computer, but I decided against it."
+    }
+   ]
+  },
+  {
+   "id": "g098",
+   "srcId": "zutsu",
+   "pattern": "〜ずつ",
+   "reading": "",
+   "romaji": "zutsu",
+   "formation": "Noun (quantity) + ずつ",
+   "meaning_zh": "每次",
+   "meaning_en": "each; at a time; little by little",
+   "notes_zh": "逐次进行",
+   "tags": [
+    "quantity"
+   ],
+   "examples": [
+    {
+     "ja": "りんごを一人に二つずつ配った。",
+     "en": "I handed out two apples to each person."
+    },
+    {
+     "ja": "毎日少しずつ漢字を覚えています。",
+     "en": "I'm learning kanji a little at a time every day."
+    },
+    {
+     "ja": "一人ずつ部屋に入ってください。",
+     "en": "Please enter the room one at a time."
+    }
+   ]
+  }
+ ]
+}

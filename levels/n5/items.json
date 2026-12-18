@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "items": {
+  "item.herb": {
+   "ja": "薬草",
+   "reading": "やくそう",
+   "keys": [
+    "草",
+    "药"
+   ],
+   "keysEn": [
+    "grass",
+    "medicine"
+   ],
+   "effect": "heal_small",
+   "price": 15
+  },
+  "item.potion": {
+   "ja": "傷薬",
+   "reading": "きずぐすり",
+   "keys": [
+    "伤口",
+    "药"
+   ],
+   "keysEn": [
+    "wound",
+    "medicine"
+   ],
+   "effect": "heal_full",
+   "price": 40
+  },
+  "item.antidote": {
+   "ja": "毒消し",
+   "reading": "どくけし",
+   "keys": [
+    "毒",
+    "消"
+   ],
+   "keysEn": [
+    "poison",
+    "erase"
+   ],
+   "effect": "cure",
+   "price": 20
+  },
+  "item.bandage": {
+   "ja": "包帯",
+   "reading": "ほうたい",
+   "keys": [
+    "布",
+    "缠"
+   ],
+   "keysEn": [
+    "cloth",
+    "wrap"
+   ],
+   "effect": "heal_small",
+   "price": 18
+  },
+  "item.candy": {
+   "ja": "飴玉",
+   "reading": "あめだま",
+   "keys": [
+    "甜",
+    "圆"
+   ],
+   "keysEn": [
+    "sweet",
+    "round"
+   ],
+   "effect": "cure",
+   "price": 15
+  },
+  "item.elixir": {
+   "ja": "元気水",
+   "reading": "げんきみず",
+   "keys": [
+    "水",
+    "精神"
+   ],
+   "keysEn": [
+    "water",
+    "spirit"
+   ],
+   "effect": "heal_full",
+   "price": 36
+  },
+  "item.tea": {
+   "ja": "番茶",
+   "reading": "ばんちゃ",
+   "keys": [
+    "茶",
+    "温"
+   ],
+   "keysEn": [
+    "tea",
+    "warm"
+   ],
+   "effect": "heal_small",
+   "price": 15
+  },
+  "item.ointment": {
+   "ja": "塗り薬",
+   "reading": "ぬりぐすり",
+   "keys": [
+    "涂",
+    "药"
+   ],
+   "keysEn": [
+    "smear",
+    "medicine"
+   ],
+   "effect": "heal_small",
+   "price": 22
+  },
+  "item.ofuda": {
+   "ja": "お札",
+   "reading": "おふだ",
+   "keys": [
+    "纸",
+    "护身"
+   ],
+   "keysEn": [
+    "paper",
+    "charm"
+   ],
+   "effect": "cure",
+   "price": 26
+  },
+  "item.sake": {
+   "ja": "日本酒",
+   "reading": "にほんしゅ",
+   "keys": [
+    "酒",
+    "日本"
+   ],
+   "keysEn": [
+    "sake",
+    "japan"
+   ],
+   "effect": "heal_full",
+   "price": 38
+  }
+ }
+}

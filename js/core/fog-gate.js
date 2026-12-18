@@ -1,0 +1,55 @@
+// teisan · core/fog-gate（用户 2026-12-14 裁决：出村黑雾「真挡住」）—— 纯逻辑，零 DOM。
+// 数据：L1.json villageRestore 里 kind:'fog_clear' 那一条（stamp = 要掌握几个词；at = 出口那格）+ exits[].require.stamps。
+// 规则：
+//   · 掌握词数 < stamp → 出口前 FOG_WALL_DEPTH 列、上下 FOG_WALL_HALF 格（含出口那一列往外 1 格）都不可走；走过去 → 提示「まだ ことばが たりない（掌握 n/15）」
+//   · 墙的范围 = 黑雾画得最浓的那几列（view/world.js：越靠出口越浓），看到哪里浓、哪里就过不去
+//   · 不卡死：人已经站在墙里（老存档 / 数据改了），墙对他不生效 —— 往哪走都行，走出去之后墙才恢复
+//   · 村子里其余地方一格不挡；够数（≥ stamp）的那一刻墙就没了（黑雾同时开始散）
+import { lessonStageOf, masteredWordCount } from '../core.js';
+
+export const FOG_WALL_DEPTH = 3;   // 出口往回 3 列（含出口那列）
+export const FOG_WALL_HALF = 4;    // 上下各 4 格（与 village-restore 的雾区同高）
+
+function fgNum(v) { const n = Number(v); return Number.isFinite(n) ? Math.trunc(n) : NaN; }
+
+// 本图的黑雾门：{ need, at, rect:{x0,y0,x1,y1}, exit } / 没有 fog_clear → null
+export function fogGateOf(sub) {
+  const list = sub && Array.isArray(sub.villageRestore) ? sub.villageRestore : [];
+  const e = list.filter(function (r) { return r && r.kind === 'fog_clear'; })[0];
+  if (!e || !e.at) return null;
+  const x = fgNum(e.at.x), y = fgNum(e.at.y);
+  const stamp = fgNum(e.stamp);
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !(stamp >= 0)) return null;
+  const exits = sub && Array.isArray(sub.exits) ? sub.exits : [];
+  const exit = exits.filter(function (q) { return q && q.at && q.at.x === x && q.at.y === y; })[0] || null;
+  // 要几个词：出口数据的 require.stamps 优先（出口才是「出村条件」本身），没有就用黑雾条目的 stamp
+  const req = exit && exit.require ? fgNum(exit.require.stamps) : NaN;
+  const need = req >= 0 ? req : stamp;
+  return { need: need, at: { x: x, y: y }, exit: exit,
+    rect: { x0: x - (FOG_WALL_DEPTH - 1), y0: y - FOG_WALL_HALF, x1: x + 1, y1: y + FOG_WALL_HALF } };
+}
+
+function fgIn(r, x, y) { return !!r && x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1; }
+
+// 现在掌握几个 / 要几个 / 开没开
+export function fogState(sub, save) {
+  const g = fogGateOf(sub);
+  if (!g) return null;
+  const have = masteredWordCount(save || {}, lessonStageOf(sub));
+  return { have: have, need: g.need, open: have >= g.need, rect: g.rect };
+}
+
+// (x, y) 这一格现在被黑雾挡住吗？pos = 主角现在站的格（站在墙里 → 不挡，保证走得出来）
+export function fogBlocked(sub, save, x, y, pos) {
+  const g = fogGateOf(sub);
+  if (!g || !fgIn(g.rect, x, y)) return false;
+  if (pos && fgIn(g.rect, pos.x, pos.y)) return false;
+  return masteredWordCount(save || {}, lessonStageOf(sub)) < g.need;
+}
+
+// 出口的「掌握 n 个词」条件（canPassExit 用）：没有 require.stamps → 不拦
+export function exitStampsOk(exit, save, sub) {
+  const need = exit && exit.require ? fgNum(exit.require.stamps) : NaN;
+  if (!(need > 0)) return true;
+  return masteredWordCount(save || {}, lessonStageOf(sub)) >= need;
+}
