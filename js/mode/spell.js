@@ -19,6 +19,10 @@ import { weaponBattleState, weaponOnHit, weaponOnMonsterTurn } from '../rule/wea
 import { esc } from './html.js';
 
 const TURN_DELAY_MS = 600;
+// P27-3（= P25-3，用户「出场先半身，前移时出全身」）：开战主角入场 —— 近景半身（放大、下半身被框底裁掉）→ 往前走 → 全身背影。
+//   CSS 动画 hero-enter（index.html）；面板每次重画都会新建画布 → 带负 animation-delay 接上；玩家一提交就收掉（不和 hero-strike 打架）。
+//   只在真浏览器里演（没有 Image / document 的 node 自测不加 class）
+export const HERO_ENTER_MS = 800;
 
 // 本场出题词池（已学词 → 已有词卡；都空时 mode/index 会改走点词卡）
 // P15 六节：star 给了（野怪战的星级）→ 高星出更难的词（1~2★ 2 音节 / 3★ 2~3 / 4~5★ 3+）；过滤后空了退回全池
@@ -46,6 +50,7 @@ export function createSpellMode(host, poolsInit) {
   let peekTimerId = null;    // P4-3b：点一张揭示 0.3 秒
   let tutorialOpen = false;  // P4-3b：首次教学提示（不阻塞，点任意处关闭）
 
+  let enterT0 = 0;           // P27-3：主角入场动画开始的时刻（0 = 没在演）
   let barPrev = { player: null, monster: null };   // P15-4 ④：上一帧血条百分比（重画时从旧宽度平滑过渡到新宽度）
   function save() { return host.save(); }
   // P15-4 打击感：表现层钩子 host.impact(type, data) —— 'hit' 拼对命中 / 'counter' 还击 / 'miss' 拼错惩罚（battle.js 画闪白、抖动、飘字、红闪、音效）
@@ -101,6 +106,13 @@ export function createSpellMode(host, poolsInit) {
     }).join('');
   }
 
+  // P27-3：入场还在演 → ' hero-enter" style="animation-delay:-Nms"'（重画也接着演）；演完 / 已提交 → 只收尾引号
+  function heroEnterAttr() {
+    const dt = enterT0 ? Date.now() - enterT0 : HERO_ENTER_MS;
+    if (dt >= HERO_ENTER_MS) { enterT0 = 0; return '"'; }
+    return ' hero-enter" style="animation-delay:-' + Math.max(0, Math.round(dt)) + 'ms"';
+  }
+
   function renderSpell() {
     const st = stats();
     const sp = battle.spell;
@@ -132,7 +144,7 @@ export function createSpellMode(host, poolsInit) {
       '<div class="battle-frame" style="--hero-h:' + HERO_FRAME_PCT + '%;--foe-h:' + foePctOf(battle) + '%">' +
       '<img class="stage-bg" src="' + esc(stageBgSrc(battle)) + '" alt="" aria-hidden="true" draggable="false">' +
       '<div class="stage-sky" aria-hidden="true">' + skyHtml() + '</div>' +
-      '<canvas id="portrait" class="portrait is-standee is-back" width="192" height="312" aria-label="' + esc(tMain('battle.heroPortrait')) + '"></canvas>' +
+      '<canvas id="portrait" class="portrait is-standee is-back' + heroEnterAttr() + ' width="192" height="312" aria-label="' + esc(tMain('battle.heroPortrait')) + '"></canvas>' +
       '<canvas id="enemy" class="enemy" width="64" height="64" aria-label="' + esc(tMain('battle.enemyPortrait')) + '"></canvas>' +
       '<div class="battle-side side-monster">' +
         '<div class="who"><span class="bname" id="enemy-name">' + esc(enemyName()) + '</span>' +
@@ -180,6 +192,9 @@ export function createSpellMode(host, poolsInit) {
       '</div>' +
     '</section>';
     paintPortraits();
+    // P27-3：入场演完就摘掉 class（它的选择器比 hero-strike 具体，留着会压住出招动画）
+    const hp0 = enterT0 && root.querySelector ? root.querySelector('#portrait.hero-enter') : null;
+    if (hp0 && hp0.addEventListener) hp0.addEventListener('animationend', function () { hp0.classList.remove('hero-enter'); hp0.style.animationDelay = ''; }, { once: true });
     paintSpellTimer();
     smoothBar('#player-bar', 'player', hpPct);
     smoothBar('#monster-bar', 'monster', ePct);
@@ -360,6 +375,7 @@ export function createSpellMode(host, poolsInit) {
 
   function spellSubmit(timeout) {
     if (!battle || !battle.spellMode || busy || battle.spell.phase !== 'attack') return;
+    enterT0 = 0;   // P27-3：一提交入场就收掉（出招 hero-strike 接手）
     clearSpellTimer();
     const tid = battle.spell.target ? battle.spell.target.id : null;
     const sylls = battle.spell.target ? battle.spell.target.sylls.length : 0;
@@ -387,7 +403,7 @@ export function createSpellMode(host, poolsInit) {
     render();
     if (hitFx) impact('hit', hitFx);   // P15-4 ①：拼对 → 敌人闪白 + 抖动 + 击退 + 飘伤害数字
     setTimeout(function () {
-      if (!battle) return;
+      if (!battle || battle.done) return;   // P27-4：排着的敌人回合到点时战斗已结束（怪已死 / 已逃）→ 不再出手（面板还要留 900ms，battle 仍在）
       const strike = enemyStrike(kind, battle.star, save(), rng);
       // P7：敌人回合先过武器（火枪持续伤 → 铁扇定身 → 护符挡伤害）；持续伤打死 → 直接赢，敌人不出手
       const wt = weaponOnMonsterTurn(battle, strike.dmg, fx);
@@ -447,6 +463,7 @@ export function createSpellMode(host, poolsInit) {
     battle = nextBattle;
     busy = false; turn = 1;
     barPrev = { player: null, monster: null };
+    enterT0 = typeof document !== 'undefined' && typeof Image !== 'undefined' ? Date.now() : 0;   // P27-3：主角入场
     // 与原 open() 相同的公共字段（battle 对象形状不变）
     battle.wordMode = true;
     battle.battleUsed = {};

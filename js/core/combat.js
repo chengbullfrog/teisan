@@ -141,9 +141,10 @@ export function stageBgSrc(battle) {
   const id = battle && battle.subId;
   return 'assets/bg/' + (STAGE_BGS.indexOf(id) !== -1 ? id : 'L1') + '.jpg';
 }
-// 敌人高度占框高的百分比：普通 44 / 精英（4★ 以上）52 / Boss 68；主角固定 62（用户 12-16 定）
+// 敌人高度占框高的百分比：普通 56 / 精英（4★ 以上）64 / Boss 76；主角固定 62（用户 12-16 定）
+//   P27-5（用户 12-19「敌人可以放大一些」）：原 44 / 52 / 68；敌人改为脚踩地面 bottom: 20%，Boss 20 + 76 = 96% 不出框
 export const HERO_FRAME_PCT = 62;
 export function foePctOf(battle) {
-  if (battle && battle.kind === 'boss') return 68;
-  return battle && Number(battle.star) >= 4 ? 52 : 44;
+  if (battle && battle.kind === 'boss') return 76;
+  return battle && Number(battle.star) >= 4 ? 64 : 56;
 }

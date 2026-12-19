@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TEISHISHOU 程师父 · 日文学习 RPG</title>
 <link rel="icon" href="data:,">
 <style>
@@ -15,7 +15,8 @@
     --accent: #ff6b2c;
     --cyan: #35e0d0;
     --font: "Hiragino Sans", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    /* P4-4c（定稿 2.5）：画布四周留边 —— 至少一侧留出 --pad 给触屏按钮，安全区另算 */
+    /* P4-4c（定稿 2.5）：画布四周留边 —— 至少一侧留出 --pad 给触屏按钮，安全区另算
+       P27-7（用户「地图也还不是满屏」）：只保证「至少一侧」≥ --pad，不再两侧都扣；鼠标设备（没有触屏菜单键）--pad = 0 → 铺满 */
     --pad: 48px;
     --dvh: 100dvh;
     --sa-t: env(safe-area-inset-top, 0px);
@@ -61,13 +62,13 @@
   .sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
   .stage { display: flex; align-items: center; justify-content: center; margin: 0; width: 100%; height: 100%; }
   /* P4-4c：内部 1200×672（P25-0：25×14 格 × 48px，原 960×672 / 20×14），显示按 25:14 等比缩放 —— 不裁剪、不变形、不多显示格子。
-     桌面 / 横屏：高度优先，左右各留 ≥ --pad；竖屏：宽度优先，上下各留 ≥ --pad（见下方 @media）。
+     P27-7：一条公式 = 能放多大放多大（min(视宽, 视高 × 宽高比)），只在「两侧留边都 < --pad」时缩到让一侧留出 --pad（触屏菜单键在那儿）。
      元素盒本身就是 25:14，object-fit:contain 只是保险；无边框，点击换算 rect.width / 1200 精确。 */
   canvas#game {
     display: block;
     --view-w: calc(100vw - var(--sa-l) - var(--sa-r));
     --view-h: calc(var(--dvh) - var(--sa-t) - var(--sa-b));
-    width: min(calc(var(--view-w) - 2 * var(--pad)), calc(var(--view-h) * 25 / 14));
+    width: min(var(--view-w), calc(var(--view-h) * 25 / 14), max(calc(var(--view-w) - 2 * var(--pad)), calc((var(--view-h) - 2 * var(--pad)) * 25 / 14)));
     height: auto;
     aspect-ratio: 25 / 14;
     object-fit: contain;
@@ -77,10 +78,8 @@
     border: 0;
     touch-action: manipulation;
   }
-  /* 手机竖屏（及任何比 25:14 更「高」的窗口）：宽度优先，上下留边 */
-  @media (orientation: portrait), (max-aspect-ratio: 25/14) {
-    canvas#game { width: min(var(--view-w), calc((var(--view-h) - 2 * var(--pad)) * 25 / 14)); }
-  }
+  /* P27-7：鼠标设备（桌面，没有触屏菜单键）不留边 → 画布铺满（25:14 等比，另一维居中）。原「竖屏 @media 宽度优先」并进上面一条公式 */
+  @media (hover: hover) and (pointer: fine) { :root { --pad: 0px; } }
   /* 触屏菜单按钮：固定在右上角留边区（横屏在右边留边里、竖屏在上边留边里），不盖地图格子；弹层打开时被盖住
      P4-4e：桌面零按钮 —— 默认 hidden，首次触摸（pointerType touch）才出现；半透明 ≤0.35，静止 3 秒再淡到 0.15 */
   .pad-menu {
@@ -1206,8 +1205,8 @@
     align-self: auto; object-fit: fill; image-rendering: auto; z-index: 2;
   }
   .is-layered .battle-frame .enemy, .is-layered .battle-frame .enemy.is-art {
-    position: absolute; right: 6%; top: 6%; height: var(--foe-h); width: auto; aspect-ratio: 1; max-width: none; max-height: none; align-self: auto; z-index: 1;
-  }
+    position: absolute; right: 6%; bottom: 20%; height: var(--foe-h); width: auto; aspect-ratio: 1; max-width: none; max-height: none; align-self: auto; z-index: 1;
+  }   /* P27-5：原 top: 6%（悬在树线里）→ 脚落在地面（bottom: 20%，在右下「あなた」血条上方）；高度见 core foePctOf（放大） */
   .is-layered .battle-frame .battle-side {
     position: absolute; z-index: 3; display: grid; gap: 2px; width: 42%; height: auto; padding: 4px 8px; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); justify-items: stretch;
     background: rgba(10, 14, 20, .72); border: 1px solid rgba(255, 255, 255, .12); border-radius: 4px;
@@ -1226,11 +1225,14 @@
     .is-layered .battle-frame .side-monster { top: 3%; left: 2%; }
     .is-layered .battle-frame .side-player { bottom: 3%; right: 2%; }
   }
+  /* P27-3 主角入场（mode/spell.js HERO_ENTER_MS 800）：近景半身（以脚底为原点放大 1.8 倍、下移 → 腿被框底裁掉，只露上半身）→ 停一下 → 往前走（缩回）→ 全身背影 */
+  .is-layered .battle-frame .portrait.is-standee.hero-enter { transform-origin: 50% 100%; animation: hero-enter .8s ease-in-out both; }
+  @keyframes hero-enter { 0%, 30% { transform: translate(28%, 46%) scale(1.8); } 100% { transform: translate(0, 0) scale(1); } }
   /* 主角出招（battle.js heroStrike）：举斧 → 冲向右上 → 停一下挥斧（这时换挥斧帧 + 刀气波）→ 闪回原位 */
   .is-layered .battle-frame .portrait.hero-strike { animation: hero-strike .52s ease-in-out both; }
-  @keyframes hero-strike { 0% { transform: translate(0, 0); } 18% { transform: translate(-4%, 2%); } 44% { transform: translate(160%, -48%); } 70% { transform: translate(160%, -48%); } 100% { transform: translate(0, 0); } }
+  @keyframes hero-strike { 0% { transform: translate(0, 0); } 18% { transform: translate(-4%, 2%); } 44% { transform: translate(160%, -20%); } 70% { transform: translate(160%, -20%); } 100% { transform: translate(0, 0); } }   /* P27-5：敌人下移 → 冲刺终点 y -48% → -20% */
   .battle-frame .slash-wave {
-    position: absolute; right: 12%; top: 8%; width: 30%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: 4;
+    position: absolute; right: 12%; top: 26%; width: 30%; aspect-ratio: 1;   /* P27-5：跟着敌人下移（原 top: 8%） */ border-radius: 50%; pointer-events: none; z-index: 4;
     border-top: 6px solid rgba(255, 250, 220, .95); border-right: 3px solid rgba(255, 220, 140, .6);   /* 像素风：不用滤镜 / 模糊阴影（P3 样式 2） */
     animation: slash-wave .34s ease-out both;
   }
@@ -1334,11 +1336,112 @@
   @media (prefers-reduced-motion: reduce) {
     .fx-knock, .fx-shake, .fx-guard, .bar.is-danger, .fx-num { animation: none; }
     .is-layered .battle-frame .portrait.hero-strike, .fx-lunge { animation: none; }   /* P22-1：出招 / 扑击不位移（换帧照旧） */
+    .is-layered .battle-frame .portrait.is-standee.hero-enter { animation: none; }   /* P27-3：减少动态 → 入场直接全身 */
     .stage-sky i, .battle-frame .slash-wave { display: none; }                       /* P22-1：云 / 浮尘 / 刀气波不出 */
     .fx-die { animation: none; opacity: 0; }
     .is-layered .bar .fill { transition: none; }
   }
 
+  /* P27-6：手机（窄 ≤ 480 或矮 ≤ 480）弹层整体缩小 —— 弹层盒子吃满可视高、字号 / 内边距 / 行高收紧；
+     触控按钮保 ≥ 44px（P26-2）不压，只收字号与内边距。列表型（黑市货架 / 图鉴）本身是滚动区：头部（✕ / 金币）钉住不滚 */
+  @media (max-width: 480px), (max-height: 480px) {
+    .card-modal { padding: 6px; }
+    .card-modal-box { max-height: calc(var(--dvh) - 12px); padding: 10px 12px; }
+    .card-pattern { font-size: 17px; margin-bottom: 4px; }
+    .card-line { margin-bottom: 4px; }
+    /* 情报页：立绘回到右侧小图（竖排太长），表格字小一号 */
+    .menu-info { flex-direction: row; align-items: flex-start; gap: 8px; }
+    .menu-info .hero-info { width: auto; padding: 6px 8px; }
+    .menu-portrait { width: 96px; height: 96px; }
+    .hero-stats { font-size: 12px; gap: 0 6px; margin-bottom: 2px; line-height: 1.45; }
+    .hero-info .card-line { font-size: 12px; margin-bottom: 2px; }
+    .hero-info .hero-info-sub { font-size: 10px; line-height: 1.35; }
+    .lang-pick { margin-top: 6px; gap: 4px; }
+    .lang-pick-label { display: none; }
+    .lang-btn, .menu-set { flex: 1 1 0; padding: 2px 6px; font-size: 13px; }
+    .menu-settings, .card-modal-box > .game-menu { flex-wrap: nowrap; gap: 4px; margin-top: 6px; }
+    .menu-settings .btn, .card-modal-box > .game-menu:not(.menu-top) .btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 4px; font-size: 13px; }
+    .menu-hint { margin-top: 4px; }
+    /* 商店 / 背包外框 */
+    .shop-panel { padding: 6px; }
+    .shop-box { max-height: calc(var(--dvh) - 12px); }
+    .shop-head { padding: 6px 10px; }
+    .shop-body { padding: 6px 10px 8px; }
+    .shop-tabs { padding: 6px 10px 0; }
+    .shop-close { min-width: 44px; min-height: 44px; }
+    /* 黑市货架：列数 / 图区不动（P11-8 / T14：375 宽 2 列、图区 112、横版占满一行），只收内边距 */
+    .card-grid { gap: 6px; }
+    .card-cell { padding: 4px; gap: 2px; }
+    .card-cell .card-name, .coll-cell .card-name { font-size: 12px; }
+    .card-dex { margin-bottom: 4px; gap: 8px; }
+    .card-shelf { margin: 4px 0 8px; padding: 6px; }
+    /* 道具屋：2 列、字小一号 */
+    .item-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+    .item-cell { padding: 6px; gap: 2px; }
+    .item-name { font-size: 15px; }
+    .item-clue { margin-bottom: 6px; padding: 4px 6px; font-size: 13px; }
+    .item-intro { margin-bottom: 6px; }
+    /* 背包：皮框内边距收紧、格子矮一点 */
+    .bag-leather { padding: 18px 6px 6px; }
+    .bag-stitch { padding: 4px 6px; }
+    .bag-tabs { margin: 4px 0 4px; }
+    .bag-grid { grid-template-rows: repeat(2, minmax(52px, auto)); gap: 5px; }
+    .bag-body { padding: 6px; }
+    /* 黑板：大字缩小 */
+    .card-modal.is-board .card-modal-box { width: 100%; max-height: calc(var(--dvh) - 12px); padding: 8px; border-width: 6px; }
+    .board-head { margin-bottom: 4px; }
+    .board-title { font-size: 15px; }
+    .board-slate { padding: 8px 8px; }
+    .board-slate p { margin: 2px 0; }
+    .board-word { font-size: 44px; }
+    .board-kana { font-size: 22px; }
+    .board-romaji { font-size: 15px; }
+    .board-zh { font-size: 16px; }
+    .board-ex { font-size: 17px; margin-top: 6px !important; line-height: 1.9; }
+    .board-exzh { font-size: 13px; }
+    .board-voice { margin-top: 4px; }
+    .board-actions { margin: 6px 0 2px; gap: 8px; }
+    /* 考试 */
+    .card-modal.is-exam .exam-word { font-size: 34px; margin: 2px 0; }
+    .card-modal.is-exam .kgrid { margin: 4px auto; }
+    /* 得卡动画 */
+    .card-get-box { gap: 4px; padding: 8px; }
+    .cg-card { width: 160px; height: 192px; }
+    .card-get-box.is-wide .cg-card { width: 256px; height: 160px; }
+    .cg-name { font-size: 17px; }
+  }
+  /* 横屏手机（矮）：黑板 / 得卡再压一档；情报页改两栏（左 = 信息 + 立绘，右 = 语言 / 开关 / 按钮）；道具屋 4 列；背包格子再矮 */
+  @media (max-height: 480px) {
+    .card-modal-box:has(> .menu-info) { width: min(660px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 10px; align-content: start; }
+    .card-modal-box:has(> .menu-info) > .card-pattern { grid-column: 1 / -1; }
+    .card-modal-box:has(> .menu-info) > .menu-info { grid-column: 1; grid-row: 2 / span 4; }
+    .card-modal-box:has(> .menu-info) > :not(.card-pattern):not(.menu-info) { grid-column: 2; }
+    .card-modal-box:has(> .menu-info) > .lang-pick { margin-top: 0; }
+    .card-modal-box:has(> .menu-info) > .game-menu { flex-wrap: wrap; }
+    .card-modal-box:has(> .menu-info) > .game-menu .btn { flex: 1 1 40%; }
+    .card-modal-box:has(> .menu-info) > .menu-hint { display: none; }
+    .card-modal.is-exam .card-modal-box { width: min(660px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 12px; align-content: start; }
+    .card-modal.is-exam .card-modal-box > * { grid-column: 1; }
+    .card-modal.is-exam .card-modal-box > .kgrid { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
+    .item-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .item-clue [data-zh]::after, .item-intro { display: none; }
+    .bag-leather { padding-top: 10px; }
+    .bag-stitch { padding: 2px 6px; }
+    .bag-tabs { margin: 2px 0; }
+    .bag-flap { height: 14px; }
+    .bag-grid { grid-template-rows: repeat(2, minmax(44px, auto)); }
+    .bag-slot { padding: 2px 4px; }
+    .bag-leather .shop-title[data-zh]::after, .bag-cat[data-zh]::after { display: none; }
+    .bag-leather .shop-head { padding: 2px 8px; }
+    .bag-body { padding: 4px 6px; }
+    .bag-grid { gap: 4px; }
+    .bag-pager { margin-top: 4px; }
+    .board-word { font-size: 34px; }
+    .board-kana { font-size: 18px; }
+    .board-ex { font-size: 15px; line-height: 1.7; }
+    .cg-card { width: 120px; height: 144px; }
+    .card-get-box.is-wide .cg-card { width: 200px; height: 125px; }
+  }
 </style>
 </head>
 <body>

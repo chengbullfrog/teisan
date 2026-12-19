@@ -92,6 +92,8 @@ function imagePortrait(type){
 
 /** 给外部调用：是否已有图片立绘 */
 export function hasImagePortrait(type){ const r = imagePortrait(type); return !!(r && r.ready); }
+/** P27-1：加载状态 'ready' | 'failed' | 'loading'（第一次问会顺手开始加载）—— 立绘「PNG 没到先不画、失败才回退程序化」用 */
+export function imagePortraitState(type){ const r = imagePortrait(type); return r && r.ready ? 'ready' : (r && r.failed ? 'failed' : 'loading'); }
 
 /** P4-4e：等比缩放进 dw×dh 的框（contain：不裁切、不拉伸，居中留透明边）。
     384×384 进 192×192 → 恰好 0.5 倍、铺满；非方图按短边留边。返回 { x, y, w, h, k } */

@@ -5,7 +5,7 @@
 //   ③' 超时（P19-1）：中档 —— 主角抖动 + 中红闪 + 中号数字  → impact('timeout')
 //   ⑤ 敌人死亡：淡出 + 碎裂（缩放下沉）                    → kill()
 //   ⑥ 音效：命中 hit / 受击 hurt / 击杀 kill（audio/sfx.js 合成）
-//   ⑦ 武器特效：host.fx 的 combo / stun / forgive / dot 飘字 + 闪光 → weapon(type, payload)
+//   ⑦ 武器特效：host.fx 的 combo / stun / forgive / dot 飘字 + 闪光 → weapon(type, payload)；dot 结算（at:'tick'）带伤害数字（P27-2）
 //   ④ 血条平滑、⑧ 低血闪红 在 mode/spell.js 的渲染里（CSS transition / class）
 // 飘字和红闪挂在 body 下的 #battle-fx 层（不在战斗面板里 —— 面板每回合重画，挂里面会被冲掉）。
 // 没有 document（node 自测）→ 全部静默返回 false。
@@ -121,7 +121,10 @@ export function createBattleFx(getRoot, repaint) {
     const p = payload || {};
     // 护符挡伤 → 主角身上；其余（连击 / 定身 / 点燃）→ 敌人身上
     const target = type === 'forgive' ? q('#portrait') : q('#enemy');
-    floatText(target, tMain(key), 'is-weapon is-' + type);
+    // P27-2：火縄銃的持续伤在敌人回合开头结算、跟这回合拼对拼错无关 —— 带上伤害数字（「もえる！ -9」），
+    //   不然拼错那回合敌人掉血、头上只飘「もえる！」，看起来像「拼错也打到了敌人」
+    const tick = type === 'dot' && p.at === 'tick' && Number(p.damage) > 0;
+    floatText(target, tMain(key) + (tick ? ' -' + Math.round(Number(p.damage) * 10) / 10 : ''), 'is-weapon is-' + type + (tick ? ' is-tick' : ''));
     if (type === 'combo' || (type === 'dot' && p.at === 'tick')) replay(q('#enemy'), 'fx-knock');
     if (type === 'forgive' && p.at === 'block') replay(q('#portrait'), 'fx-guard');
     return true;

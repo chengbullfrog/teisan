@@ -2,8 +2,10 @@
 //   ① assets/portraits/<type>.png（talk-portrait.js 负责加载，甜心放图）
 //   ② npc-art.js 程序化 drawXxxDialog（talk-portrait.portraitCanvas）
 //   ③ 占位剪影（本文件，只在前两级都没有时出现）
-// 任一级出错都落到下一级，不抛错、不白屏。PNG 是异步加载：先画 ②，PNG 到了再换成 ①。
-import { drawImagePortrait, hasImagePortrait, portraitCanvas, PORTRAIT_SRC, PORTRAIT_SCALE } from '../../talk-portrait.js';
+// 任一级出错都落到下一级，不抛错、不白屏。PNG 是异步加载。
+//   P27-1（用户「第一次开情报页闪一下最原来的立绘」）：PNG 还在加载 → 先留空不画（返回 'pending'），到了画 ①；
+//   确认加载失败（onerror）或等满 RETRY_MAX 次还没到 → 才回退 ② / ③。没有 Image 的环境（node）直接走 ② / ③。
+import { drawImagePortrait, hasImagePortrait, imagePortraitState, portraitCanvas, PORTRAIT_SRC, PORTRAIT_SCALE } from '../../talk-portrait.js';
 import { ctx } from '../../app/state.js';
 
 export const PORTRAIT_SIZE = 192;   // = PORTRAIT_SRC(64) × PORTRAIT_SCALE(3)
@@ -18,8 +20,9 @@ export function preloadPortraits(types) {
   }
 }
 
-function pngReady(type) {
-  try { return typeof hasImagePortrait === 'function' && hasImagePortrait(type) === true; } catch (err) { return false; }
+// 'ready' | 'failed' | 'loading' | 'none'（没有 Image / 取不到 → 当没有 PNG）
+function pngState(type) {
+  try { return typeof imagePortraitState === 'function' ? imagePortraitState(type) : 'none'; } catch (err) { return 'none'; }
 }
 
 function drawPng(g, type) {
@@ -48,7 +51,7 @@ function drawPlaceholder(g) {
   return true;
 }
 
-// 画到 canvas（192×192）。返回实际用的那一级：'png' | 'procedural' | 'placeholder' | 'none'
+// 画到 canvas（192×192）。返回实际用的那一级：'png' | 'procedural' | 'placeholder' | 'none'；PNG 还在加载 → 'pending'（先空着，到了再画）
 export function paintPortrait(canvas, type) {
   if (!canvas || typeof canvas.getContext !== 'function') return 'none';
   let g = null;
@@ -57,18 +60,24 @@ export function paintPortrait(canvas, type) {
   g.imageSmoothingEnabled = false;
   if (typeof g.clearRect === 'function') g.clearRect(0, 0, PORTRAIT_SIZE, PORTRAIT_SIZE);
   if (drawPng(g, type)) return 'png';
-  const level = drawProcedural(g, type) ? 'procedural' : (drawPlaceholder(g) && 'placeholder');
-  // PNG 还在加载：稍后再试，到了就换上（canvas 已被下一句替换掉则停止）
+  const fallback = function () {
+    if (typeof g.clearRect === 'function') g.clearRect(0, 0, PORTRAIT_SIZE, PORTRAIT_SIZE);
+    return drawProcedural(g, type) ? 'procedural' : (drawPlaceholder(g) && 'placeholder');
+  };
+  if (pngState(type) !== 'loading' || typeof setTimeout !== 'function') return fallback();
+  // PNG 还在加载：先空着，稍后再试 —— 到了画 PNG；失败 / 等太久才回退（canvas 已被下一句替换掉则停止）
   let tries = 0;
   const retry = function () {
     tries += 1;
     if (canvas.isConnected === false) return;
-    if (pngReady(type)) {
+    const st = pngState(type);
+    if (st === 'ready') {
       if (typeof g.clearRect === 'function') g.clearRect(0, 0, PORTRAIT_SIZE, PORTRAIT_SIZE);
       if (drawPng(g, type)) return;
     }
-    if (tries < RETRY_MAX) setTimeout(retry, RETRY_MS);
+    if (st === 'loading' && tries < RETRY_MAX) { setTimeout(retry, RETRY_MS); return; }
+    fallback();
   };
-  if (typeof setTimeout === 'function') setTimeout(retry, RETRY_MS);
-  return level;
+  setTimeout(retry, RETRY_MS);
+  return 'pending';
 }

@@ -328,7 +328,7 @@ export function createCardMode(host, poolsInit) {
   }
 
   function attack() {
-    if (busy || !battle) return;
+    if (busy || !battle || battle.done) return;   // P27-4：赢了以后面板还留 900ms，这时再点攻击无效（否则拼错分支会再排一次敌人回合）
     if (battle.wordMode) { attackWord(); return; }
     const c = currentCombo();
     const j = c.judge;
@@ -474,7 +474,7 @@ export function createCardMode(host, poolsInit) {
   }
 
   function attackBySentence() {
-    if (busy || !battle) return;
+    if (busy || !battle || battle.done) return;
     const tpl = currentTpl();
     if (!tpl) return;
     const slots = slotsOf(tpl);
@@ -516,7 +516,7 @@ export function createCardMode(host, poolsInit) {
   function afterPlayerAction(defending, punish) {
     busy = true;
     setTimeout(function () {
-      if (!battle) return;
+      if (!battle || battle.done) return;   // P27-4：战斗已结束（怪已死）→ 排着的敌人回合不再出手
       const raw = phase3Attack(battle, monsterTurn(turn, battle.kind === 'boss') * (punish || 1));
       const dmg = incomingDamage(raw, save(), !!defending);
       battle.playerHp = Math.max(0, Math.round((battle.playerHp - dmg) * 10) / 10);
@@ -586,6 +586,7 @@ export function createCardMode(host, poolsInit) {
     if (t.closest('#btn-sentence-attack')) { attackBySentence(); return; }
     const shOpt = t.closest('[data-shield]');
     if (shOpt) {
+      if (battle.done) return;   // P27-4：结束后答错破盾题不再排敌人回合
       const i = Number(shOpt.getAttribute('data-shield'));
       if (battle.shield && battle.shield.question) {
         const chosen = battle.shield.question.options[i];

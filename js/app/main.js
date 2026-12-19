@@ -568,7 +568,7 @@ async function loadMainMap(levelRaw) {
   if (built.spawnFrom !== 'data') console.warn('[teisan] L1.json 的 spawn 不可用，出生点用飞船旁（夹具）');
   if (built.dropped.length) console.warn('[teisan] 目标小关不存在，出口先不挂：' + built.dropped.map(function (d) { return d.id + '→' + d.to; }).join('，'));
   console.log(mainMapLogLine(raw));
-  preloadPortraits(normalized.level.subLevels[0].npcs.map(function (n) { return n.portrait; }));
+  preloadPortraits(['hero'].concat(...normalized.level.subLevels.map(function (s) { return (s.npcs || []).map(function (n) { return n.portrait; }); })));   // P27-1：主角（情报页 / 对话）+ 各图（含室内）NPC 都预热
   return { normalized: normalized };
 }
 
