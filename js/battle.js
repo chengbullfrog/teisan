@@ -1,7 +1,7 @@
 // teisan · battle（P4-3：只剩接线 —— 选模式、画立绘、结算收尾、把模式的「改存档」指令转给 app）
 // 规则：mode/spell.js（野怪拼词 + P4-3b 记忆翻面）/ mode/card.js（Boss 本体 + 点词卡回退）。
 // 耐久（rule/durability）P4-3b 起退出流程（X-17 = C）：模块实现保留，战斗不再调用。
-import { playerStats, battleSubOf, tMain, tAttr, STAGE_BGS, stageBgSrc } from './core.js';
+import { playerStats, battleSubOf, tMain, tAttr, allStageBgSrcs, pickBgKey } from './core.js';
 import { drawPortrait } from './portrait.js';
 import { drawMonster, MONSTERS } from './monsters.js';
 import { drawBoss, BOSS_ART } from './boss-art.js';
@@ -20,7 +20,9 @@ export const HERO_STANDEE_SRC = 'assets/portraits/hero_ult_full.png';
 // P22-1 / P28 主角背影帧（待机半身 + 出招三帧）的常量与画法在 battle-hero.js（battle.js < 300 行）；这里照旧导出，老断言 / 调用方不用改
 export { HERO_BACK, HERO_BACK_W, HERO_BACK_H, HERO_IDLE_CROP, HERO_SWING_AT, HERO_RECOVER_AT, HERO_STRIKE_MS } from './battle-hero.js';
 // P15-3「立绘方向翻正」：主角在左、怪在右 → 怪要面朝左。这几张原图面朝右（逐张看过 32 张：其余朝左或正面）→ 画时水平翻转
-export const ENEMY_FACES_RIGHT = ['m09', 'm12', 'm14', 'm24'];
+// P30（用户 12-20 两批名单，甜心查证）：再加 19 个 → 共 23 个
+export const ENEMY_FACES_RIGHT = ['m04', 'm09', 'm12', 'm13', 'm14', 'm17', 'm20', 'm22', 'm23', 'm24', 'm26',
+  'm32', 'm36', 'm37', 'm43', 'm47', 'm69', 'm75', 'm79', 'm80', 'm87', 'm90', 'm91'];
 
 export function createBattleUI(opts) {
   const root = opts.root;
@@ -34,7 +36,7 @@ export function createBattleUI(opts) {
   if (typeof Image !== 'undefined' && typeof document !== 'undefined') {
     setTimeout(function () {
       if (typeof Image === 'undefined') return;   // node 自测：假 Image 在测完就撤掉了
-      hero.srcs().concat(STAGE_BGS.map(function (id) { return stageBgSrc({ subId: id }); })).forEach(heroImg);
+      hero.srcs().concat(allStageBgSrcs()).forEach(heroImg);   // P31：每关的全部背景都预载
     }, 1500);
   }
   let strikeUntil = 0;       // P22-1：这个时刻之前敌人的受击 / 死亡要等挥斧落下
@@ -196,6 +198,7 @@ export function createBattleUI(opts) {
 
   function open(nextBattle, pools) {
     battle = nextBattle;
+    if (!battle.bgKey) battle.bgKey = pickBgKey(battle.subId, rng);   // P31：背景开战时随机定一次（之后每回合重画都用它，不闪）
     hero.reset(); strikeUntil = 0;   // P28：开战 = 半身待机
     if (mode) mode.close();
     // 模式由 mode/index 决定（野怪 → spell；Boss / 无已学词 → card）—— 接线层与 app 都不再分支

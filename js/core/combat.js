@@ -135,11 +135,27 @@ export function wordsForStar(words, star) {
 }
 
 // ---------- P22-1 打斗动画框（16:9）：背景图按关选、敌人按星级 / Boss 定大小 ----------
-// 背景素材只有 L1 平原 / L2 岩石（assets/bg/L{n}.jpg，1344×756）；别的图（室内 / 以后的关）先用 L1
-export const STAGE_BGS = ['L1', 'L2'];
+// 背景素材 assets/bg/*.jpg（1344×756）；P31（用户 12-20「背景随机、要分关」）：每关一个列表，开战时随机挑一张存进 battle.bgKey，
+//   整场不换（spell 每回合重画 innerHTML，在 stageBgSrc 里随手随机会闪）；没配置的图（室内 / 以后的关）用 L1 的列表
+export const STAGE_BGS = { L1: ['L1-1', 'L1-2', 'L1-3', 'L1-4'], L2: ['L2'] };
+export function stageBgList(subId) {
+  return Object.prototype.hasOwnProperty.call(STAGE_BGS, subId) ? STAGE_BGS[subId] : STAGE_BGS.L1;
+}
 export function stageBgSrc(battle) {
-  const id = battle && battle.subId;
-  return 'assets/bg/' + (STAGE_BGS.indexOf(id) !== -1 ? id : 'L1') + '.jpg';
+  const list = stageBgList(battle && battle.subId);
+  const key = battle && battle.bgKey;
+  return 'assets/bg/' + (list.indexOf(key) !== -1 ? key : list[0]) + '.jpg';   // 没 bgKey（或不是这关的）→ 列表第 0 张
+}
+// 等概率、允许和上一场重复（用户：随机就行）
+export function pickBgKey(subId, rng) {
+  const list = stageBgList(subId);
+  const r = Number(typeof rng === 'function' ? rng() : Math.random()) || 0;
+  return list[Math.min(list.length - 1, Math.max(0, Math.floor(r * list.length)))];
+}
+export function allStageBgSrcs() {
+  const out = [];
+  Object.keys(STAGE_BGS).forEach(function (id) { STAGE_BGS[id].forEach(function (k) { out.push('assets/bg/' + k + '.jpg'); }); });
+  return out;
 }
 // 敌人高度占框高的百分比：普通 56 / 精英（4★ 以上）64 / Boss 76；主角固定 62（用户 12-16 定）
 //   P27-5（用户 12-19「敌人可以放大一些」）：原 44 / 52 / 68；敌人改为脚踩地面 bottom: 20%，Boss 20 + 76 = 96% 不出框

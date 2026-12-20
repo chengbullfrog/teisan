@@ -1185,13 +1185,14 @@
     background: transparent; border: 0; box-shadow: none; image-rendering: auto;
   }
   .is-layered .battle-stage .portrait.is-standee { image-rendering: pixelated; }
-  /* ---- P22-1 打斗动画框：打斗区（上 40%）里放一个永远 16:9 的框，按打斗区大小 contain（用 container 单位），左右 / 上下多出来的露底色 ----
+  /* ---- P22-1 打斗动画框：打斗区（上 40%）里放一个框（P32 起铺满打斗区，不再锁 16:9） ----
        框内一律百分比定位（不随屏幕变）：主角左下 6% / 4%、高 62%；敌人右上 6% / 6%、高 44%（4★ 以上 52% / Boss 68%）；
        背景 assets/bg/L{n}.jpg cover；云 / 浮尘纯 CSS 动画；名字 / 血条两块半透明牌子：敌人左上、主角右下 */
   .is-layered .battle-stage { container-type: size; padding: 4px; justify-content: center; align-items: center; background: #0f141b; }
   .is-layered .battle-frame {
     position: relative; flex: none; overflow: hidden; border-radius: 4px; background: #1a2230; box-shadow: 0 0 0 2px #0b0f14;
-    width: min(100cqw, 100cqh * 16 / 9); height: min(100cqh, 100cqw * 9 / 16);
+    width: 100%; height: 100%;   /* P32（用户 12-20「战斗动画充满战斗区」）：原 16:9 contain = min(100cqw, 100cqh * 16/9) × min(100cqh, 100cqw * 9/16)，两边露底色；
+                                    现在铺满打斗区（4px 内边距留作框边），背景 cover 按需裁切，框内一律百分比定位跟着走 */
   }
   .battle-frame .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
   .battle-frame .stage-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -1232,9 +1233,11 @@
   /* 主角出招（battle.js heroStrike，P28 三帧）：起手（画布已换全身举斧；0% 用 scale 把全身摆成和半身一样大 —— 以头顶为原点放大 1/0.56、右移补回半身画布的宽差 → 看着不跳）
      → 一边往右上冲、一边缩回全身（渐变全身）→ 挥斧（换挥斧帧 + 刀气波）→ 收招（举斧背影）→ 退回、摆回半身大小（之后 battle.js 换回半身画布、摘 class） */
   .is-layered .battle-frame .portrait.hero-strike { transform-origin: 50% 0; animation: hero-strike .52s ease-in-out both; }
-  @keyframes hero-strike { 0% { transform: translate(39.3%, 0) scale(1.786); } 40% { transform: translate(160%, -20%) scale(1); } 74% { transform: translate(160%, -20%) scale(1); } 100% { transform: translate(39.3%, 0) scale(1.786); } }   /* P27-5：敌人下移 → 冲刺终点 y -48% → -20%；P28：起止 = 半身大小（1.786 = 1 / 0.56；39.3% = (1.786 − 1) / 2 —— 全身画布按原图宽，半身画布宽 = 全身 × 1.786，与哪张图无关） */
+  @keyframes hero-strike { 0% { transform: translate(39.3%, 0) scale(1.786); } 40% { transform: translate(max(0px, calc(88cqw - 88cqh)), -20%) scale(1); } 74% { transform: translate(max(0px, calc(88cqw - 88cqh)), -20%) scale(1); } 100% { transform: translate(39.3%, 0) scale(1.786); } }   /* P27-5：敌人下移 → 冲刺终点 y -48% → -20%；P28：起止 = 半身大小（1.786 = 1 / 0.56；39.3% = (1.786 − 1) / 2 —— 全身画布按原图宽，半身画布宽 = 全身 × 1.786，与哪张图无关） */
+  /* P32：框不再锁 16:9 → 冲刺距离改按框算（cq 单位 = 打斗区内容区 = 框）：88cqw − 88cqh ≈ 敌人左缘（框宽 − 6% − 敌高 56%·H）+ 一点重叠 − 主角右缘（6% + 全身宽 0.38H）；
+     原 160%（主角自身宽）只在 16:9 框里刚好够到，宽框（手机横屏 536×138）里会停在半路 */
   .battle-frame .slash-wave {
-    position: absolute; right: 12%; top: 26%; width: 30%; aspect-ratio: 1;   /* P27-5：跟着敌人下移（原 top: 8%） */ border-radius: 50%; pointer-events: none; z-index: 4;
+    position: absolute; right: 12%; top: 26%; width: min(30%, 53cqh); aspect-ratio: 1;   /* P27-5：跟着敌人下移（原 top: 8%）；P32：框变宽后按框高封顶（16:9 时 30% 宽 = 53% 高），不比框还高 */ border-radius: 50%; pointer-events: none; z-index: 4;
     border-top: 6px solid rgba(255, 250, 220, .95); border-right: 3px solid rgba(255, 220, 140, .6);   /* 像素风：不用滤镜 / 模糊阴影（P3 样式 2） */
     animation: slash-wave .34s ease-out both;
   }
