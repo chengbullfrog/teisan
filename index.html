@@ -156,6 +156,20 @@
   .story-ja { margin: 0 0 4px; font-size: 20px; line-height: 1.5; color: #fff; }
   .story-zh { margin: 0; font-size: 13px; color: #7b8896; }
   .story-hint { margin: 10px 0 0; font-size: 11px; color: #3f4c59; text-align: right; }
+  /* P33（用户 12-20「手机上对话框基本占满全屏、立绘完全看不到」）：手机（窄 ≤ 480 或矮 ≤ 480）对话框整体缩 ——
+     字 20 → 15、立绘 192 → 96（竖屏不再盖住地图、横屏不再顶出屏幕上边）；说话人名字浮在第一行左边（省一行）、进度提示只留一行（矮屏不再叠中文副行）；内容不删
+     （条件写成「高在前」：同义，但别让 P27-6 1 用 indexOf 找弹层那块时先撞到这里） */
+  @media (max-height: 480px), (max-width: 480px) {
+    .story-root { padding: 6px; }
+    .story-box { padding: 6px 10px 8px; }
+    .story-box.has-portrait { padding-left: 10px; }
+    .story-who { float: left; margin: 2px 8px 0 0; font-size: 11px; }
+    .story-ja { margin: 0 0 2px; font-size: 15px; line-height: 1.35; }
+    .story-zh { font-size: 11px; line-height: 1.3; }
+    .story-hint { margin: 2px 0 0; font-size: 10px; line-height: 1.2; }
+    .story-hint[data-zh]::after { display: none; }
+    .story-portrait { left: 6px; width: 96px; height: 96px; }
+  }
 
   /* ---- 力尽きた（死亡覆盖层） ---- */
   .death-root {
@@ -227,6 +241,7 @@
   }
   .title-btn:disabled { opacity: .45; cursor: not-allowed; color: var(--muted); }
   .title-hint { margin: 0 0 8px; font-size: 11px; color: #6b7785; text-align: center; }
+  .title-hint.title-browser { margin: 10px 0 0; color: #8b97a5; }   /* P34：标题页最底下「建议用 Chrome」（一直显示，矮屏也不藏，见下方 560 那条） */
   .hud-link#btn-title { background: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 4px 9px; }
 
   /* ---- 黑市 / 背包 / 卡片弹窗 ---- */
@@ -496,6 +511,8 @@
   @media (max-height: 560px) {
     .title-logo { font-size: clamp(26px, 9vh, 44px); }
     .title-hint, .title-sub[data-zh]::after, .title-lang .lang-pick-label { display: none; }
+    .title-hint.title-browser { display: block; margin-top: 4px; }   /* P34：其余 hint 矮屏藏掉，这条留着 */
+    .title-browser[data-zh]::after { display: none; }                /* 矮屏只留一行（主行已按当前语言） */
     .title-menu { grid-template-columns: 1fr 1fr; width: min(560px, 92vw); }
     .title-btn { padding: 6px 10px; }
   }
@@ -1462,6 +1479,7 @@
     <button type="button" class="title-btn" id="btn-learned-grammar" disabled>覚えた文法（0）</button>
   </div>
   <div class="title-lang" id="title-lang"></div>
+  <p class="title-hint title-browser" data-tx="title.browserHint">建议用 Chrome 浏览器游玩</p>
 </div>
 
 <div class="app">

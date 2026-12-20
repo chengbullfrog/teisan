@@ -2441,6 +2441,11 @@
    "ja": "レコード屋の小屋へ 入りますか？",
    "zh": "要进レコード屋的小屋吗？",
    "en": "Enter the record shop hut?"
+  },
+  "title.browserHint": {
+   "ja": "Chrome ブラウザでの プレイを おすすめします",
+   "zh": "建议用 Chrome 浏览器游玩",
+   "en": "Chrome is recommended for the best experience"
   }
  }
 }
