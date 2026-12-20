@@ -187,6 +187,11 @@ export function examMenuHtml(name, tokenName, n, weaponDesc) {
     '</div>';
 }
 
+// P29：词形里没有汉字（全是假名）→ 考试题干不能出词形（那就是答案）
+export function examKanaOnly(word) {
+  return !/[\u3400-\u9fff\uf900-\ufaff々〆]/.test(String(word || ''));
+}
+
 // 考官拼词一题：e = { title, i, total, word, zh, str, slots, grid, fb:{ok, reading, said}|null }
 export function examQuizHtml(e, syll) {
   const parts = syll || [];
@@ -198,8 +203,11 @@ export function examQuizHtml(e, syll) {
   const fb = e.fb ? '<p class="quiz-fb ' + (e.fb.ok ? 'is-ok' : 'is-miss') + '" lang="ja">' +
     (e.fb.ok ? '○ ' + esc(e.fb.reading) : '× ' + esc(e.fb.reading) + (e.fb.said ? tx('exam.you', { said: esc(e.fb.said) }) : '')) + '</p>' : '';
   return '<p class="card-pattern" lang="ja"' + zhAttr(e.title) + '>' + esc(tx(e.title)) + '　' + (e.i + 1) + ' / ' + e.total + '</p>' + fb +
-    '<p class="quiz-q exam-word" lang="ja">' + esc(e.word) + '</p>' +
-    '<p class="card-meaning">' + esc(e.zh) + '</p>' +
+    // P29：没有汉字的词（そこ / ここ / カメラ …）词形 = 读音 = 答案 → 题干改出中文（同拼词战 spellCueOf），不再显示中文副行；有汉字的照旧（汉字 + 中文副行）
+    (examKanaOnly(e.word) && e.zh   // 没中文释义（数据缺）→ 只能照旧出词形，不出空题干
+      ? '<p class="quiz-q exam-word is-zh" lang="zh">' + esc(e.zh) + '</p>'
+      : '<p class="quiz-q exam-word" lang="ja">' + esc(e.word) + '</p>' +
+        '<p class="card-meaning">' + esc(e.zh) + '</p>') +
     '<div class="craft-slots exam-slots">' + cells.join('') + '</div>' +
     gridHtml(e.grid, null, esc) +
     '<div class="toolbar">' +

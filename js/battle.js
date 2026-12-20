@@ -6,7 +6,8 @@ import { drawPortrait } from './portrait.js';
 import { drawMonster, MONSTERS } from './monsters.js';
 import { drawBoss, BOSS_ART } from './boss-art.js';
 import { createBattle, modeOf } from './mode/index.js';
-import { createBattleFx, replay } from './battle-fx.js';
+import { createBattleFx } from './battle-fx.js';
+import { createHeroStandee, HERO_SWING_AT } from './battle-hero.js';
 import { hit as sfxHit } from './audio/sfx.js';
 
 const END_DELAY_MS = 900;
@@ -16,13 +17,8 @@ const ENEMY_IMG_CACHE = new Map();
 // P16-3（用户：带翅膀那个）：原 hero_battle_full.png（战姿）→ hero_ult_full.png（大招·光翼拿斧）
 // P22-1 起战斗里画的是背影帧（HERO_BACK）；这张仍是对话立绘「battle」形态的同源图（talk-portrait 对它）
 export const HERO_STANDEE_SRC = 'assets/portraits/hero_ult_full.png';
-// P22-1 打斗动画：主角背影 —— 用户只给了举斧 / 挥斧两张，没有静止帧 → 平时站姿也用举斧（任务书「先按现有 2 张做」）
-export const HERO_BACK = { raise: 'assets/portraits/hero_back_raise.png', swing: 'assets/portraits/hero_back_swing.png' };
-export const HERO_BACK_W = 192, HERO_BACK_H = 312;   // 画布 = 原图 465×756 的比例（高 312 时举斧正好 192 宽）
-// 出招时序（ms）：举斧 → 冲（CSS hero-strike 位移）→ HERO_SWING_AT 换挥斧 + 刀气波 + 敌人这时才受击 → HERO_STRIKE_MS 闪回原位换回举斧
-//   整段要在还击（mode/spell TURN_DELAY_MS 600）重画面板之前演完
-export const HERO_SWING_AT = 230;
-export const HERO_STRIKE_MS = 520;
+// P22-1 / P28 主角背影帧（待机半身 + 出招三帧）的常量与画法在 battle-hero.js（battle.js < 300 行）；这里照旧导出，老断言 / 调用方不用改
+export { HERO_BACK, HERO_BACK_W, HERO_BACK_H, HERO_IDLE_CROP, HERO_SWING_AT, HERO_RECOVER_AT, HERO_STRIKE_MS } from './battle-hero.js';
 // P15-3「立绘方向翻正」：主角在左、怪在右 → 怪要面朝左。这几张原图面朝右（逐张看过 32 张：其余朝左或正面）→ 画时水平翻转
 export const ENEMY_FACES_RIGHT = ['m09', 'm12', 'm14', 'm24'];
 
@@ -32,11 +28,13 @@ export function createBattleUI(opts) {
   const onFinish = opts.onFinish || function () {};
   let battle = null;
   let mode = null;           // 当前战斗模式实例（mode/index.createBattle 的返回值）
-  let heroFrame = 'raise';   // P22-1：当前主角帧（面板重画时按它画）
+  // P22-1 / P28：主角背影（半身待机 + 三帧出招）—— battle-hero.js；图和敌人立绘共用一个缓存
+  const hero = createHeroStandee({ root: root, getBattle: function () { return battle; }, img: heroImg, fallback: function (cv) { drawPortrait(cv, 3); } });
   // P22-1：背景（每张 ~800KB）和背影两帧开局后稍等就预载 —— 第一场战斗不再先出空框 / 像素小人
   if (typeof Image !== 'undefined' && typeof document !== 'undefined') {
     setTimeout(function () {
-      [HERO_BACK.raise, HERO_BACK.swing].concat(STAGE_BGS.map(function (id) { return stageBgSrc({ subId: id }); })).forEach(heroImg);
+      if (typeof Image === 'undefined') return;   // node 自测：假 Image 在测完就撤掉了
+      hero.srcs().concat(STAGE_BGS.map(function (id) { return stageBgSrc({ subId: id }); })).forEach(heroImg);
     }, 1500);
   }
   let strikeUntil = 0;       // P22-1：这个时刻之前敌人的受击 / 死亡要等挥斧落下
@@ -60,7 +58,7 @@ export function createBattleUI(opts) {
   function paintPortraits() {
     const p = root && root.querySelector ? root.querySelector('#portrait') : null;
     if (p && typeof p.getContext === 'function') {
-      if (typeof Image !== 'undefined') drawHeroStandee(p, battle);
+      if (typeof Image !== 'undefined') hero.draw(p, battle);
       else drawPortrait(p, 3);
     }
     const cv = root && root.querySelector ? root.querySelector('#enemy') : null;
@@ -77,46 +75,6 @@ export function createBattleUI(opts) {
     let img = ENEMY_IMG_CACHE.get(src);
     if (!img) { img = new Image(); img.decoding = 'async'; img.src = src; ENEMY_IMG_CACHE.set(src, img); }
     return img;
-  }
-  function drawHeroStandee(cv, b) {
-    const img = heroImg(HERO_BACK[heroFrame] || HERO_BACK.raise);
-    if (heroFrame === 'raise') heroImg(HERO_BACK.swing);   // 预载挥斧帧（出招时不闪白）
-    const paint = function () {
-      if (battle !== b) return;
-      if (!img.naturalWidth) { drawPortrait(cv, 3); return; }
-      cv.width = HERO_BACK_W; cv.height = HERO_BACK_H;
-      const ctx = cv.getContext('2d');
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.imageSmoothingEnabled = true;
-      const k = Math.min(cv.width / img.naturalWidth, cv.height / img.naturalHeight);
-      const w = img.naturalWidth * k, h = img.naturalHeight * k;
-      ctx.drawImage(img, (cv.width - w) / 2, cv.height - h, w, h);
-    };
-    if (img.complete) paint();
-    else { drawPortrait(cv, 3); if (typeof img.addEventListener === 'function') img.addEventListener('load', paint, { once: true }); }
-  }
-  // P22-1 出招：举斧 → 冲 → 挥斧 + 刀气波 → 闪回。没有真 DOM（node 自测）→ 返回 false，命中效果照旧立刻演
-  function heroStrike() {
-    const cv = root && root.querySelector ? root.querySelector('#portrait') : null;
-    const frame = root && root.querySelector ? root.querySelector('.battle-frame') : null;
-    if (!cv || !frame || typeof Image === 'undefined' || typeof document === 'undefined' || !cv.classList) return false;
-    const b = battle;
-    replay(cv, 'hero-strike');
-    setTimeout(function () {
-      if (battle !== b) return;
-      heroFrame = 'swing';
-      const now = root.querySelector('#portrait');
-      if (now) drawHeroStandee(now, b);
-      const f = root.querySelector('.battle-frame');
-      if (f) { const wave = document.createElement('i'); wave.className = 'slash-wave'; f.appendChild(wave); setTimeout(function () { wave.remove(); }, 360); }
-    }, HERO_SWING_AT);
-    setTimeout(function () {
-      heroFrame = 'raise';
-      if (battle !== b) return;
-      const now = root.querySelector('#portrait');
-      if (now) drawHeroStandee(now, b);
-    }, HERO_STRIKE_MS);
-    return true;
   }
   function drawEnemyArt(cv, b) {
     const src = b.enemyImg;
@@ -179,7 +137,7 @@ export function createBattleUI(opts) {
   // P22-1：拼对（hit）先演主角出招，挥斧落下（HERO_SWING_AT）时敌人才闪白 / 击退 / 飘字
   function impact(type, data) {
     emit('battle.impact', { type: type, data: data });
-    if (type === 'hit' && heroStrike()) {
+    if (type === 'hit' && hero.strike()) {
       strikeUntil = Date.now() + HERO_SWING_AT;
       setTimeout(function () { bfx.impact(type, data); }, HERO_SWING_AT);
       return;
@@ -238,7 +196,7 @@ export function createBattleUI(opts) {
 
   function open(nextBattle, pools) {
     battle = nextBattle;
-    heroFrame = 'raise'; strikeUntil = 0;
+    hero.reset(); strikeUntil = 0;   // P28：开战 = 半身待机
     if (mode) mode.close();
     // 模式由 mode/index 决定（野怪 → spell；Boss / 无已学词 → card）—— 接线层与 app 都不再分支
     mode = createBattle(modeOf(battle, save(), pools), pools, host);

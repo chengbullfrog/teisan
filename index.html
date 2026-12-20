@@ -420,6 +420,7 @@
   .card-modal.is-exam .kgrid { margin: 8px auto; }
   .card-modal.is-exam .exam-word { font-size: 44px; text-align: center; margin: 6px 0 2px; }
   .card-modal.is-exam .card-meaning { text-align: center; }
+  .card-modal.is-exam .exam-word.is-zh { font-size: 26px; line-height: 1.35; margin: 10px 0 8px; color: #a8440f; }   /* P29：纯假名词的题干 = 中文（比汉字题干小一号，颜色同中文副行） */
   .exam-slots { justify-content: center; }
   .quiz-fb.is-ok { color: #8fe39a; }
   .card-modal.is-menu.is-enter { animation: menu-dim-in .18s ease-out; }
@@ -1225,12 +1226,13 @@
     .is-layered .battle-frame .side-monster { top: 3%; left: 2%; }
     .is-layered .battle-frame .side-player { bottom: 3%; right: 2%; }
   }
-  /* P27-3 主角入场（mode/spell.js HERO_ENTER_MS 800）：近景半身（以脚底为原点放大 1.8 倍、下移 → 腿被框底裁掉，只露上半身）→ 停一下 → 往前走（缩回）→ 全身背影 */
-  .is-layered .battle-frame .portrait.is-standee.hero-enter { transform-origin: 50% 100%; animation: hero-enter .8s ease-in-out both; }
-  @keyframes hero-enter { 0%, 30% { transform: translate(28%, 46%) scale(1.8); } 100% { transform: translate(0, 0) scale(1); } }
-  /* 主角出招（battle.js heroStrike）：举斧 → 冲向右上 → 停一下挥斧（这时换挥斧帧 + 刀气波）→ 闪回原位 */
-  .is-layered .battle-frame .portrait.hero-strike { animation: hero-strike .52s ease-in-out both; }
-  @keyframes hero-strike { 0% { transform: translate(0, 0); } 18% { transform: translate(-4%, 2%); } 44% { transform: translate(160%, -20%); } 70% { transform: translate(160%, -20%); } 100% { transform: translate(0, 0); } }   /* P27-5：敌人下移 → 冲刺终点 y -48% → -20% */
+  /* P27-3 主角入场（mode/spell.js HERO_ENTER_MS 800）；P28 改：待机本身就是半身（battle.js 画布裁头顶 → 腰，左下）→ 入场 = 半身从左边滑进来，落在待机位 */
+  .is-layered .battle-frame .portrait.is-standee.hero-enter { animation: hero-enter .8s ease-out both; }
+  @keyframes hero-enter { 0% { transform: translateX(-110%); opacity: 0; } 50% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+  /* 主角出招（battle.js heroStrike，P28 三帧）：起手（画布已换全身举斧；0% 用 scale 把全身摆成和半身一样大 —— 以头顶为原点放大 1/0.56、右移补回半身画布的宽差 → 看着不跳）
+     → 一边往右上冲、一边缩回全身（渐变全身）→ 挥斧（换挥斧帧 + 刀气波）→ 收招（举斧背影）→ 退回、摆回半身大小（之后 battle.js 换回半身画布、摘 class） */
+  .is-layered .battle-frame .portrait.hero-strike { transform-origin: 50% 0; animation: hero-strike .52s ease-in-out both; }
+  @keyframes hero-strike { 0% { transform: translate(39.3%, 0) scale(1.786); } 40% { transform: translate(160%, -20%) scale(1); } 74% { transform: translate(160%, -20%) scale(1); } 100% { transform: translate(39.3%, 0) scale(1.786); } }   /* P27-5：敌人下移 → 冲刺终点 y -48% → -20%；P28：起止 = 半身大小（1.786 = 1 / 0.56；39.3% = (1.786 − 1) / 2 —— 全身画布按原图宽，半身画布宽 = 全身 × 1.786，与哪张图无关） */
   .battle-frame .slash-wave {
     position: absolute; right: 12%; top: 26%; width: 30%; aspect-ratio: 1;   /* P27-5：跟着敌人下移（原 top: 8%） */ border-radius: 50%; pointer-events: none; z-index: 4;
     border-top: 6px solid rgba(255, 250, 220, .95); border-right: 3px solid rgba(255, 220, 140, .6);   /* 像素风：不用滤镜 / 模糊阴影（P3 样式 2） */
@@ -1336,7 +1338,7 @@
   @media (prefers-reduced-motion: reduce) {
     .fx-knock, .fx-shake, .fx-guard, .bar.is-danger, .fx-num { animation: none; }
     .is-layered .battle-frame .portrait.hero-strike, .fx-lunge { animation: none; }   /* P22-1：出招 / 扑击不位移（换帧照旧） */
-    .is-layered .battle-frame .portrait.is-standee.hero-enter { animation: none; }   /* P27-3：减少动态 → 入场直接全身 */
+    .is-layered .battle-frame .portrait.is-standee.hero-enter { animation: none; }   /* P27-3：减少动态 → 入场不演（P28：直接半身待机） */
     .stage-sky i, .battle-frame .slash-wave { display: none; }                       /* P22-1：云 / 浮尘 / 刀气波不出 */
     .fx-die { animation: none; opacity: 0; }
     .is-layered .bar .fill { transition: none; }
