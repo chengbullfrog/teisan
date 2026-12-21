@@ -2496,6 +2496,11 @@
    "ja": "セーブリンクが 無効です",
    "zh": "存档链接无效",
    "en": "This save link is invalid"
+  },
+  "door.denyMountainBoss": {
+   "ja": "まず 洞窟の ボスを たおさないと 山道へは いけない",
+   "zh": "不先打败洞窟里的 Boss，是不能进山道的",
+   "en": "You can't take the mountain path until you defeat the cave boss first"
   }
  }
 }
