@@ -2386,10 +2386,9 @@ export function wordPowerInfo(save) {
   const toNext = bonus === 0 ? LIBRARY_BONUS_DIV - (words % LIBRARY_BONUS_DIV) : 0;
   return { words: words, bonus: bonus, toNext: toNext };
 }
+// P39-2（用户 12-18「后台信息不要出现」）：拼词战顶部不再露词数 / 加成 / 还差几词，只留一句方向性的提示；wordPowerInfo 照算（数值逻辑不动）
 export function wordPowerText(save) {
-  const p = wordPowerInfo(save);
-  return 'ことばの力 ' + p.words + ' 語 → 攻撃力 +' + p.bonus +
-    (p.bonus === 0 ? '（あと ' + p.toNext + ' 語で +1）' : '');
+  return 'ことばの力：覚えた ことばが 多いほど 強く なる';
 }
 
 export function kanaDamage(str, save) {

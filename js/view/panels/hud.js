@@ -168,7 +168,7 @@ export function menuInfo() {
 //   一级 top ：情报 / 背包 / 存档 / 关闭（休む / 学習 / タイトル 已从菜单移除）
 //   二级 info：主角情報（等级 / HP / 金币 / 词数 / 关卡名）+ 右侧主角立绘 192×192 + 遊び方 + 返回
 // 键位提示：有手柄显示 🎮，否则 ⌨（art.padConnected 由 app/input-pad 维护）
-export const MENU_TOP = ['info', 'bag', 'save', 'close'];   // 一级菜单四项（顺序即显示顺序）
+export const MENU_TOP = ['info', 'bag', 'save', 'link', 'close'];   // 一级菜单（顺序即显示顺序）；P36：「存档」旁加「存档链接」
 
 function menuHint() {
   return art.padConnected
@@ -193,11 +193,13 @@ export function menuHtml(level) {
 function infoRow(key, label, value) {
   return '<dt' + zhPairAttr('info.' + key) + ' data-info="' + key + '">' + label + '</dt><dd data-info="' + key + '-v">' + value + '</dd>';
 }
-// P15-2：防具一行（不进七行框图）—— 头 Lv1・腿 Lv1（减伤 2）；没有 → 提示去打守节小怪
+// P15-2：防具一行（不进框图）—— 头 Lv1・腿 Lv1；没有 → 提示去打守节小怪
+// P39-3：不露减伤数字 —— texts 的 info.armor 还带「（减伤 {n}）」（key 归甜心），这里把句尾那对括号去掉，只留防具名册
+export function armorListText(s) { return String(s).replace(/\s*[（(][^（()）]*[)）]\s*$/, ''); }
 function armorLineHtml(m) {
   const have = ARMOR_SLOTS.filter(function (k) { return m.armor && m.armor[k]; });
   const text = have.length
-    ? zhText('info.armor', { list: have.map(function (k) { return zhText('armor.' + k) + ' Lv' + m.armor[k]; }).join('・'), n: m.armorDef })
+    ? armorListText(zhText('info.armor', { list: have.map(function (k) { return zhText('armor.' + k) + ' Lv' + m.armor[k]; }).join('・'), n: '' }))
     : zhText('info.noArmor');
   return '<p class="card-line hero-info-armor" data-info="armor" lang="' + infoLang() + '">' + text + '</p>';
 }
@@ -217,7 +219,7 @@ function menuInfoHtml() {
         '<dl class="hero-stats" lang="' + infoLang() + '">' +
           infoRow('lv', zhText('info.lv'), 'Lv.' + m.lv) +
           infoRow('hp', zhText('info.hp'), m.hp + ' / ' + m.hpMax) +
-          infoRow('atk', zhText('info.atk'), zhText('info.atkVal', { d2: m.dmg2, d3: m.dmg3 })) +
+          // P39-1（用户 12-18「攻击写成 2 字 12 / 3 字 15，这样的后台信息不要出现」）：攻击一行删掉；dmg2 / dmg3 仍在 menuInfo 里算（数值逻辑不动）
           infoRow('words', zhText('info.words'), zhText('info.wordsVal', { n: m.words })) +
           infoRow('mastered', zhText('info.mastered'), zhText('info.wordsVal', { n: m.mastered })) +
           infoRow('exit', zhText('info.exit'), exit) +

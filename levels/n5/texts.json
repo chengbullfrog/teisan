@@ -2446,6 +2446,56 @@
    "ja": "Chrome ブラウザでの プレイを おすすめします",
    "zh": "建议用 Chrome 浏览器游玩",
    "en": "Chrome is recommended for the best experience"
+  },
+  "menu.link": {
+   "ja": "セーブリンク",
+   "zh": "存档链接",
+   "en": "Save link"
+  },
+  "saveLink.title": {
+   "ja": "セーブリンク",
+   "zh": "存档链接",
+   "en": "Save link"
+  },
+  "saveLink.desc": {
+   "ja": "この リンクを ほかの 端末や ブラウザで ひらくと、つづきから 遊べます。",
+   "zh": "在别的设备或浏览器打开这个链接，就能接着玩。",
+   "en": "Open this link on another device or browser to continue."
+  },
+  "saveLink.making": {
+   "ja": "リンクを 作っています…",
+   "zh": "正在生成链接…",
+   "en": "Making the link…"
+  },
+  "saveLink.copy": {
+   "ja": "コピー",
+   "zh": "复制",
+   "en": "Copy"
+  },
+  "saveLink.copied": {
+   "ja": "コピーしました",
+   "zh": "已复制",
+   "en": "Copied"
+  },
+  "saveLink.copyFail": {
+   "ja": "リンクを 長押しして コピーしてください",
+   "zh": "请长按链接手动复制",
+   "en": "Long-press the link to copy it"
+  },
+  "saveLink.long": {
+   "ja": "この ブラウザは 圧縮できないので、リンクが 長めです",
+   "zh": "这个浏览器不支持压缩，链接会长一些",
+   "en": "This browser cannot compress, so the link is longer"
+  },
+  "saveLink.ask": {
+   "ja": "セーブリンクを 見つけました。読み込みますか？（この 端末の 今の セーブは 上書きされます）",
+   "zh": "检测到存档链接，要读取吗？（会覆盖本机当前存档）",
+   "en": "Save link found. Load it? (This replaces the save on this device.)"
+  },
+  "saveLink.bad": {
+   "ja": "セーブリンクが 無効です",
+   "zh": "存档链接无效",
+   "en": "This save link is invalid"
   }
  }
 }

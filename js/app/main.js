@@ -3,6 +3,7 @@ import { SAVE_KEY, bossesOf, exitAt, exitOfBuildingAt, findPath, gainWord, hasNp
 import { buildScene } from '../core/scene.js';
 import { buildMainLevel, mainMapLogLine, npcDistance, npcNextTo, npcOnCell, npcTalkScene, signNextTo, signText, validateMainMap } from '../core/mainmap.js';
 import * as shipHome from '../rule/ship-home.js';
+import { checkSaveLinkHash } from './save-link.js';   // P36 存档链接
 import { paintPortrait, preloadPortraits } from '../view/panels/portrait.js';
 import { createBattleUI } from '../battle.js';
 import { load as loadSave, save as saveSave } from '../save.js';
@@ -707,7 +708,7 @@ export async function boot() {
   installSound();   // P8：BGM 按场景切 + 脚步声（第一次点击 / 按键解锁音频）
   wireTitle();
   wirePanels();
-  bootTexts(loadJson, updateTitleButtons);   // P10-4：文案表 + 标题页「言語 / 语言 / Language」
+  checkSaveLinkHash(bootTexts(loadJson, updateTitleButtons));   // P10-4：文案表 + 标题页「言語 / 语言 / Language」；P36：地址带 #save= → 问要不要读
   showTitle();   // 标题层期间不加载关卡
   canvas.addEventListener('pointerdown', onPointer);
   window.addEventListener('keydown', onKey);

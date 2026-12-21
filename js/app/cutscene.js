@@ -208,6 +208,9 @@ export function createFadeLayer(el, opts) {
    主角：改 state.player；走动时写 state.anim（buildScene 现成的插值，走路帧也现成）
    NPC：改它在对象层里的那个对象（x/y 可以是小数 = 走动中）+ npc.at
    每帧调用 update(now) 推进 NPC 的插值；走完那一刻把坐标落成整数 */
+// P38：飞船下落缓动（ease-out quad）；k ∈ [0,1] 是时间进度，返回位移进度
+export function dropEase(k) { const x = Math.max(0, Math.min(1, k)); return 1 - (1 - x) * (1 - x); }
+
 export function createStage(state, opts) {
   const o = opts || {};
   const now = typeof o.now === 'function' ? o.now : function () { return (typeof performance !== 'undefined' ? performance.now() : Date.now()); };
@@ -338,11 +341,13 @@ export function createStage(state, opts) {
     }
     if (drop) {
       const k = Math.max(0, Math.min(1, (tt - drop.t0) / drop.dur));
-      state.shipFly = { ox: drop.gx, oy: drop.fy + (drop.gy - drop.fy) * k, gx: drop.gx, gy: drop.gy,
-        wx: k < 1 ? Math.sin(k * Math.PI * 7) * 2 : 0 };          // 线性下落 + ±2px 正弦摆动
+      const e = dropEase(k);
+      state.shipFly = { ox: drop.gx, oy: drop.fy + (drop.gy - drop.fy) * e, gx: drop.gx, gy: drop.gy,
+        wx: k < 1 ? Math.sin(k * Math.PI * 7) * 2 * (1 - e) : 0 };   // P38：先快后慢（ease-out）+ ±2px 正弦摆动，越近地面摆得越小
     }
   }
 
+  // P38（用户 12-20「飞船降落要延长」）：下落位移 = 1 − (1 − k)²（先快后慢，落地前明显减速）；时长拉长后不再是匀速慢飘
   // 飞船：地图上 type=ship 的存档点（L1 = sp-ship）
   function shipRec() { return (sub().savePoints || []).find(function (p) { return p && p.type === 'ship'; }) || null; }
   function shipRect(p) {

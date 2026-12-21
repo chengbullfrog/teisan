@@ -50,6 +50,17 @@ export function installTexts(json) {
   }
   return Object.keys(table).length;
 }
+// P36：补缺省文案 —— 表里没有的 key 才装（texts.json 有同名 key 时以 texts.json 为准）；返回补了几条
+export function addMissingTexts(entries) {
+  let n = 0;
+  for (const k of Object.keys(entries || {})) {
+    const e = entries[k];
+    if (!e || typeof e !== 'object' || Object.prototype.hasOwnProperty.call(table, k)) continue;
+    table[k] = { ja: str(e.ja), zh: str(e.zh), en: str(e.en) };
+    n += 1;
+  }
+  return n;
+}
 // 日文原句反查 key（只收不带变量的句子；同一句多个 key 取第一个）；查不到 → null
 export function keyOfJa(ja) { return typeof ja === 'string' && byJa[ja] ? byJa[ja] : null; }
 export function textsCount() { return Object.keys(table).length; }

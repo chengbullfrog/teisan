@@ -156,6 +156,15 @@
   .story-ja { margin: 0 0 4px; font-size: 20px; line-height: 1.5; color: #fff; }
   .story-zh { margin: 0; font-size: 13px; color: #7b8896; }
   .story-hint { margin: 10px 0 0; font-size: 11px; color: #3f4c59; text-align: right; }
+  /* P36：存档链接页（菜单二级）—— 链接放只读文本框（长按 / 全选可复制），复制键 ≥ 44 */
+  .save-link-desc { margin: 4px 0 8px; font-size: 13px; line-height: 1.5; color: #c9d4de; }
+  .save-link-url {
+    display: block; width: 100%; box-sizing: border-box; resize: none; margin: 0;
+    padding: 6px 8px; font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace; word-break: break-all;
+    color: #9fe8ff; background: #0b1016; border: 1px solid #2c3a48; border-radius: 4px;
+  }
+  .save-link-note { min-height: 1.4em; margin: 6px 0; font-size: 12px; color: #ffcf6b; }
+  .save-link .toolbar .btn { min-height: 44px; }
   /* P33（用户 12-20「手机上对话框基本占满全屏、立绘完全看不到」）：手机（窄 ≤ 480 或矮 ≤ 480）对话框整体缩 ——
      字 20 → 15、立绘 192 → 96（竖屏不再盖住地图、横屏不再顶出屏幕上边）；说话人名字浮在第一行左边（省一行）、进度提示只留一行（矮屏不再叠中文副行）；内容不删
      （条件写成「高在前」：同义，但别让 P27-6 1 用 indexOf 找弹层那块时先撞到这里） */

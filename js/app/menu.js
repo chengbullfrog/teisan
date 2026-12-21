@@ -16,6 +16,7 @@ import { openTrainer } from './learn.js';
 import { art } from './state.js';
 import { chooseLang } from './texts.js';
 import { doSave } from './store.js';
+import { handleSaveLinkClick, openSaveLink } from './save-link.js';
 import { cue, toggleSetting } from './sound.js';
 import { closeAll, showModal } from './ui.js';
 
@@ -81,7 +82,7 @@ function menuSkin() {
 export function menuBack() {
   if (art.panelOpen !== 'menu') return false;
   if (art.menuLevel === 'howto') showMenuLevel('info');
-  else if (art.menuLevel === 'info') showMenuLevel('top');
+  else if (art.menuLevel === 'info' || art.menuLevel === 'link') showMenuLevel('top');   // P36：存档链接页 → 回一级
   else closeAll();
   return true;
 }
@@ -98,10 +99,12 @@ function handleMenuClick(t) {
   // P22-4：効果音 / 文字送り 开关 → 切换后重画情报页，手柄光标留在这颗上（navKey 按 data-menu-set 找回）
   const sb = t && t.closest ? t.closest('[data-menu-set]') : null;
   if (sb) { const ni = art.navIdx; toggleSetting(sb.getAttribute('data-menu-set')); showMenuLevel('info'); art.navIdx = ni; cue('menuOpen'); return true; }
+  if (handleSaveLinkClick(t)) return true;   // P36：存档链接页的「复制」
   const b = t && t.closest ? t.closest('[data-menu]') : null;
   if (!b) return false;
   const act = b.getAttribute('data-menu');
   if (act === 'info') { showMenuLevel('info'); return true; }
+  if (act === 'link') { openSaveLink(); return true; }   // P36：二级「存档链接」页（返回 = 一级）
   if (act === 'back') { menuBack(); return true; }
   closeAll();
   if (act === 'save') doSave();                 // 直接存盘（不回血）
