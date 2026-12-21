@@ -9,7 +9,7 @@
 //   模式仍然不改 save：发怒档位 → host.commit({type:'rage'})；教学已看 → host.commit({type:'tutorial-seen'})
 //   规则在 rule/memory-flip.js（纯函数）；开关 save.settings.memoryFlip（缺省开）。Boss / card 模式不适用。
 import {
-  spellPool, newSpellState, resolveSpellAttack, nextSpellRound, monsterHpForTier, monsterHpForStar, enemyStrike, wordsForStar, battleSubOf, hpDanger,
+  spellPool, spellWrongIds, newSpellState, resolveSpellAttack, nextSpellRound, monsterHpForTier, monsterHpForStar, enemyStrike, wordsForStar, battleSubOf, hpDanger,
   stageBgSrc, foePctOf, HERO_FRAME_PCT,
   shieldInit, kanaPool, SPELL_TUTORIAL_TITLE_KEY, SPELL_TUTORIAL_KEYS, wordPowerText, tMain, tAttr, spellCueOf, spellCueLang
 } from '../core.js';
@@ -28,11 +28,13 @@ export const HERO_ENTER_MS = 800;
 // P15 六节：star 给了（野怪战的星级）→ 高星出更难的词（1~2★ 2 音节 / 3★ 2~3 / 4~5★ 3+）；过滤后空了退回全池
 export function spellPoolFor(save, pools, star) {
   const sp = spellPool(save, (pools && pools.wordsById) || new Map());
+  // P41-3：池里错过的词另记一份（pickSpellTarget 35% 先从这里抽）
+  const withWrong = function (p) { const ids = spellWrongIds(save); const wrong = p.words.filter(function (w) { return ids.indexOf(w.id) !== -1; }).map(function (w) { return w.id; }); return wrong.length ? Object.assign({}, p, { wrong: wrong }) : p; };
   // P6 P4b：守节小怪只考本节的词（pools.spellOnly = stampMob.pool）；过滤后为空则退回原池，不至于开不了战
   const only = pools && Array.isArray(pools.spellOnly) && pools.spellOnly.length ? pools.spellOnly : null;
-  if (!only) return star ? { source: sp.source, words: wordsForStar(sp.words, star) } : sp;
+  if (!only) return withWrong(star ? { source: sp.source, words: wordsForStar(sp.words, star) } : sp);
   const words = sp.words.filter(function (w) { return only.indexOf(w.id) !== -1; });
-  return words.length ? { source: sp.source, words: words } : sp;
+  return withWrong(words.length ? { source: sp.source, words: words } : sp);
 }
 
 export function createSpellMode(host, poolsInit) {
@@ -147,8 +149,7 @@ export function createSpellMode(host, poolsInit) {
       '<canvas id="portrait" class="portrait is-standee is-back' + heroEnterAttr() + ' width="192" height="312" aria-label="' + esc(tMain('battle.heroPortrait')) + '"></canvas>' +
       '<canvas id="enemy" class="enemy" width="64" height="64" aria-label="' + esc(tMain('battle.enemyPortrait')) + '"></canvas>' +
       '<div class="battle-side side-monster">' +
-        '<div class="who"><span class="bname" id="enemy-name">' + esc(enemyName()) + '</span>' +
-          '<span class="bhp-num" id="monster-hp">' + battle.monsterHp + '</span></div>' +
+        '<div class="who"><span class="bname" id="enemy-name">' + esc(enemyName()) + '</span></div>' +   // P41-9 ④：怪 HP 数字去掉（血条留着）
         '<div class="bar"><i class="fill monster-fill" id="monster-bar" style="width:' + ePct + '%"></i></div>' +
       '</div>' +
       '<div class="battle-side side-player">' +
@@ -158,7 +159,7 @@ export function createSpellMode(host, poolsInit) {
         (battle.weapon.note ? '　<span class="weapon-note"' + (battle.weapon.noteZh ? ' data-zh="' + esc(battle.weapon.noteZh) + '"' : '') + '>' + esc(battle.weapon.note) + '</span>' : '') + '</p>' : '') +   // P7；P10-4 中文副行
           '<div class="who"><span class="bname">' + tMain('battle.you') + '</span>' +
             (danger ? '<span class="hp-danger" id="hp-danger"' + tAttr('battle.danger') + '>' + tMain('battle.danger') + '</span>' : '') +
-            '<span class="bhp-num" id="player-hp">' + battle.playerHp + '</span></div>' +
+            '</div>' +   // P41-9 ⑤：玩家 HP 数字去掉（血条留着）
           // P15-4 ⑧：HP 低于该星还击上限（下一下还击就可能死）→ 血条闪红
           '<div class="bar' + (danger ? ' is-danger' : '') + '"><i class="fill player-fill" id="player-bar" style="width:' + hpPct + '%"></i></div>' +
       '</div>' +

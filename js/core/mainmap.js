@@ -5,6 +5,18 @@
 // 实体坐标（飞船/黑市/小屋/石碑/村庄/Boss）L1.json 里还没有 → 先用本文件的 L1_PLACEMENT_DRAFT（夹具）；
 // 甜心把同名字段（savePoints/shops/huts/signs/village/bosses）写进 L1.json 后，数据优先，夹具自动不再生效。
 
+// ---------- 室内图清单（P41-7：从 app/main.js 挪来，存档链接校验 subId 也用）----------
+// [id, 加载失败时的说明]；P4-4c 学习中心 I1 / P4-6 黑市 S1 / P13-5 医疗屋 H1 / 道具屋 T1 / P25-5 野外 6 小屋
+export const L1_INTERIORS = [['I1', '学习中心的门先不挂'], ['S1', '黑市仍在门口直接开店'], ['H1', '医疗屋仍在门口休息'], ['T1', '道具屋的门先不挂'],
+  ['K1', 'ことばの小屋'], ['K2', 'かずの小屋'], ['K3', 'うごきの小屋'], ['K4', '旅の道具屋の小屋'], ['K5', '温室番の小屋'], ['K6', 'レコード屋の小屋']];
+export const L1_MAIN_ID = 'L1';
+// 存档里合法的 subId：level.json 的小关 + 主图 L1 + 室内图（level.json 读不到 → 只认主图 + 室内）
+export function knownSubIds(levelRaw) {
+  const subs = levelRaw && Array.isArray(levelRaw.subLevels) ? levelRaw.subLevels : [];
+  const ids = subs.map(function (s) { return s && s.id; }).filter(function (id) { return typeof id === 'string' && id; });
+  return ids.concat([L1_MAIN_ID], L1_INTERIORS.map(function (p) { return p[0]; })).filter(function (id, i, a) { return a.indexOf(id) === i; });
+}
+
 // ---------- 地形字符 ----------
 // L1.json 字符：. 草 , 土 = 路 ~ 水 R 铁道 D 对象的门 E 山口 X 对象占地 m 岩山
 // 碰撞层（core 的 TILES 只认 . , = # ~ M 等）：可走的 R/D/E 记作路 '='，X 记作墙 '#'，m 记作山 'M'

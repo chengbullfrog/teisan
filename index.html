@@ -61,16 +61,18 @@
   h1 { font-size: 18px; margin: 4px 0 2px; letter-spacing: .02em; }
   .sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
   .stage { display: flex; align-items: center; justify-content: center; margin: 0; width: 100%; height: 100%; }
-  /* P4-4c：内部 1200×672（P25-0：25×14 格 × 48px，原 960×672 / 20×14），显示按 25:14 等比缩放 —— 不裁剪、不变形、不多显示格子。
+  /* P41-8：内部像素按屏幕比例（短边 14 格 = 672，长边 14 × 宽高比，带小数格）→ 画布和屏幕同比例，铺满。以下 P4-4c / P27-7 说明里的 25:14 = 量不到屏幕时的默认。
+     P4-4c：内部 1200×672（P25-0：25×14 格 × 48px，原 960×672 / 20×14），显示按 25:14 等比缩放 —— 不裁剪、不变形、不多显示格子。
      P27-7：一条公式 = 能放多大放多大（min(视宽, 视高 × 宽高比)），只在「两侧留边都 < --pad」时缩到让一侧留出 --pad（触屏菜单键在那儿）。
      元素盒本身就是 25:14，object-fit:contain 只是保险；无边框，点击换算 rect.width / 1200 精确。 */
   canvas#game {
     display: block;
     --view-w: calc(100vw - var(--sa-l) - var(--sa-r));
     --view-h: calc(var(--dvh) - var(--sa-t) - var(--sa-b));
-    width: min(var(--view-w), calc(var(--view-h) * 25 / 14), max(calc(var(--view-w) - 2 * var(--pad)), calc((var(--view-h) - 2 * var(--pad)) * 25 / 14)));
+    --cw: 1200; --ch: 672;   /* P41-8：画布内部像素（applySize 按屏幕比例写行内 --cw / --ch；没写 = 默认 25×14 格） */
+    width: min(var(--view-w), calc(var(--view-h) * var(--cw) / var(--ch)), max(calc(var(--view-w) - 2 * var(--pad)), calc((var(--view-h) - 2 * var(--pad)) * var(--cw) / var(--ch))));
     height: auto;
-    aspect-ratio: 25 / 14;
+    aspect-ratio: var(--cw) / var(--ch);
     object-fit: contain;
     max-width: 100%;
     image-rendering: pixelated;
@@ -78,6 +80,9 @@
     border: 0;
     touch-action: manipulation;
   }
+  /* P41-8：视口探针 = 上面公式里的 --view-w × --view-h（不可见、不挡点击），padding-left = --pad；applySize 量它定格数 */
+  #view-probe { position: fixed; left: var(--sa-l); top: var(--sa-t); width: calc(100vw - var(--sa-l) - var(--sa-r)); height: calc(var(--dvh) - var(--sa-t) - var(--sa-b));
+    padding: 0 0 0 var(--pad); box-sizing: border-box; visibility: hidden; pointer-events: none; z-index: -1; }
   /* P27-7：鼠标设备（桌面，没有触屏菜单键）不留边 → 画布铺满（25:14 等比，另一维居中）。原「竖屏 @media 宽度优先」并进上面一条公式 */
   @media (hover: hover) and (pointer: fine) { :root { --pad: 0px; } }
   /* 触屏菜单按钮：固定在右上角留边区（横屏在右边留边里、竖屏在上边留边里），不盖地图格子；弹层打开时被盖住
@@ -1220,7 +1225,7 @@
     width: 100%; height: 100%;   /* P32（用户 12-20「战斗动画充满战斗区」）：原 16:9 contain = min(100cqw, 100cqh * 16/9) × min(100cqh, 100cqw * 9/16)，两边露底色；
                                     现在铺满打斗区（4px 内边距留作框边），背景 cover 按需裁切，框内一律百分比定位跟着走 */
   }
-  .battle-frame .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+  .battle-frame .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; filter: saturate(.6) brightness(.85); }   /* P41-4：降饱和 + 压暗，前景（怪 / 主角 / 字）更显眼 */
   .battle-frame .stage-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .stage-sky .sky-cloud { position: absolute; left: 0; top: var(--y); width: 34%; height: 14%; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0)); animation: sky-cloud var(--d) linear infinite; }
@@ -1530,6 +1535,7 @@
 
   <div class="stage">
     <canvas id="game" width="1200" height="672" aria-label="游戏地图：25×14 格"></canvas>
+    <div id="view-probe" aria-hidden="true"></div>
   </div>
   <button type="button" class="pad-menu" id="btn-pad-menu" title="メニュー（Esc）" aria-label="メニュー" hidden>≡</button>
   <div class="rotate-hint" id="rotate-hint" role="note"><span lang="ja">↻ よこむきに すると 大きく あそべます</span><span class="zh" lang="zh">横过来玩，画面更大</span></div>

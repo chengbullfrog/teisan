@@ -13,34 +13,18 @@
 //   '日文原句'（不是 key）        → 按日文反查 key（core 的 reason / 数据里的句子），查不到原样显示
 //   [段, 段, …]                  → 逐段拼起来（sep 默认「／」），副行同样逐段拼
 //   { parts: [段…], sep: '' }    → 同上，自定分隔（可嵌套）
-import { DEFAULT_LANG, addMissingTexts, getLang, hasText, installTexts, keyOfJa, langOf, markDirty, normLang, setLang, setShowZh, tIn, tMain, tSub } from '../core.js';
+import { DEFAULT_LANG, getLang, hasText, installTexts, keyOfJa, langOf, markDirty, normLang, setLang, setShowZh, tIn, tMain, tSub } from '../core.js';
 import { art } from './state.js';
 
 export const LANG_KEY = 'teisan.lang';   // 标题页还没存档时也记得住语言（存档里另记 settings.lang）
 export const LANG_LABELS = { ja: '日本語', zh: '中文', en: 'English' };
 
-// P36：存档链接的文案 —— 待甜心并入 texts.json（并入后这里自动让位：addMissingTexts 只补表里没有的 key），再删掉这张表
-export const PENDING_TEXTS = {
-  'menu.link': { ja: 'セーブリンク', zh: '存档链接', en: 'Save link' },
-  'saveLink.title': { ja: 'セーブリンク', zh: '存档链接', en: 'Save link' },
-  'saveLink.desc': { ja: 'この リンクを ほかの 端末や ブラウザで ひらくと、つづきから 遊べます。', zh: '在别的设备或浏览器打开这个链接，就能接着玩。', en: 'Open this link on another device or browser to continue.' },
-  'saveLink.making': { ja: 'リンクを 作っています…', zh: '正在生成链接…', en: 'Making the link…' },
-  'saveLink.copy': { ja: 'コピー', zh: '复制', en: 'Copy' },
-  'saveLink.copied': { ja: 'コピーしました', zh: '已复制', en: 'Copied' },
-  'saveLink.copyFail': { ja: 'リンクを 長押しして コピーしてください', zh: '请长按链接手动复制', en: 'Long-press the link to copy it' },
-  'saveLink.long': { ja: 'この ブラウザは 圧縮できないので、リンクが 長めです', zh: '这个浏览器不支持压缩，链接会长一些', en: 'This browser cannot compress, so the link is longer' },
-  'saveLink.ask': { ja: 'セーブリンクを 見つけました。読み込みますか？（この 端末の 今の セーブは 上書きされます）', zh: '检测到存档链接，要读取吗？（会覆盖本机当前存档）', en: 'Save link found. Load it? (This replaces the save on this device.)' },
-  'saveLink.bad': { ja: 'セーブリンクが 無効です', zh: '存档链接无效', en: 'This save link is invalid' }
-};
-
 // 启动时装表：拿不到文件 / 形状不对（没有 entries 对象）→ 保留已有的表（不清空，不白屏）
 export async function loadTexts(loadJson) {
   const json = await loadJson('levels/n5/texts.json');
   const ok = !!(json && json.entries && typeof json.entries === 'object' && !Array.isArray(json.entries));
-  if (!ok) { console.warn('[teisan] texts.json 读不到或不是文案表：保留现有文案（没有就显示 key）'); addMissingTexts(PENDING_TEXTS); return 0; }
-  const n = installTexts(json);
-  addMissingTexts(PENDING_TEXTS);
-  return n;
+  if (!ok) { console.warn('[teisan] texts.json 读不到或不是文案表：保留现有文案（没有就显示 key）'); return 0; }
+  return installTexts(json);
 }
 
 function partPair(p) {

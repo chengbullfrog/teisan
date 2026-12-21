@@ -98,14 +98,14 @@
    "en": "It is safe inside the village"
   },
   "hut.restAsk": {
-   "ja": "休む？（HP +{heal}）→「休む」で回復",
-   "zh": "休息吗？（HP +{heal}）→ 按「休む」回复",
-   "en": "Rest? (HP +{heal}) → press \"Rest\" to recover"
+   "ja": "休む？→「休む」で かいふく",
+   "zh": "休息吗？→ 按「休む」回复",
+   "en": "Rest? → press \"Rest\" to recover"
   },
   "battle.fled": {
-   "ja": "にげた…（HP -{cost}）",
-   "zh": "逃跑了……（HP -{cost}）",
-   "en": "You ran away… (HP -{cost})"
+   "ja": "にげた…",
+   "zh": "逃跑了……",
+   "en": "You ran away…"
   },
   "boss.unlockSentence": {
    "ja": "あたらしい ちからを 手にいれた！「ぶんを つくる」が つかえる",
@@ -198,9 +198,9 @@
    "en": "Use it next to a hut"
   },
   "hut.rested": {
-   "ja": "やすんだ（HP +{healed}）",
-   "zh": "休息好了（HP +{healed}）",
-   "en": "You rested (HP +{healed})"
+   "ja": "やすんだ",
+   "zh": "休息好了",
+   "en": "You rested"
   },
   "learn.forgot": {
    "ja": "わすれた！ 学習センターに もどった",
@@ -423,9 +423,9 @@
    "en": "Language"
   },
   "hud.stageWords": {
-   "ja": "本関 {n} 語",
-   "zh": "本关 {n} 词",
-   "en": "{n} words in this area"
+   "ja": "本関の ことば",
+   "zh": "本关的词",
+   "en": "words in this area"
   },
   "hud.kana": {
    "ja": "かな {n}",
@@ -668,9 +668,9 @@
    "en": "You are not strong enough yet"
   },
   "gate.grammarSub": {
-   "ja": "必要：{label}　{have}/{need}",
-   "zh": "必要条件：{label}　已达成 {have}/{need}",
-   "en": "Needed: {label}　{have}/{need}"
+   "ja": "必要：{label}",
+   "zh": "必要条件：{label}",
+   "en": "Needed: {label}"
   },
   "gate.grammarMiss": {
    "ja": "たりない：{miss}",
@@ -1283,9 +1283,9 @@
    "en": "You can take the exams. Go and meet each teacher."
   },
   "priest.progress": {
-   "ja": "第{n}層「{title}」　{done} / {total} 語",
-   "zh": "第 {n} 层「{title}」　{done} / {total} 词",
-   "en": "Layer {n} \"{title}\"　{done} / {total} words"
+   "ja": "第{n}層「{title}」",
+   "zh": "第 {n} 层「{title}」",
+   "en": "Layer {n} \"{title}\""
   },
   "priest.board": {
    "ja": "黒板で 学ぶ（第{n}層）",
@@ -1873,9 +1873,9 @@
    "en": "Sold {name}. +{gain} coins"
   },
   "item.eff.heal_small": {
-   "ja": "HP を {n} 回復",
-   "zh": "回复 {n} HP",
-   "en": "Restores {n} HP"
+   "ja": "HP を すこし 回復",
+   "zh": "回复一点 HP",
+   "en": "Restores a little HP"
   },
   "item.eff.heal_full": {
    "ja": "HP を ぜんぶ 回復",
@@ -1883,9 +1883,9 @@
    "en": "Fully restores HP"
   },
   "item.eff.cure": {
-   "ja": "体の 不調を なおす（いまは HP {n} 回復）",
-   "zh": "治好身体的异常（目前回复 {n} HP）",
-   "en": "Cures ailments (for now: restores {n} HP)"
+   "ja": "体の 不調を なおす",
+   "zh": "治好身体的异常",
+   "en": "Cures ailments"
   },
   "item.use": {
    "ja": "使う",
@@ -1893,9 +1893,9 @@
    "en": "Use"
   },
   "item.used": {
-   "ja": "{name} を 使った。HP +{n}",
-   "zh": "用了 {name}，HP +{n}",
-   "en": "Used {name}. HP +{n}"
+   "ja": "{name} を 使った。",
+   "zh": "用了 {name}。",
+   "en": "Used {name}."
   },
   "item.full": {
    "ja": "HP は もう まんたんだ。",

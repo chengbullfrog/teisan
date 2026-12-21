@@ -1,9 +1,9 @@
 // teisan · app/main（P4-3：只剩主循环 / 输入 / 进游戏 / 标题。面板在 view/panels + app/*，战斗模式在 mode/*）
-import { SAVE_KEY, bossesOf, exitAt, exitOfBuildingAt, findPath, gainWord, hasNpcReward, hasValidSave, hutAt, hutRestable, inBossRoom, installLessons, installLiveBlocks, introNeeded, installWeaponExams, isInterior, isWalkable, learnedOf, lessonStageOf, markDirty, nearShip, normalizeLevel, npcsOf, pointToTile, recordAnswer, restAtHut, savePointRect, savePointsOf, screenToWorld, setConjModule, shopsOf, trainerOf } from '../core.js';
+import { SAVE_KEY, bossesOf, exitAt, exitOfBuildingAt, findPath, gainWord, hasNpcReward, hasValidSave, hutAt, hutRestable, inBossRoom, installLessons, installLiveBlocks, introNeeded, installWeaponExams, isInterior, isWalkable, learnedOf, lessonStageOf, markDirty, nearShip, normalizeLevel, npcsOf, pointToWorld, recordAnswer, restAtHut, savePointRect, savePointsOf, setConjModule, shopsOf, trainerOf } from '../core.js';
 import { buildScene } from '../core/scene.js';
-import { buildMainLevel, mainMapLogLine, npcDistance, npcNextTo, npcOnCell, npcTalkScene, signNextTo, signText, validateMainMap } from '../core/mainmap.js';
+import { L1_INTERIORS, buildMainLevel, mainMapLogLine, npcDistance, npcNextTo, npcOnCell, npcTalkScene, signNextTo, signText, validateMainMap } from '../core/mainmap.js';
 import * as shipHome from '../rule/ship-home.js';
-import { checkSaveLinkHash } from './save-link.js';   // P36 存档链接
+import { watchSaveLinkHash } from './save-link.js';   // P36 存档链接
 import { paintPortrait, preloadPortraits } from '../view/panels/portrait.js';
 import { createBattleUI } from '../battle.js';
 import { load as loadSave, save as saveSave } from '../save.js';
@@ -13,7 +13,8 @@ import { installBattlePanel } from '../view/panels/battle.js';
 import { NOTE_LONG_MS, maxPlayerHp, showNote, showRoomBanner, updateHud, installHudPanel } from '../view/panels/hud.js';
 import { installLearnPanel } from '../view/panels/learn.js';
 import { installShopPanel } from '../view/panels/shop.js';
-import { applySize, buildArt, cssScale, render } from '../view/world.js';
+import { buildArt, cssScale, render } from '../view/world.js';
+import { fitView } from './viewport.js';   // P41-8 视口按屏幕比例
 import { bagBack, handleBagClick, openBag, openShipMenu, setBagBack } from './bag.js';
 import { normalizeWeapons } from '../rule/weapons.js';
 import { hutNoteCheck, maybeBattle, onBattleFinish } from './battle-flow.js';
@@ -29,7 +30,7 @@ import { cycleCheck } from './cycle.js';
 import { bootTexts, setTx, syncLangOnEnter } from './texts.js';
 import { handleRainClick, openRain, rainKey, rainOpen } from './kana-rain.js';
 import { vendingAt, vendingNear, vendingRect } from '../rule/kana-rain.js';
-import { MAX_PATH_STEPS, RENDER_SCALE, S, SHAKE_MS, STEP_MS, SUB_COLS, SUB_ROWS, art, canvas, ctx, note, storyRoot } from './state.js';
+import { MAX_PATH_STEPS, RENDER_SCALE, S, SHAKE_MS, STEP_MS, art, canvas, ctx, note, storyRoot } from './state.js';
 import { touch } from './store.js';
 import { onStoryDone, playScene } from './story.js';
 import { introTick, startIntro } from './intro.js'; import { villageTick } from './village.js';
@@ -258,15 +259,8 @@ function checkRoom() {
 
 function cellFromEvent(ev) {
   const rect = canvas.getBoundingClientRect();
-  const view = pointToTile(
-    ev.clientX - rect.left,
-    ev.clientY - rect.top,
-    cssScale(rect),
-    SUB_COLS, SUB_ROWS,
-    canvas.width, canvas.height
-  );
-  if (!view) return null;
-  return screenToWorld(art.cam, view.x, view.y);   // 视口坐标 → 世界坐标
+  // P41-8：视口按屏幕比例（可带小数格）、小地图居中（相机为负）→ 直接按画布像素 + 相机换世界格（原 pointToTile + screenToWorld 只认整格相机）
+  return pointToWorld(ev.clientX - rect.left, ev.clientY - rect.top, cssScale(rect), art.cam, canvas.width, canvas.height);
 }
 
 function onPointer(ev) {
@@ -552,8 +546,7 @@ async function loadMainMap(levelRaw) {
   // P4-4c：室内图（学习中心 I1）进关卡列表；加载失败只是门不挂，不影响主图
   //   P4-6：黑市 S1（门 = 主图黑市铺子门，由 buildMainLevel 补出口；失败 → 回退「点门开商店」）；P13-5：医疗屋 H1（门 = hut3 的门；失败 → 门口照旧休息）
   const interiors = [];
-  for (const [id, what] of [['I1', '学习中心的门先不挂'], ['S1', '黑市仍在门口直接开店'], ['H1', '医疗屋仍在门口休息'], ['T1', '道具屋的门先不挂'],
-    ['K1', 'ことばの小屋'], ['K2', 'かずの小屋'], ['K3', 'うごきの小屋'], ['K4', '旅の道具屋の小屋'], ['K5', '温室番の小屋'], ['K6', 'レコード屋の小屋']]) {   // P25-5：野外 6 小屋（门先不挂）
+  for (const [id, what] of L1_INTERIORS) {   // 清单在 core/mainmap.js（P25-5：野外 6 小屋 门先不挂）
     const r = await loadJson('levels/n5/maps/' + id + '.json');
     if (r && validateMainMap(r).ok) interiors.push(r); else console.warn('[teisan] ' + id + '.json 加载失败或字段不全：' + what);
   }
@@ -701,20 +694,20 @@ export async function boot() {
   setConjModule(conj);   // 让 core 的变形题可用
   installPanels(core);   // P4-3：view/panels 不 import core（E4），由这里注入 core 纯函数
   buildArt();
-  applySize();
+  fitView();
   if (!canvas || !ctx) return;
   if (devHookOn(typeof location !== 'undefined' ? location : null)) installHook();   // P26-3：只在本地 / ?dev=1 装调试钩子
   setMenuActions({ intro: function () { startIntro({ force: true }); } });   // P8：菜单「開場をもう一度」（播完回原位）
   installSound();   // P8：BGM 按场景切 + 脚步声（第一次点击 / 按键解锁音频）
   wireTitle();
   wirePanels();
-  checkSaveLinkHash(bootTexts(loadJson, updateTitleButtons));   // P10-4：文案表 + 标题页「言語 / 语言 / Language」；P36：地址带 #save= → 问要不要读
+  watchSaveLinkHash(bootTexts(loadJson, updateTitleButtons), loadJson);   // P10-4：文案表 + 标题页「言語 / 语言 / Language」；P36/P41-6：地址带 #save=（启动时 / 之后改 hash）→ 问要不要读
   showTitle();   // 标题层期间不加载关卡
   canvas.addEventListener('pointerdown', onPointer);
   window.addEventListener('keydown', onKey);
   window.addEventListener('keyup', onKeyUp);        // P9-3：松开方向键 → 停止持续走
   window.addEventListener('blur', releaseAllKeys);  // 切走窗口收不到 keyup → 全部当松开
-  window.addEventListener('resize', applySize);
+  window.addEventListener('resize', fitView);   // P41-8：转屏 / 改窗口 → 视口格数重算
   installPad(PAD_ACTIONS);
   installTouchMenu();
 }

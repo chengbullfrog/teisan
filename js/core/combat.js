@@ -92,10 +92,13 @@ export function enemyStrike(kind, star, save, rng) {
 export function hpDanger(hp, star) { return Number(hp) > 0 && Number(hp) < counterRange(star)[1]; }
 
 // 四节：遇敌（第一关，用户 12-15 定）—— HP 上限越高越容易出高星。按 min 从高到低匹配第一档
+// P41-1 B（用户 12-21 定）：等级越高越容易出 4~5★。HP 上限 = 30 + (Lv-1)×20，所以 min 就是等级门槛：
+//   L1~2（<60）85/15 · L3~4（60~）65/35 · L5~6（100~）35/35/20/10 · L7~8（150~）出 5★ · L9+（190~）4~5★ 占一半
 export const ENCOUNTER_STARS = [
-  { min: 150, w: { 1: 35, 2: 35, 3: 20, 4: 10 } },
-  { min: 100, w: { 1: 45, 2: 45, 3: 10 } },
-  { min: 60, w: { 1: 70, 2: 30 } },
+  { min: 190, w: { 1: 10, 2: 15, 3: 25, 4: 30, 5: 20 } },
+  { min: 150, w: { 1: 20, 2: 25, 3: 25, 4: 20, 5: 10 } },
+  { min: 100, w: { 1: 35, 2: 35, 3: 20, 4: 10 } },
+  { min: 60, w: { 1: 65, 2: 35 } },
   { min: 0, w: { 1: 85, 2: 15 } }
 ];
 // 数据可覆盖（sub.progression.encounterStars，同结构）；2~7 关的表以后另给，现在都用第一关这张

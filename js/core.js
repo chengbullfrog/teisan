@@ -329,6 +329,15 @@ export function pointToTile(px, py, scale, cols, rows, canvasW, canvasH) {
   return { x: x, y: y };
 }
 
+// P41-8：画布上的点 → 世界格（相机可以带小数 / 为负：视口按屏幕比例、小地图居中）。出画布 → null
+export function pointToWorld(px, py, scale, cam, canvasW, canvasH) {
+  const s = scale > 0 && Number.isFinite(scale) ? scale : 1;
+  const cx = px / s; const cy = py / s;
+  if (!Number.isFinite(cx) || !Number.isFinite(cy) || cx < 0 || cy < 0 || cx >= canvasW || cy >= canvasH) return null;
+  const c = cam || { x: 0, y: 0 };
+  return { x: Math.floor(cx / TILE_SIZE + (Number(c.x) || 0) + 1e-9), y: Math.floor(cy / TILE_SIZE + (Number(c.y) || 0) + 1e-9) };
+}
+
 // ---------- 当前小关词数：shops[].sell ∪ wild.words 去重 ----------
 export function wordsOfSubLevel(sub) {
   const set = new Set();
@@ -950,6 +959,21 @@ export function gainWord(save, wordId) {
 // ---------- 大地图摄像机（视口 SUB_COLS×SUB_ROWS = 25×14，世界 64×48 也能用） ----------
 export const VIEW_COLS = SUB_COLS;
 export const VIEW_ROWS = SUB_ROWS;
+// P41-8（P37-A，用户 12-21 选 A）：视口按屏幕比例算 —— 短边固定 14 格，长边 = 14 × 宽高比（可以带小数格，画布像素铺满），夹在 14~34 格
+//   w / h = 可用区（扣掉刘海安全区）；pad = 触屏菜单键留边（桌面 0）：横屏留在左右、竖屏留在上下（与 index.html 的 width 公式一致）
+//   量不到（node / 没有探针）→ 默认 25×14 = 1200×672（原样）。app/viewport.js 量屏幕后调这里
+export const VIEW_SHORT = 14;
+export const VIEW_LONG_MAX = 34;
+export function viewGridFor(w, h, pad) {
+  const W = Number(w); const H = Number(h); const p = Math.max(0, Number(pad) || 0);
+  if (!(W > 0) || !(H > 0)) return { cols: SUB_COLS, rows: SUB_ROWS, pxW: SUB_COLS * TILE_SIZE, pxH: SUB_ROWS * TILE_SIZE };
+  const short = VIEW_SHORT * TILE_SIZE;
+  const clampPx = function (v) { return Math.max(short, Math.min(VIEW_LONG_MAX * TILE_SIZE, Math.round(v))); };
+  let pxW = short; let pxH = short;
+  if (W >= H) pxW = clampPx(short * Math.max(1, (W - 2 * p > 0 ? W - 2 * p : W) / H));
+  else pxH = clampPx(short * Math.max(1, (H - 2 * p > 0 ? H - 2 * p : H) / W));
+  return { cols: pxW / TILE_SIZE, rows: pxH / TILE_SIZE, pxW: pxW, pxH: pxH };
+}
 
 export function viewportOf(sub, pos, cols, rows) {
   const c = cols || VIEW_COLS;
@@ -2890,7 +2914,7 @@ export function grantKey(save, boss) {
 export const DEFAULT_PROGRESSION = {
   heroLvPerKills: 10, heroHpPerLv: 20,
   atkBase: { 1: 6, 2: 9, 3: 12 },
-  monsterHpBase: 40, monsterHpPerLv: 0.35,   // 旧口径（monsterHpByLevel，保留导出；战斗主流程 P10-1 起不再用）
+  monsterHpBase: 40, monsterHpPerLv: 0.35,   // monsterHpBase 是旧口径（monsterHpByLevel，保留导出）；monsterHpPerLv P41-1 起杂兵 HP 每级 +35%（monsterHpForStar）
   dropKanaPerLv: 3, dropCoins: 10,
   // P10-1 数值连动（docs/tasks/P10 1.2）：击杀次数恒定、挨打次数恒定
   heroHpBase: 30,                               // 玩家 HP 上限 = heroHpBase + (L-1) × heroHpPerLv（P15 一节：100 → 30，L1 = 30，每级 +20）
@@ -2944,9 +2968,15 @@ export function monsterHpForTier(save, sub, tier) {
   return Math.max(1, k * dmgOf(save, cfg.dmgBaseSylls, sub) * (Number(cfg.tierHitMul) || 1));
 }
 // P15 二节：杂兵 HP = K(星级) × dmg(2)（K = 3/3/4/4/5：1★ 也要拼对 3 次）。野怪 / 守节小怪按星级走这条；Boss 仍走 monsterHpForTier
+// P41-1 A（用户 12-21 定）：再乘等级系数 (1 + (Lv-1) × monsterHpPerLv)，四舍五入 —— L1 = K 次，每升一级怪多 35% 血（词多了伤害涨，怪也跟着涨）
+export function monsterLvMul(save, sub) {
+  const cfg = progressionOf(sub);
+  const per = Number(cfg.monsterHpPerLv);
+  return 1 + (heroLevel(save, sub) - 1) * (Number.isFinite(per) && per > 0 ? per : 0);
+}
 export function monsterHpForStar(save, sub, star) {
   const cfg = progressionOf(sub);
-  return Math.max(1, starKillHits(star) * dmgOf(save, cfg.dmgBaseSylls, sub));
+  return Math.max(1, Math.round(starKillHits(star) * dmgOf(save, cfg.dmgBaseSylls, sub) * monsterLvMul(save, sub)));
 }
 // 敌人攻击 = ceil(玩家 HP 上限 / enemyAtkDiv[tier])
 export function enemyAtkFor(save, sub, tier) {
@@ -3907,12 +3937,28 @@ export function spellCueOf(t) {
 }
 export function spellCueLang() { return subLang() === 'en' ? 'en' : 'zh-Hans'; }
 
+// P41-3 B（用户 12-21 定）：错过的词多练 —— pool.wrong = 错过的词 id（spellWrongIds）；
+//   有错词时每题先掷一次：< SPELL_WRONG_BIAS（35%）从错词里均匀抽，否则全池均匀抽（错词仍在全池里）。没有错词 → 与原来完全一样（不多掷）
+export const SPELL_WRONG_BIAS = 0.35;
 export function pickSpellTarget(pool, rng, lastId) {
   const list = (pool && Array.isArray(pool.words)) ? pool.words : (Array.isArray(pool) ? pool : []);
   if (!list.length) return null;
   const rand = rng || Math.random;
   const cand = list.length > 1 ? list.filter(function (w) { return w.id !== lastId; }) : list;
-  return cand[Math.min(cand.length - 1, Math.floor(Math.max(0, Math.min(0.999999, rand())) * cand.length))];
+  const wrong = pool && Array.isArray(pool.wrong) && pool.wrong.length ? pool.wrong : null;
+  const wc = wrong ? cand.filter(function (w) { return wrong.indexOf(w.id) !== -1; }) : [];
+  const from = wc.length && wc.length < cand.length && rand() < SPELL_WRONG_BIAS ? wc : cand;
+  return from[Math.min(from.length - 1, Math.floor(Math.max(0, Math.min(0.999999, rand())) * from.length))];
+}
+// 错过的词：任一关 save.lessons[stage].mastery[wid].w > 0（考试 / 训练 / 战斗答错记的）
+export function spellWrongIds(save) {
+  const lessons = save && save.lessons && typeof save.lessons === 'object' ? save.lessons : {};
+  const out = [];
+  for (const st of Object.keys(lessons)) {
+    const m = lessons[st] && lessons[st].mastery && typeof lessons[st].mastery === 'object' ? lessons[st].mastery : {};
+    for (const id of Object.keys(m)) if (m[id] && Number(m[id].w) > 0 && out.indexOf(id) === -1) out.push(id);
+  }
+  return out;
 }
 
 // 拼词判定：input 为音节数组或字符串；返回 { ok, typed, expect, reason }

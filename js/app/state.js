@@ -7,8 +7,9 @@ export const SHAKE_MS = 200;
 export const MAX_PATH_STEPS = 120;   // 一次点击最多走 120 步
 // 画布网格尺寸（view 层不 import core，从这里取；值必须与 core.js 的同名常量一致，selftest 有断言把关）
 export const TILE_SIZE = 48;
-export const SUB_COLS = 25;   // P25-0：20 → 25（16:9）
+export const SUB_COLS = 25;   // P25-0：20 → 25（16:9）。P41-8 起只是「小关地图尺寸 + 没量到屏幕时的默认视口」，真正的视口看 art.view
 export const SUB_ROWS = 14;
+// P41-8：真正的视口在 art.view（app/viewport.js 按屏幕比例算，规则在 core 的 viewGridFor）
 export const canvas = document.getElementById('game');
 export const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
 export const hudStage = document.getElementById('hud-stage');
@@ -24,6 +25,7 @@ export const art = {
   player: { x: 0, y: 0, dir: 'down' },
   coins: 0, steps: [], anim: null, shakeUntil: 0, stopped: false,
   save: null, words: null, grammar: null, battleUI: null, cam: { x: 0, y: 0 }, roomId: null, roomTimer: null,
+  view: { cols: SUB_COLS, rows: SUB_ROWS, pxW: SUB_COLS * TILE_SIZE, pxH: SUB_ROWS * TILE_SIZE },   // P41-8：当前视口（app/viewport.js 按屏幕重算；默认 25×14）
   started: false, dirty: false,
   poolCache: null,
   shop: null, panelOpen: null, shopTab: 'cards', modalOpen: false,
@@ -37,7 +39,7 @@ export const PAL48 = {
 };
 export const HERO48_PALETTE = PAL48;
 export const NPC48_PALETTE = PAL48;
-// 画布内部 = SUB_COLS×SUB_ROWS 格 × 48 = 1200×672（P25-0：原 960×672）；屏幕显示尺寸交给 CSS
+// 画布内部 = art.view.pxW × pxH（P41-8 按屏幕比例；默认 SUB_COLS×SUB_ROWS 格 × 48 = 1200×672，P25-0：原 960×672）；屏幕显示尺寸交给 CSS
 //（桌面 960px = 3x，窄屏 640px = 2x）。换算一律用 rect.width / canvas.width。
 export const RENDER_SCALE = 1;
 

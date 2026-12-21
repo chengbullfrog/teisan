@@ -115,11 +115,15 @@ export function buildArt() {
     }
   }
 }
-export function applySize() {
+export function applySize(view) {
   gfx.scale = RENDER_SCALE;
   if (!canvas) return;
-  canvas.width = SUB_COLS * TILE_SIZE * RENDER_SCALE;
-  canvas.height = SUB_ROWS * TILE_SIZE * RENDER_SCALE;
+  // P41-8：view = app/viewport.js 按屏幕比例算好的视口 { pxW, pxH }；不给 → 默认 25×14（1200×672）
+  const pxW = view && view.pxW > 0 ? view.pxW : SUB_COLS * TILE_SIZE;
+  const pxH = view && view.pxH > 0 ? view.pxH : SUB_ROWS * TILE_SIZE;
+  canvas.width = Math.round(pxW * RENDER_SCALE);
+  canvas.height = Math.round(pxH * RENDER_SCALE);
+  if (canvas.style && canvas.style.setProperty) { canvas.style.setProperty('--cw', String(canvas.width)); canvas.style.setProperty('--ch', String(canvas.height)); }   // CSS 的 aspect-ratio / width 公式用
   // 不写行内宽高：显示尺寸由 CSS 决定，避免把 3x 又压回 1x
   canvas.style.removeProperty('width');
   canvas.style.removeProperty('height');

@@ -4,6 +4,7 @@
 //   导入：打开带 #save= 的页面 → 解码 + 校验 →「要读取吗？」→ 确定 = 写存档 → 清 hash → 重新载入（标题页「つづきから」可点）
 //         无效 → 提示「存档链接无效」，清 hash，照常进标题页（不崩）；取消 → 清 hash，存档不动
 import { SAVE_KEY } from '../core.js';
+import { knownSubIds } from '../core/mainmap.js';
 import { decodeSaveLink, encodeSaveLink, saveHashOf, saveLinkUrl } from '../save-codec.js';
 import { art } from './state.js';
 import { txPair, tx, zhAttr } from './texts.js';
@@ -81,14 +82,24 @@ export function handleSaveLinkClick(t) {
 // 确认框 / 提示框用的一句：主行日文 + 换行 + 副行（中文 / 英文）
 function slDialogText(key) { const p = txPair(key); return p.sub ? p.main + '\n' + p.sub : p.main; }
 
-// 启动时：地址带 #save= → 读。textsReady = 文案装好的 Promise（确认框要用文案）。返回 Promise<'none'|'bad'|'cancel'|'loaded'>
-export async function checkSaveLinkHash(textsReady) {
+// 启动时：地址带 #save= → 读。textsReady = 文案装好的 Promise（确认框要用文案）。返回 Promise<'none'|'bad'|'cancel'|'loaded'|'busy'>
+//   subsReady（P41-7）= 已知关卡 id 清单的 Promise（不给 → 不校验 subId）；subId 不在清单 → 当作无效链接
+let slBusy = false;   // 一次只处理一条（确认框开着时又改 hash 不重复弹）
+export async function checkSaveLinkHash(textsReady, subsReady) {
   const ready = Promise.resolve(textsReady).catch(function () { /* 文案没装上也照常问（显示 key 名）；先挂上 catch，免得解码期间成了未处理的 rejection */ });
+  const subs = Promise.resolve(subsReady).catch(function () { return null; });
   if (typeof location === 'undefined') return 'none';
   const payload = saveHashOf(location.hash);
   if (!payload) return 'none';
+  if (slBusy) return 'busy';
+  slBusy = true;
+  try { return await slLoad(payload, ready, subs); } finally { slBusy = false; }
+}
+
+async function slLoad(payload, ready, subs) {
   const clear = function () { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { location.hash = ''; } };
-  const r = await decodeSaveLink(payload);
+  const known = await subs;
+  const r = await decodeSaveLink(payload, Array.isArray(known) ? { knownSubs: known } : null);
   await ready;
   clear();   // 不管结果如何都清掉，免得刷新又弹
   if (!r.ok) { window.alert(slDialogText('saveLink.bad')); return 'bad'; }
@@ -96,4 +107,17 @@ export async function checkSaveLinkHash(textsReady) {
   localStorage.setItem(SAVE_KEY, JSON.stringify(r.save));
   location.reload();
   return 'loaded';
+}
+
+// P41-6：启动查一次 + 之后地址栏改 hash（在游戏页粘链接，只变 hash 不重新载入）也查。
+//   清 hash 用 history.replaceState，不触发 hashchange；hash 不是 #save= → checkSaveLinkHash 直接返回 'none'
+export function watchSaveLinkHash(textsReady, loadJson) {
+  const subs = typeof loadJson === 'function'
+    ? Promise.resolve(loadJson('levels/n5/level.json')).then(knownSubIds, function () { return knownSubIds(null); })
+    : null;
+  const first = checkSaveLinkHash(textsReady, subs);
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('hashchange', function () { checkSaveLinkHash(textsReady, subs); });
+  }
+  return first;
 }

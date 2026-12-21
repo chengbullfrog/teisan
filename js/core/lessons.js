@@ -631,8 +631,19 @@ export function examTokenOfNpc(save, stage, npcId) {
 }
 
 // 出题：从这张证的词里抽 n 个 —— 先答错过的（w 多的优先），不足补没答过的，再不足随机补（任务书 4.3）
+// P41-5（用户 12-21 选 ③：只打乱题序 + 每次重抽，九宫格拼写不变）：
+//   课程证的词池 = 该证所在层（phase）里**已学（taught）**的词（原来只取本证自己那节的词：14 / 14 / 38 …）；一个都没学 → 退回本证自己的词
+//   抽法：错过的词（mastery.w > 0）随机挑，最多占一半名额；其余从池里随机补满；最后整体再打乱 → 每次题目、题序都不同
+//   武器考试（weapons.json）词池不变（武器列的词 ∩ 已学）
+function examPool(save, stage, tokenId) {
+  if (weaponExamDef(tokenId)) return weaponExamWords(save, stage, tokenId);
+  const t = tokenDef(stage, tokenId);
+  const taught = t ? taughtSet(lessonOf(save, stage), t.phase) : new Set();
+  const learned = t ? phaseWords(stage, t.phase).filter(function (w) { return taught.has(w.id); }) : [];
+  return learned.length ? learned : tokenWords(stage, tokenId);
+}
 export function examPick(save, stage, tokenId, n, rng) {
-  const words = weaponExamDef(tokenId) ? weaponExamWords(save, stage, tokenId) : tokenWords(stage, tokenId);
+  const words = examPool(save, stage, tokenId);
   const count = Math.max(1, Math.min(words.length, Math.trunc(Number(n)) || tokenQuizOf(stage).questions));
   const ms = lessonOf(save, stage).mastery || {};
   const rand = typeof rng === 'function' ? rng : Math.random;
@@ -644,12 +655,11 @@ export function examPick(save, stage, tokenId, n, rng) {
     }
     return a;
   };
-  const wrong = words.filter(function (w) { return ms[w.id] && ms[w.id].w > 0; })
-    .sort(function (a, b) { return (ms[b.id].w - ms[b.id].c) - (ms[a.id].w - ms[a.id].c) || ms[b.id].w - ms[a.id].w; });
-  const fresh = shuffle(words.filter(function (w) { return !ms[w.id]; }));
-  const rest = shuffle(words.filter(function (w) { return ms[w.id] && !(ms[w.id].w > 0); }));
-  return wrong.concat(fresh, rest).slice(0, count);
+  const wrong = shuffle(words.filter(function (w) { return ms[w.id] && ms[w.id].w > 0; })).slice(0, Math.ceil(count / 2));
+  const rest = shuffle(words.filter(function (w) { return wrong.indexOf(w) === -1; }));
+  return shuffle(wrong.concat(rest).slice(0, count));
 }
+export function examPoolIds(save, stage, tokenId) { return examPool(save, stage, tokenId).map(function (w) { return w.id; }); }
 
 // 判定：正确率 ≥ passRate（5 题 × 0.8 → 4/5 通过，给 1 次容错）
 // P7：第 4 参 tokenId 是武器 → 必须全对（passRate 视为 1）；不传 / 课程证 → 原规则不变

@@ -3,7 +3,7 @@
 // payload = 前缀 1 字 + base64url：
 //   'z' + base64url(gzip(JSON))   —— 有 CompressionStream（Chrome 80+ / Safari 16.4+ / node 18+）时用；中期档 6.6KB → 约 2KB
 //   'b' + base64url(UTF-8 JSON)   —— 不支持压缩时回退（链接会长一些）
-// 解码一律：长度上限 → 前缀 → base64url → （gunzip）→ JSON.parse（不 eval）→ hasValidSave 形状检查 → normalizeSave（不信任任何字段）
+// 解码一律：长度上限 → 前缀 → base64url → （gunzip，边解边计数，超 256KB 即停）→ JSON.parse（不 eval）→ hasValidSave 形状检查 → normalizeSave（不信任任何字段）→ 不含 HTML 特殊字符 → subId 在已知关卡里
 // 坏 payload 返回 { ok: false, reason }，不抛。
 import { hasValidSave, normalizeSave } from './core.js';
 
@@ -56,8 +56,40 @@ export async function encodeSaveLink(save, opts) {
   return 'b' + bytesToB64url(raw);
 }
 
+// P41-7 gz 炸弹：边解压边计数，超过 limit 立刻 cancel，返回 null（不把整块解压结果放进内存）
+export const SAVE_JSON_MAX = SAVE_LINK_MAX * 8;   // 解压后 JSON 上限 256KB（大存档 8.4KB 远够）
+async function saveGunzipCapped(bytes, limit) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+  const parts = [];
+  let n = 0;
+  for (;;) {
+    const r = await reader.read();
+    if (r.done) break;
+    n += r.value.length;
+    if (n > limit) { try { await reader.cancel(); } catch (err) { /* 已经关了 */ } return null; }
+    parts.push(r.value);
+  }
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+// P41-7：链接里的存档不可信 —— 任何字符串（值或键）带 HTML 特殊字符 < > " ' ` & 就整条拒绝（id 都是 w001 / L1:m05 / かな 这类，正常存档不会有）。
+//   页面各处拼 HTML 已经 esc()；这里是第二道闸，免得以后有人漏转义
+function saveHasMarkup(v, depth) {
+  if (depth > 12) return true;
+  if (typeof v === 'string') return /[<>"'`&]/.test(v);
+  if (!v || typeof v !== 'object') return false;
+  for (const k of Object.keys(v)) {
+    if (/[<>"'`&]/.test(k) || saveHasMarkup(v[k], depth + 1)) return true;
+  }
+  return false;
+}
+
 // payload → { ok: true, save } | { ok: false, reason }；不抛
-export async function decodeSaveLink(payload) {
+//   opts.knownSubs（P41-7）：已知关卡 id 清单；给了就校验 save.subId ∈ 清单，否则 { ok:false, reason:'unknown-sub' }
+export async function decodeSaveLink(payload, opts) {
   try {
     if (typeof payload !== 'string' || payload.length < 2) return { ok: false, reason: 'empty' };
     if (payload.length > SAVE_LINK_MAX) return { ok: false, reason: 'too-long' };
@@ -67,12 +99,16 @@ export async function decodeSaveLink(payload) {
     if (!bytes) return { ok: false, reason: 'format' };
     if (kind === 'z') {
       if (!canGzip()) return { ok: false, reason: 'no-gzip' };
-      bytes = await savePipe(bytes, new DecompressionStream('gzip'));
-      if (bytes.length > SAVE_LINK_MAX * 8) return { ok: false, reason: 'too-long' };
+      bytes = await saveGunzipCapped(bytes, SAVE_JSON_MAX);
+      if (!bytes) return { ok: false, reason: 'too-long' };
     }
     const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     if (!hasValidSave(text)) return { ok: false, reason: 'not-save' };
-    return { ok: true, save: normalizeSave(JSON.parse(text)) };
+    const save = normalizeSave(JSON.parse(text));
+    if (saveHasMarkup(save, 0)) return { ok: false, reason: 'markup' };
+    const known = opts && Array.isArray(opts.knownSubs) ? opts.knownSubs : null;
+    if (known && known.indexOf(save.subId) === -1) return { ok: false, reason: 'unknown-sub' };
+    return { ok: true, save };
   } catch (err) {
     return { ok: false, reason: 'broken' };
   }

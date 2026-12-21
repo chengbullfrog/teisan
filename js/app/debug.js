@@ -133,8 +133,9 @@ export function installHook() {
         panel: art.panelOpen,
         moving: !!art.anim || art.steps.length > 0,
         held: Array.isArray(art.held) ? art.held.slice() : [],   // P9-3：按住的方向（按下顺序）
-        cols: SUB_COLS,
-        rows: SUB_ROWS,
+        cols: art.view ? art.view.cols : SUB_COLS,   // P41-8：当前视口（按屏幕比例）
+        rows: art.view ? art.view.rows : SUB_ROWS,
+        cam: { x: art.cam ? art.cam.x : 0, y: art.cam ? art.cam.y : 0 },   // P41-8：相机（可带小数 / 小图居中为负）—— E2E 点地图换算用
         // P4-4：当前地图尺寸 / 对象数（cols/rows 是视口 25×14（P25-0，原 20×14），不随地图变）
         mapCols: art.map ? art.map.width : 0,
         mapRows: art.map ? art.map.height : 0,

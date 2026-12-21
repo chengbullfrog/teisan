@@ -43,14 +43,19 @@ export function buildScene(state, now, opts) {
   }
 
   // 浮点相机：以主角插值位置为中心，夹在地图边界内（不取整到格，避免一跳一跳）
+  // P41-8：视口格数 = art.view（按屏幕比例，可带小数格；没有 → 25×14）。地图比视口小的那一维 → 居中（相机为负，两边空出来）
+  const VC = art.view && art.view.cols > 0 ? art.view.cols : SUB_COLS;
+  const VR = art.view && art.view.rows > 0 ? art.view.rows : SUB_ROWS;
+  function camAxis(p, view, size) {
+    if (size < view) return (size - view) / 2;
+    return Math.min(size - view, Math.max(0, p - Math.floor(view / 2)));
+  }
   function camFor(pos) {
-    const maxX = Math.max(0, art.map.width - SUB_COLS);
-    const maxY = Math.max(0, art.map.height - SUB_ROWS);
     return {
-      x: Math.min(maxX, Math.max(0, pos.x - Math.floor(SUB_COLS / 2))),
-      y: Math.min(maxY, Math.max(0, pos.y - Math.floor(SUB_ROWS / 2))),
-      cols: SUB_COLS,
-      rows: SUB_ROWS
+      x: camAxis(pos.x, VC, art.map.width),
+      y: camAxis(pos.y, VR, art.map.height),
+      cols: VC,
+      rows: VR
     };
   }
 
@@ -70,7 +75,7 @@ export function buildScene(state, now, opts) {
     : null;
 
   let hero = null;
-  let cam = { x: 0, y: 0, cols: SUB_COLS, rows: SUB_ROWS };
+  let cam = { x: 0, y: 0, cols: VC, rows: VR };
   if (art.player) {
     const pos = heroPos(now);
     const moving = !!art.anim || (Array.isArray(art.steps) && art.steps.length > 0);
