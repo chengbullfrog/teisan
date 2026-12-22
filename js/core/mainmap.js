@@ -8,7 +8,8 @@
 // ---------- 室内图清单（P41-7：从 app/main.js 挪来，存档链接校验 subId 也用）----------
 // [id, 加载失败时的说明]；P4-4c 学习中心 I1 / P4-6 黑市 S1 / P13-5 医疗屋 H1 / 道具屋 T1 / P25-5 野外 6 小屋
 export const L1_INTERIORS = [['I1', '学习中心的门先不挂'], ['S1', '黑市仍在门口直接开店'], ['H1', '医疗屋仍在门口休息'], ['T1', '道具屋的门先不挂'],
-  ['K1', 'ことばの小屋'], ['K2', 'かずの小屋'], ['K3', 'うごきの小屋'], ['K4', '旅の道具屋の小屋'], ['K5', '温室番の小屋'], ['K6', 'レコード屋の小屋']];
+  ['K1', 'ことばの小屋'], ['K2', 'かずの小屋'], ['K3', 'うごきの小屋'], ['K4', '旅の道具屋の小屋'], ['K5', '温室番の小屋'], ['K6', 'レコード屋の小屋'],
+  ['G1', '守閣']];   // P43-A：守阁室内图（boss1 在里面；甜心挂 L1-to-G1 出口后生效）
 export const L1_MAIN_ID = 'L1';
 // 存档里合法的 subId：level.json 的小关 + 主图 L1 + 室内图（level.json 读不到 → 只认主图 + 室内）
 export function knownSubIds(levelRaw) {
@@ -178,7 +179,7 @@ export function spawnOf(raw, walkRows, savePoints) {
 }
 
 // ---------- 室内图（P4-4c：I1 学习中心进关卡列表） ----------
-// 室内不遇敌（core.isInterior 认 interior:true / id 以 I 开头），没有商店 / Boss；对象层照画（祭司、讲台等）
+// 室内不遇敌（core.isInterior 认 interior:true / id 以 I 开头），没有商店；Boss 只在数据带 bosses 时有（P43-A 守阁 G1）；对象层照画（祭司、讲台等）
 // host = 主图小关：成长 / 战斗配置跟它走（进室内 HP 上限、等级不变 —— 不改玩法数值）
 export function interiorSub(raw, host) {
   const walk = walkRowsOf(raw.map);
@@ -196,7 +197,14 @@ export function interiorSub(raw, host) {
     npcs: mainMapNpcs(raw),             // P4-4e：I1 的 6 个 NPC（大祭司 + 5 人）像主图一样带进 sub，都能对话
     lessonStage: h.lessonStage || null, // 学习中心属于宿主关卡的课程（大祭司讲 L1）
     shops: [],
-    bosses: [],
+    // P43-A 原文：bosses: []（室内写死没 Boss）/ 新文：透传 raw.bosses / 理由：守阁 G1 里放 boss1
+    // P43-2b 原文：raw.bosses 原样透传 / 新文：同 id 的 level.json 条目（经宿主主图带过来）垫底，地图里写了的字段优先
+    //   理由：G1.json 的 boss1 只写了 id/name/at/sprite/family/grammar/skills，缺 rewardCoins / dropKey / requireGrammars / weakText 等 18 项 →
+    //   打赢不给金币、不掉开 boss2 的钥匙；主图的规则本来就是「数值来自 level.json，坐标来自地图」
+    bosses: (Array.isArray(raw.bosses) ? raw.bosses : []).map(function (b) {
+      const base = (Array.isArray(h.bosses) ? h.bosses : []).filter(function (x) { return x && b && x.id === b.id; })[0];
+      return base ? Object.assign({}, base, b, { room: b.room || null }) : b;
+    }),
     savePoints: [],
     huts: [],
     signs: Array.isArray(raw.signs) ? raw.signs : [],

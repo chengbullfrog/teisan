@@ -200,7 +200,7 @@ export function ownedWeapons() {
 export function battlePools(boss) {
   const fam = (art.familiesData || null);
   return {
-    weapon: boss ? null : equippedWeapon(),   // P7：只在拼词战生效（Boss 伤害方案 P7-b 另定）
+    weapon: equippedWeapon(),   // P43-B 改 —— 原文：boss ? null : equippedWeapon()（Boss 不吃武器）；新文：Boss 也拼词，武器效果照样生效；理由：用户「没有武器打不了 Boss」
     wordsById: art.words || new Map(),
     grammarById: grammarById(),
     drawPlan: drawPlanOf(art.save),

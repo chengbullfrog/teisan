@@ -3,7 +3,7 @@
 //   情報屋（role:'info'）：按 phase 指路；三段完成 →「大祭司が 待っている」
 //   先生（role:'teacher', layer:N）：phase === N 才验收；3 题全对 → cleared + 奖励；答错可重试、不扣血
 //   课程进度落档：save.lessons[stage] = { phase, cleared, gate }（markDirty；玩家自己存盘时写入）
-import {
+import { weaponBroken,
   infoLines, lectureOf, lessonOf, lessonStageOf, markDirty, nextLecture, canGate, npcsOf,
   passGate, passTeacher, quizAnswer, quizOf, takeLecture, teacherState, PRIEST_ID,
   lessonPhases, lessonPhase, openPhaseOf, phaseProgress, sectionProgress, nextTeachPos, nextUntaughtInSection,
@@ -414,6 +414,12 @@ function examTalk(npc, stage, ex) {
   if (ex.token.weapon && ex.state === 'early') {
     lessonStory('lesson:early', npc.portrait, [sayLine(name, 'npc.weaponEarly', { name: ex.token.name })]);
     art.lessonLast = { who: 'exam', token: ex.token.id, state: ex.state };
+    return;
+  }
+  // P43-B：打 BOSS 碎掉的那把 —— 考官不再给（不重新装备）
+  if (ex.token.weapon && ex.state === 'done' && weaponBroken(art.save, ex.token.id)) {
+    lessonStory('lesson:done', npc.portrait, [sayLine(name, 'npc.weaponBroken', { name: ex.token.name })]);
+    art.lessonLast = { who: 'exam', token: ex.token.id, state: ex.state, broken: true };
     return;
   }
   if (ex.token.weapon && ex.state === 'done') {

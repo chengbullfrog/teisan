@@ -2498,9 +2498,64 @@
    "en": "This save link is invalid"
   },
   "door.denyMountainBoss": {
-   "ja": "まず 洞窟の ボスを たおさないと 山道へは いけない",
-   "zh": "不先打败洞窟里的 Boss，是不能进山道的",
-   "en": "You can't take the mountain path until you defeat the cave boss first"
+   "ja": "まず 守閣の 番人を たおさないと 山道へは いけない",
+   "zh": "不先打败守阁的番人，是不能进山道的",
+   "en": "You can't take the mountain path until you defeat the keep's guardian"
+  },
+  "door.askG1": {
+   "ja": "守閣へ 入りますか？",
+   "zh": "要进守阁吗？",
+   "en": "Enter the keep?"
+  },
+  "boss.needWeapon": {
+   "ja": "武器が ないと 番人とは たたかえない。考官の 試験で 武器を もらおう",
+   "zh": "没有武器打不了守关者。先去考官那里通过考试拿武器吧",
+   "en": "You can't fight the guardian without a weapon. Pass an examiner's test to get one"
+  },
+  "boss.equipWeapon": {
+   "ja": "武器を 装備していない。バッグの「武器」で 装備しよう",
+   "zh": "还没装备武器。去背包的「武器」页装备吧",
+   "en": "No weapon equipped. Equip one from the Weapons tab in your bag"
+  },
+  "weapon.broken": {
+   "ja": "「{name}」は 砕け散った…",
+   "zh": "「{name}」碎裂了……",
+   "en": "\"{name}\" shattered..."
+  },
+  "npc.weaponBroken": {
+   "ja": "「{name}」は 番人との 戦いで 砕けたか。よく 戦ったな",
+   "zh": "「{name}」在和守关者的战斗中碎了啊。打得好",
+   "en": "So \"{name}\" shattered fighting the guardian. Well fought"
+  },
+  "battle.bossPhase": {
+   "ja": "第 {p} 段階 / {n}",
+   "zh": "第 {p} 阶段 / {n}",
+   "en": "Phase {p} / {n}"
+  },
+  "battle.bossPhaseRage": {
+   "ja": "第 {p} 段階 / {n}　暴走！",
+   "zh": "第 {p} 阶段 / {n}　暴走！",
+   "en": "Phase {p} / {n}  Berserk!"
+  },
+  "battle.bossShield": {
+   "ja": "護盾　{c} / {n}",
+   "zh": "护盾　{c} / {n}",
+   "en": "Shield  {c} / {n}"
+  },
+  "battle.bossShieldAsk": {
+   "ja": "この 漢字の 読みは？（盾が あるうちは 攻撃が 効かない）",
+   "zh": "这个汉字怎么读？（护盾还在时攻击无效）",
+   "en": "How is this read? (Attacks won't land while the shield is up)"
+  },
+  "battle.bossShieldBroken": {
+   "ja": "護盾を 破った！ 今だ、攻撃！",
+   "zh": "护盾破了！趁现在攻击！",
+   "en": "Shield broken! Attack now!"
+  },
+  "battle.bossShieldAgain": {
+   "ja": "第 {p} 段階 —— 護盾が また 張られた！",
+   "zh": "第 {p} 阶段 —— 护盾又展开了！",
+   "en": "Phase {p}: the shield is back up!"
   }
  }
 }

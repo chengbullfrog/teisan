@@ -660,7 +660,8 @@ export function createCardMode(host, poolsInit) {
     battle.wordMode = true;
     battle.battleUsed = {};
     if (battle.kind === 'boss' && !battle.phase) battle.phase = 1;   // 兜底：Boss 战必须从 Phase 1 开始
-    poolProvider = (pools && pools.shieldPool) || null;   // P22a fix
+    const spIn = pools && pools.shieldPool;   // P22a fix；P43-B：app 现在给数组（拼词战用），这里两种都认
+    poolProvider = typeof spIn === 'function' ? spIn : Array.isArray(spIn) ? function () { return spIn; } : null;
     poolsRef = pools || null;
     battle.shield = shieldInit(1);            // P23a：3 轮 × 3 题
     battle.shield.timer = !!(pools && pools.timer);

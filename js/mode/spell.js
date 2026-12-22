@@ -11,7 +11,8 @@
 import {
   spellPool, spellWrongIds, newSpellState, resolveSpellAttack, nextSpellRound, monsterHpForTier, monsterHpForStar, enemyStrike, wordsForStar, battleSubOf, hpDanger,
   stageBgSrc, foePctOf, HERO_FRAME_PCT,
-  shieldInit, kanaPool, SPELL_TUTORIAL_TITLE_KEY, SPELL_TUTORIAL_KEYS, wordPowerText, tMain, tAttr, spellCueOf, spellCueLang
+  shieldInit, kanaPool, SPELL_TUTORIAL_TITLE_KEY, SPELL_TUTORIAL_KEYS, wordPowerText, tMain, tAttr, spellCueOf, spellCueLang,
+  buildShieldQuestion, bossFightInit, bossShieldUp, bossShieldAnswer, bossPhaseCheck, bossStrikeMul, BOSS_PHASES, BOSS_SHIELD_MS
 } from '../core.js';
 import { makeTray as makeTrayCells, trayHtml, memoryTrayHtml, isLongKana } from '../input/eight-tray.js';
 import * as memory from '../rule/memory-flip.js';
@@ -51,6 +52,7 @@ export function createSpellMode(host, poolsInit) {
   let phaseNext = null;
   let peekTimerId = null;    // P4-3b：点一张揭示 0.3 秒
   let tutorialOpen = false;  // P4-3b：首次教学提示（不阻塞，点任意处关闭）
+  let shieldPoolRef = [];    // P43-B：BOSS 破盾题词池（{id,word,reading}，app 给）
 
   let enterT0 = 0;           // P27-3：主角入场动画开始的时刻（0 = 没在演）
   let barPrev = { player: null, monster: null };   // P15-4 ④：上一帧血条百分比（重画时从旧宽度平滑过渡到新宽度）
@@ -126,7 +128,8 @@ export function createSpellMode(host, poolsInit) {
     const typed = sp.input.join('');
     const last = sp.last;
     // 补 2：拼错/超时 → 显示正确读音 + 中文 + 你拼的
-    const mem = sp.phase !== 'attack' && sp.phase !== 'result';
+    const mem = sp.phase !== 'attack' && sp.phase !== 'result' && sp.phase !== 'shield';
+    const shielding = sp.phase === 'shield';   // P43-B：BOSS 破盾回合（下层换成读音选择题）
     const rc = sp.recall;
     const reveal = (last && !mem) ? (last.ok
       ? '<p class="spell-ok">○ 【' + esc(last.word) + '】' + esc(last.reading) + '</p>'   // UX-3：伤害照常计算扣血，只是不显示点数
@@ -151,6 +154,7 @@ export function createSpellMode(host, poolsInit) {
       '<div class="battle-side side-monster">' +
         '<div class="who"><span class="bname" id="enemy-name">' + esc(enemyName()) + '</span></div>' +   // P41-9 ④：怪 HP 数字去掉（血条留着）
         '<div class="bar"><i class="fill monster-fill" id="monster-bar" style="width:' + ePct + '%"></i></div>' +
+        (battle.boss ? bossPhaseHtml() : '') +   // P43-B：阶段条放在 BOSS 名字框血条下面（放下层会把托盘挤出滚动条）
       '</div>' +
       '<div class="battle-side side-player">' +
       '<p class="word-power" id="word-power" lang="ja">' + esc(wordPowerText(save())) + '</p>' +   // P5-2 P2-4
@@ -166,6 +170,7 @@ export function createSpellMode(host, poolsInit) {
       '</div>' +
       '</div>' +
       '<div class="battle-desk" data-layer="desk">' +
+      (shielding ? bossShieldHtml() : (
       // P12-3：题面 = 副行语言的释义（中文 / English），玩家拼的是日文读音；守节小怪走同一套。P15-3：从怪物头顶挪到下层最上面
       '<p class="spell-target is-cue' + (cue.length > 8 ? ' is-long' : '') + '" id="spell-target" lang="' + spellCueLang() + '">' + esc(cue) + '</p>' +
       '<div class="spell-panel" data-phase="' + esc(sp.phase) + '">' +
@@ -187,8 +192,8 @@ export function createSpellMode(host, poolsInit) {
         (mem ? '' :
           '<button type="button" class="btn btn-primary" id="btn-spell"' + tAttr('battle.attack') + (busy || !typed ? ' disabled' : '') + '>' + tMain('battle.attack') + '</button>' +
           '<button type="button" class="btn is-del" id="btn-spell-del"' + tAttr('battle.erase') + (busy || !typed ? ' disabled' : '') + '>' + tMain('battle.erase') + '</button>') +
-        '<button type="button" class="btn" id="btn-flee"' + tAttr('battle.flee') + (busy ? ' disabled' : '') + '>' + tMain('battle.flee') + '</button>' +
-      '</div>' +
+        '<button type="button" class="btn" id="btn-flee"' + tAttr('battle.flee') + (busy || battle.kind === 'boss' ? ' disabled' : '') + '>' + tMain('battle.flee') + '</button>' +
+      '</div>')) +
       '<div class="feedback" id="feedback" aria-live="polite"></div>' +
       '</div>' +
     '</section>';
@@ -202,6 +207,76 @@ export function createSpellMode(host, poolsInit) {
   }
 
   // P15-4 ④：血条平滑 —— 新画出来的血条先摆回上一帧的宽度，强制回流后再设新宽度，CSS transition 才有起点（不再瞬间跳）
+  // ---- P43-B：BOSS 三阶段（阶段条 + 破盾题） ----
+  function bossPhaseHtml() {
+    const b = battle.boss;
+    const rage = b.phase >= BOSS_PHASES;
+    return '<p class="boss-phase' + (rage ? ' is-rage' : '') + '" id="boss-phase"' + tAttr(rage ? 'battle.bossPhaseRage' : 'battle.bossPhase', { p: b.phase, n: BOSS_PHASES }) + '>' +
+      esc(tMain(rage ? 'battle.bossPhaseRage' : 'battle.bossPhase', { p: b.phase, n: BOSS_PHASES })) + '</p>';
+  }
+  function bossShieldHtml() {
+    const sh = battle.boss.shield;
+    const q = sh.question || { word: '', options: [] };
+    const last = battle.spell.shieldLast;
+    const up = battle.spell.phaseUp;
+    const note = up ? '<p class="spell-ng"' + tAttr('battle.bossShieldAgain', { p: up.phase }) + '>' + esc(tMain('battle.bossShieldAgain', { p: up.phase })) + '</p>'
+      : last && !last.ok ? '<p class="spell-ng">× <b lang="ja">' + esc(last.word) + '</b> ＝ <b lang="ja">' + esc(last.answer) + '</b></p>'
+      : last && last.ok ? '<p class="spell-ok">○ <b lang="ja">' + esc(last.word) + '</b> ＝ ' + esc(last.answer) + '</p>' : '';
+    return '<div class="shield-panel spell-shield" id="boss-shield">' +
+      '<p class="shield-head"' + tAttr('battle.bossShield', { c: sh.correct, n: sh.need }) + '>' + esc(tMain('battle.bossShield', { c: sh.correct, n: sh.need })) + '</p>' +
+      '<p class="shield-word" lang="ja">' + esc(q.word) + '</p>' +
+      '<p class="shield-ask"' + tAttr('battle.bossShieldAsk') + '>' + esc(tMain('battle.bossShieldAsk')) + '</p>' +
+      '<div class="spell-timer"><i id="spell-timer-fill" style="width:100%"></i></div>' +
+      '<div class="shield-options">' + (q.options || []).map(function (op, i) {
+        return '<button type="button" class="shield-opt" data-shield="' + i + '"' + (busy ? ' disabled' : '') + '>' +
+          '<span class="opt-idx">' + (i + 1) + '</span><span class="opt-text" lang="ja">' + esc(op) + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="spell-reveal" id="spell-reveal" aria-live="polite">' + note + '</div>' +
+    '</div>';
+  }
+  // 出一道破盾题（没有可出的词 → 盾直接算破，进本体）
+  function startShieldTurn() {
+    const sh = battle.boss.shield;
+    sh.question = buildShieldQuestion(shieldPoolRef, rng);
+    if (!sh.question) { sh.up = false; battle.spell.phase = 'attack'; nextSpellRound(battle, spellPoolRef, rng); startSpellTurn(); return; }
+    battle.spell.phase = 'shield';
+    render();
+    clearSpellTimer();
+    spellDeadline = nowMs() + BOSS_SHIELD_MS;
+    const tick = function () {
+      spellTimerId = null;
+      if (!battle || busy || battle.spell.phase !== 'shield') return;
+      if (nowMs() >= spellDeadline) { shieldPick(-1, true); return; }
+      spellTimerId = armTimer(tick, 100);
+      paintSpellTimer();
+    };
+    spellTimerId = armTimer(tick, 100);
+  }
+  // 答破盾题：对 → 下一题 / 盾破进本体；错 / 超时 → 敌人出手（拼错 / 超时那一档），再出下一题
+  function shieldPick(i, timeout) {
+    if (!battle || busy || battle.done || battle.spell.phase !== 'shield' || !battle.boss.shield.question) return;
+    clearSpellTimer();
+    const q = battle.boss.shield.question;
+    const res = bossShieldAnswer(battle, timeout ? null : q.options[i], { timeout: !!timeout });
+    battle.spell.shieldLast = res;
+    battle.spell.phaseUp = null;
+    cueResult(res);
+    if (res.ok) {
+      if (res.broken) {
+        battle.spell.phase = 'attack';
+        battle.spell.last = null;
+        nextSpellRound(battle, spellPoolRef, rng);
+        startSpellTurn();
+        feedbackKey('good', 'battle.bossShieldBroken');
+      } else startShieldTurn();
+      return;
+    }
+    spellMonsterTurn(res.timeout ? 'timeout' : 'miss', null);
+  }
+  function feedbackKey(kind, k, v) {
+    if (typeof host.feedback === 'function') host.feedback(kind, '<p class="verdict"' + tAttr(k, v) + '>' + esc(tMain(k, v)) + '</p>');
+  }
+
   function smoothBar(sel, key, pct) {
     const prev = barPrev[key];
     barPrev[key] = pct;
@@ -255,7 +330,8 @@ export function createSpellMode(host, poolsInit) {
     if (!el || !battle || !battle.spell) return;
     const left = Math.max(0, spellDeadline - nowMs());
     const running = spellTimerId !== null;
-    const pct = running ? Math.max(0, Math.min(100, left / battle.spell.limitMs * 100)) : 100;
+    const limit = battle.spell.phase === 'shield' ? BOSS_SHIELD_MS : battle.spell.limitMs;   // P43-B：破盾题 10 秒
+    const pct = running ? Math.max(0, Math.min(100, left / limit * 100)) : 100;
     el.style.width = pct + '%';
     // 剩 2 秒变红（样式任务书 验收 2）
     if (el.parentNode && el.parentNode.classList) el.parentNode.classList.toggle('is-warn', running && left <= SPELL_WARN_MS);
@@ -368,6 +444,15 @@ export function createSpellMode(host, poolsInit) {
   }
 
   function nextTurn() {
+    // P43-B：BOSS —— 血量跨过本阶段下限 → 进下一阶段（盾重新展开）；盾在 → 出破盾题；不走小怪发怒·记忆翻面
+    if (battle.boss) {
+      const pc = bossPhaseCheck(battle);
+      if (pc.advanced) { battle.spell.phaseUp = pc; battle.spell.shieldLast = null; cue('enrage'); }
+      if (bossShieldUp(battle)) { startShieldTurn(); return; }
+      nextSpellRound(battle, spellPoolRef, rng);
+      startSpellTurn();
+      return;
+    }
     nextSpellRound(battle, spellPoolRef, rng);
     const tier = memory.isOn(save()) ? memory.rageTier(battle.monsterHp, battle.monsterMaxHp, battle.spell.rageDone) : -1;
     if (tier >= 0) startMemoryTurn(tier);
@@ -406,6 +491,8 @@ export function createSpellMode(host, poolsInit) {
     setTimeout(function () {
       if (!battle || battle.done) return;   // P27-4：排着的敌人回合到点时战斗已结束（怪已死 / 已逃）→ 不再出手（面板还要留 900ms，battle 仍在）
       const strike = enemyStrike(kind, battle.star, save(), rng);
+      const mul = bossStrikeMul(battle);   // P43-B：BOSS 第 3 阶段暴走 ×1.5
+      if (mul !== 1) strike.dmg = Math.max(1, Math.round(strike.dmg * mul));
       // P7：敌人回合先过武器（火枪持续伤 → 铁扇定身 → 护符挡伤害）；持续伤打死 → 直接赢，敌人不出手
       const wt = weaponOnMonsterTurn(battle, strike.dmg, fx);
       if (wt.dead) { busy = false; render(); finishBattle('win'); return; }
@@ -454,6 +541,8 @@ export function createSpellMode(host, poolsInit) {
     if (!t || !t.closest) return;
     const sk = t.closest('[data-sk]');
     if (sk) { spellKey(Number(sk.getAttribute('data-sk'))); return; }
+    const so = t.closest('[data-shield]');   // P43-B：破盾题选项
+    if (so) { shieldPick(Number(so.getAttribute('data-shield')), false); return; }
     if (t.closest('#btn-spell-del')) { spellDelete(); return; }
     if (t.closest('#btn-spell')) { spellSubmit(false); return; }
     if (t.closest('#btn-flee')) { flee(); return; }
@@ -479,13 +568,26 @@ export function createSpellMode(host, poolsInit) {
     battle.spell.recall = null;
     // P15 二节：杂兵 HP = K(星级) × dmg(2)（K = 3/3/4/4/5）；没星级的战斗（旧调用）仍按档位
     //   原文：开局怪血一律按档位 monsterHpForTier（tierK × dmg(2) × SPELL_HITS = 普通 9 次）
+    const givenHp = battle.monsterHp;
     battle.monsterHp = battle.star ? monsterHpForStar(save(), battleSubOf(battle), battle.star) : monsterHpForTier(save(), battleSubOf(battle), battle.tier || 'normal');
+    // P43-B：BOSS 的本体 HP 由 app 按 core.bossHpFor 算好放在 battle.bossHp（8 次拼对）；没给 → 用开战给的 monsterHp
+    if (battle.kind === 'boss') battle.monsterHp = battle.bossHp > 0 ? battle.bossHp : givenHp > 0 ? givenHp : monsterHpForTier(save(), battleSubOf(battle), 'boss');
     battle.monsterMaxHp = battle.monsterHp;
     // P7：装备的武器（pools.weapon = weapons.json 的一条；没装备 = null）。护符在这里就挂上盾并触发 fx
     battle.weapon = weaponBattleState(pools && pools.weapon, battle, fx);
     // P4-7 A10（用户 2026-12-04 定）：战斗内不再弹教学（打断节奏、第一句直接给答案）——
     //   教学移交开场动画的游戏介绍 + 大祭司黑板；菜单「遊び方」仍可重看；save.seenSpellTutorial 字段保留兼容旧档
     tutorialOpen = false;
+    // P43-B：BOSS 三阶段 —— 开场先破盾
+    if (battle.kind === 'boss') {
+      shieldPoolRef = pools && Array.isArray(pools.shieldPool) ? pools.shieldPool : [];
+      bossFightInit(battle);
+      battle.spell.phaseUp = null;
+      battle.spell.shieldLast = null;
+      startShieldTurn();
+      return battle;
+    }
+    battle.boss = null;
     startSpellTurn();
     return battle;
   }

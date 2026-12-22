@@ -17,7 +17,7 @@
 //       forgive { at:'open',  layers:1 } / { at:'block', blocked:<挡掉的伤害> }
 //       dot     { at:'apply', turns:2 } / { at:'tick', damage, left:<还剩几回合> }
 //   mode/spell.js 传进来的 fx = host.fx（battle.js 定义；现在只 console 一次）。新加效果也必须走这里。
-import { SPELL_HITS, tMain, tSub } from '../core.js';
+import { BOSS_KILL_HITS, SPELL_HITS, tMain, tSub } from '../core.js';
 
 export const WEAPON_EFFECTS = ['combo', 'stun', 'forgive', 'dot'];
 export const COMBO_MIN_SYLLS = 3;     // 3 假名以上
@@ -59,7 +59,9 @@ export function weaponsOwnedAll(save, list) {
   const has = function (id) {
     return Object.keys(lessons).some(function (st) { return !!(lessons[st] && lessons[st].tokens && lessons[st].tokens[id] === true); });
   };
-  return (Array.isArray(list) ? list : []).filter(function (w) { return w && w.id && has(w.id); });
+  // P43-B：打赢 BOSS 碎掉的武器（save.weaponsBroken）不再算「拿到过」—— 背包不列、装不回来
+  const broken = save && Array.isArray(save.weaponsBroken) ? save.weaponsBroken : [];
+  return (Array.isArray(list) ? list : []).filter(function (w) { return w && w.id && has(w.id) && broken.indexOf(w.id) === -1; });
 }
 // id = 武器 id → 装备（必须拿到过）；id = null → 卸下（不写 weapon 字段）。不改入参
 export function weaponEquip(save, list, id) {
@@ -73,7 +75,9 @@ export function weaponEquip(save, list, id) {
 
 // ---- 战斗内状态：battle.weapon = weaponBattleState(def, battle, fx)（开战时建一次）----
 export function weaponLayer(battle) {
-  return Math.max(1, Math.round((Number(battle && battle.monsterMaxHp) || 0) / SPELL_HITS * 10) / 10);
+  // P43-B：BOSS 的「1 层」= 本体 HP / 8（一次标准命中）；原来一律 / SPELL_HITS(3) —— 火枪两跳就削掉 BOSS 2/3 血
+  const per = battle && battle.kind === 'boss' ? BOSS_KILL_HITS : SPELL_HITS;
+  return Math.max(1, Math.round((Number(battle && battle.monsterMaxHp) || 0) / per * 10) / 10);
 }
 
 export function weaponBattleState(def, battle, fx) {

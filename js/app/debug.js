@@ -78,6 +78,14 @@ export function installHook() {
       const bt = art.battleUI && art.battleUI.battle;
       if (!bt) return false;
       if (typeof hp === 'number') { bt.monsterHp = hp; bt.monsterMaxHp = bt.monsterMaxHp || hp; }
+      // P43-B：拼词 BOSS（bt.boss）—— phase = 第几阶段（1~3），盾直接算破、进本体拼词（测试跳过破盾题）
+      if (bt.boss && typeof phase === 'number') {
+        bt.boss.phase = Math.max(1, Math.min(3, phase));
+        bt.boss.shield = { correct: 3, need: 3, question: null, up: false };
+        if (bt.spell) bt.spell.phase = 'attack';
+        if (art.battleUI.refresh) art.battleUI.refresh();
+        return true;
+      }
       if (typeof phase === 'number') {
         bt.phase = phase;
         bt.shield = { left: phase === 1 ? SHIELD_LAYERS : 0, correct: phase === 1 ? 0 : 3,
@@ -95,6 +103,14 @@ export function installHook() {
     },
     play: function (idxList) {
       if (!art.battleUI || !art.battleUI.isOpen()) return false;
+      // P43-B：BOSS 也走拼词 —— 拼词模式下 play() = 把当前目标拼对并攻击（idxList 只对点词卡有用）
+      if (art.battleUI.mode === 'spell') {
+        const sp = art.battleUI.spell;
+        if (!sp || !sp.target) return false;
+        sp.target.sylls.forEach(function (k) { art.battleUI.spellType(k); });
+        art.battleUI.spellSubmit();
+        return true;
+      }
       (idxList || []).forEach(function (i) { art.battleUI.choose(i); });
       art.battleUI.attack();
       return true;
@@ -193,6 +209,8 @@ export function installHook() {
         playerHp: b.playerHp,
         playerMaxHp: b.playerMaxHp,
         star: b.star || 0,                    // P15：这场的星级（遇敌按 HP 上限掷）
+        mode: ui.mode || null,                // P43-B：spell / card
+        boss: b.boss ? { phase: b.boss.phase, shieldUp: !!(b.boss.shield && b.boss.shield.up), shieldCorrect: b.boss.shield ? b.boss.shield.correct : 0 } : null,   // P43-B：BOSS 三阶段
         lastStrike: b.lastStrike ? Object.assign({}, b.lastStrike) : null,   // P15：敌人上一下（counter / miss、骰点、防具、实扣）
         word: b.current ? { id: b.current.id, word: b.current.word, reading: b.current.reading } : null,
         questionType: b.question ? b.question.type : null,

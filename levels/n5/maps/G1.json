@@ -1,0 +1,145 @@
+{
+ "id": "G1",
+ "name": "守閣",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 11,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "id": "G1-out",
+   "kind": "door",
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 60,
+    "y": 9,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "lantern",
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 16,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 3,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 16,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "npcs": [],
+ "bosses": [
+  {
+   "id": "boss1",
+   "name": "識別の番人",
+   "at": {
+    "x": 9,
+    "y": 3
+   },
+   "sprite": "boss-a",
+   "family": "f01",
+   "grammar": [
+    "g010",
+    "g003",
+    "g008",
+    "g007",
+    "g009",
+    "g020",
+    "g050",
+    "g079",
+    "g025",
+    "g023",
+    "g024",
+    "g048",
+    "g074",
+    "g019"
+   ],
+   "skills": {
+    "skill1": [
+     "g010",
+     "g003",
+     "g008",
+     "g007"
+    ],
+    "skill2": [
+     "g009",
+     "g020",
+     "g050",
+     "g079",
+     "g025"
+    ],
+    "ultimate": [
+     "g023",
+     "g024",
+     "g048",
+     "g074",
+     "g019"
+    ]
+   }
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [],
+  "monsters": []
+ },
+ "shops": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": []
+}

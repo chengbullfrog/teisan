@@ -1,5 +1,5 @@
 // teisan · app/battle-flow（P4-3）：遇敌 / Boss 门槛 / 开战 / 结算 / 死亡。战斗模式的选择不在这里（mode/index.js），这里只决定「打不打」和「打完怎么记账」。
-import { SHIELD_LAYERS, addKana, deathPenalty, rosterPick, unlockOnKill, applyBattleResult, applyBossResult, applyDeath, bossGateOf, bossWordGate, bossesOf, canChallengeBoss, createBattle, createBossBattle, dropKanaCount, grantKey, heroLevel, hutAt, hutRestable, infirmaryOf, inVillage, isBossTriggered, bossRematchAt, rollBossDrop, rollRainbowDrop, cardArtSrc, cardIsRainbow, isWildTriggered, stampMobTriggered, stampSteleNear, keyGateOf, killDrop, lessonGateOf, lessonStageOf, markDirty, monsterHpForTier, monsterHpForStar, heroHpMax, encounterStar, stampArmorDrop, armorEquip, rosterPickByStar, rosterStarOf, markSeenArt, seenArtOf, pickMonster, shouldEncounter, timerOn } from '../core.js';
+import { addKana, bossHpFor, bossShieldPool, bossStarOf, bossWeaponGate, weaponBreak, isBossDefeated, deathPenalty, rosterPick, unlockOnKill, applyBattleResult, applyBossResult, applyDeath, bossGateOf, bossWordGate, bossesOf, canChallengeBoss, createBattle, createBossBattle, dropKanaCount, grantKey, heroLevel, hutAt, hutRestable, infirmaryOf, inVillage, isBossTriggered, bossRematchAt, rollBossDrop, rollRainbowDrop, cardArtSrc, cardIsRainbow, isWildTriggered, stampMobTriggered, stampSteleNear, keyGateOf, killDrop, lessonGateOf, lessonStageOf, markDirty, monsterHpForTier, monsterHpForStar, heroHpMax, encounterStar, stampArmorDrop, armorEquip, rosterPickByStar, rosterStarOf, markSeenArt, seenArtOf, pickMonster, shouldEncounter, timerOn } from '../core.js';
 import { cycleCheck } from './cycle.js';
 import { rainOpen } from './kana-rain.js';
 import { showRematch } from './boss-again.js';
@@ -8,7 +8,7 @@ import { save as saveSave } from '../save.js';
 import { deathHtml, gateHtml, grammarGateHtml, wordGateHtml } from '../view/panels/battle.js';
 import { NOTE_LONG_MS, maxPlayerHp, renderHearts, showNote, updateHud } from '../view/panels/hud.js';
 import { openBag } from './bag.js';
-import { battlePools, ensureCards, ensureGrammar, ensureTemplates, ensureWords, poolsFor } from './data.js';
+import { battlePools, equippedWeapon, ownedWeapons, ensureCards, ensureGrammar, ensureTemplates, ensureWords, poolsFor } from './data.js';
 import { openTrainer } from './learn.js';
 import { showLessonGate } from './lesson.js';
 import { art, deathRoot } from './state.js';
@@ -124,35 +124,37 @@ export async function startBossBattle(boss) {
   // P22a：Boss HP = 150 + 50×序号；三段式
   const bidx = bossesOf(art.sub).findIndex(function (x) { return x.id === boss.id; }) + 1;
   battle.bossIndex = bidx || 1;
-  battle.monsterHp = monsterHpForTier(art.save, art.sub, 'boss');   // P10-1：Boss 只换 HP 口径（tierK 8），伤害方案不动；bossHpOf 保留导出
+  // P43-B：本体战改拼词（spell 模式）—— 星级（还击 / 拼错 / 超时伤害区间）按第几个 BOSS 定，HP = 8 次拼对 × 等级系数，玩家 HP 同野怪口径
+  //   原文：battle.monsterHp = monsterHpForTier(art.save, art.sub, 'boss')（tierK 8 × dmg(2) × tierHitMul 3 ≈ 216，点词卡一张 15 → 要打 15 张；
+  //   敌人每回合 monsterTurn 11+ 固定打，Lv1 HP 30 三回合就死）
+  tierBattle(battle, 'boss');
+  battle.star = bossStarOf(battle.bossIndex);
+  battle.bossHp = bossHpFor(art.save, art.sub);
+  battle.monsterHp = battle.bossHp;
   battle.monsterMaxHp = battle.monsterHp;
   battle.phase = 1;
-  battle.shield = { left: SHIELD_LAYERS, question: null, timer: timerOn(art.save) };
-  // 破盾词池（Boss 语法族相关 → 全库）
-  const famIds = battlePools(boss).familyIds || [];
-  const allWords = art.words ? Array.from(art.words.values()) : [];
-  const relWords = famIds.length
-    ? allWords.filter(function (w) { return (w.tier || 1) <= 2; })
-    : [];
-  const shieldPool = (relWords.length >= 6 ? relWords : allWords).map(function (w) {
-    return { id: w.id, word: w.word, reading: w.reading };
-  });
+  // 破盾词池 —— P43-B 改：原文 = 本库 tier ≤ 2 的全部词（没学过的也考；纯假名词题面就是答案）
+  //   新文 = 学过的、带汉字的词（不够 4 个补本库带汉字的 tier ≤ 2 词）；理由：P43 实测「なぜ この漢字の読みは？」答案就在题面上
+  const bp = battlePools(boss);
+  const famIds = bp.familyIds || [];
+  const learnedIds = ((art.save.learned && Array.isArray(art.save.learned.words)) ? art.save.learned.words : []).concat(Array.isArray(art.save.words) ? art.save.words : []);
+  const shieldPool = bossShieldPool(art.words, learnedIds);
   await ensureTemplates();
   const allWordCards = (Array.isArray(art.save.words) ? art.save.words : []).map(function (id) {
     const w = art.words ? art.words.get(id) : null;
     if (!w) return null;
     return { id: w.id, word: w.word, reading: w.reading, pos: Array.isArray(w.pos) ? w.pos.slice() : [] };
   }).filter(Boolean);
-  art.battleUI.open(battle, {
+  // P43-B：拼词战要的词池 / 武器（battlePools：wordsById / weapon …）+ 破盾题词池；templates 等是回退点词卡时用的
+  art.battleUI.open(battle, Object.assign(bp, {
     templates: art.templates,
     wordCardsAll: function () { return allWordCards; },
     timer: timerOn(art.save),
-    shieldPool: function () { return shieldPool; },
-    wordCards: battlePools(null).wordCards,
+    shieldPool: shieldPool,
     semantics: art.semantics || null,
     kanaIndex: art.kanaIndex || null,
     familyIds: famIds
-  });
+  }));
   void pools;
 }
 
@@ -193,6 +195,9 @@ export async function maybeBattle() {
     if (!stage && !gate.ok) { showGate(boss, gate.missing); return; }   // 旧的小怪数门槛（只剩无课程的图）
     const wg = bossWordGate(art.save, stage || (art.sub && art.sub.id));   // P4-7 A3：门槛逐关 6/8/…/18
     if (!wg.ok) { showWordGate(boss, wg); return; }            // P4-3（A-02 方案 A）：词卡不够不让进 Boss 战
+    // P43-B：没装备武器 → 不开战（用户「没有武器打不了 Boss」）；有但没装 → 提示去背包装备
+    const wpg = bossWeaponGate(art.save, boss, ownedWeapons(), equippedWeapon(), (art.weapons || []).length);
+    if (!wpg.ok) { showNote(wpg.reason === 'unequipped' ? 'boss.equipWeapon' : 'boss.needWeapon', null, NOTE_LONG_MS); return; }
     await startBossBattle(boss);
     return;
   }
@@ -286,7 +291,10 @@ export function onBattleFinish(finished) {
     showNote('battle.fled', { cost: _cost });
   }
   if (finished.kind === 'boss' && finished.result === 'win') {
+    // P43-B：第一次打赢 → 装备的武器碎裂（二周目重打不碎）
+    const firstWin = !isBossDefeated(art.save, finished.bossId);
     art.save = applyBossResult(finished, art.save);
+    if (firstWin && art.save.weapon) { art.lastBroken = equippedWeapon(); art.save = weaponBreak(art.save, art.save.weapon); }
     // P16a：胜利掉钥匙
     const bossObj = bossesOf(art.sub).filter(function (x) { return x.id === finished.bossId; })[0];
     const kg = grantKey(art.save, bossObj || { dropKey: finished.dropKey });
@@ -306,15 +314,18 @@ export function onBattleFinish(finished) {
   if (finished.kind === 'boss' && finished.result === 'win') {
     persist();                        // 唯一的例外：Boss 胜利自动存档
     const unlockedKey = art.save && art.save.justUnlocked;
+    // P43-B：武器碎裂那一行跟在每条胜利提示后面（后一条会盖掉前一条，所以每条都带上）
+    const brk = art.lastBroken ? [{ k: 'weapon.broken', v: { name: art.lastBroken.name } }] : [];
+    art.lastBroken = null;
     if (unlockedKey === 'sentence') {
-      showNote(['boss.unlockSentence', 'boss.autosaved']);
+      showNote(['boss.unlockSentence'].concat(brk, ['boss.autosaved']));
       art.save = Object.assign({}, art.save, { justUnlocked: null });
     } else {
-      showNote(art.lastKey ? [{ k: 'boss.gotKey', v: { name: art.lastKey.name } }, 'boss.autosaved'] : 'boss.autosaved');
+      showNote(art.lastKey ? [{ k: 'boss.gotKey', v: { name: art.lastKey.name } }].concat(brk, ['boss.autosaved']) : (brk.length ? brk.concat(['boss.autosaved']) : 'boss.autosaved'), null, brk.length ? NOTE_LONG_MS : undefined);
     }
     art.lastKey = null;
     if (art.lastRainbow) {
-      showNote([{ k: art.lastRainbow.dup ? 'card.rainbowAgain' : 'card.rainbowGot', v: { name: art.lastRainbow.card.name } }, 'boss.autosaved']);
+      showNote([{ k: art.lastRainbow.dup ? 'card.rainbowAgain' : 'card.rainbowGot', v: { name: art.lastRainbow.card.name } }].concat(brk, ['boss.autosaved']), null, brk.length ? NOTE_LONG_MS : undefined);
       if (!art.lastRainbow.dup) showCardGet(art.lastRainbow.card);   // P14-2：得卡动画（重复掉的不播）
       art.lastRainbow = null;
     }

@@ -70,7 +70,7 @@ function commitStep() {
   touch();
   checkRoom();
   if (checkExit()) return;     // 踩到出口：切图后不再触发战斗
-  if (!isInterior(art.sub)) maybeBattle();   // 室内图不遇敌
+  if (!isInterior(art.sub) || bossesOf(art.sub).length) maybeBattle();   // 室内图不遇敌（P43-A：守阁 G1 有 Boss → 照样查 Boss；室内遇敌概率 0，不会出野怪）
   else hutNoteCheck();   // P13-5：室内（医疗屋 H1 医者跟前）照样提示休息
   // 石碑放最后：同一步里的「村の中は 安全だ」等提示不会盖掉石碑文本；刚开战就不弹
   if (!(art.battleUI && art.battleUI.isOpen())) checkSign();

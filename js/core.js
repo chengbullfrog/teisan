@@ -19,6 +19,7 @@ export * from './core/fog-gate.js';  // 12-14 裁决：出村黑雾真挡路（�
 export * from './core/cycle.js';     // P13-4：周目（通关清档、留卡片图鉴、自选起点）
 export * from './core/shelf.js';     // P14-4：黑市货架（每次 12 张、刷新第一次免费）
 export * from './core/rainbow-drop.js';   // P13-3：炫彩卡掉落（BOSS / 特定敌人，可反复刷）
+export * from './core/boss-fight.js';   // P43-B：BOSS 战重做（武器门槛 / 碎裂 / 三阶段破盾）
 export * from './core/combat.js';    // P15：星级 K / 随机伤害 / 遇敌出星 / 防具 / 高星长词
 
 export const TILE_SIZE = 48;
@@ -3706,7 +3707,9 @@ export function normalizeSave(raw0) {
     // P4-6：小怪卡收集 —— 有进度才写 cards（旧档 / 新档形状不变；读的时候一律经 cardSaveOf 补默认 { owned: [], seen: [] }）
     ...(cardSaveHas(raw.cards) ? { cards: normalizeCardSave(raw.cards) } : {}),
     ...(normalizeLessons(raw.lessons) ? { lessons: normalizeLessons(raw.lessons) } : {}),
-    ...(typeof raw.weapon === 'string' && raw.weapon ? { weapon: raw.weapon } : {}),   // P7：当前装备的武器 id（没有就不写字段；有没有拿到看 lessons.tokens）   // P4-4e：三段课程进度（没有就不写字段）
+    ...(typeof raw.weapon === 'string' && raw.weapon ? { weapon: raw.weapon } : {}),
+    ...(Array.isArray(raw.weaponsBroken) && raw.weaponsBroken.some(function (t) { return typeof t === 'string' && t; })
+      ? { weaponsBroken: Array.from(new Set(raw.weaponsBroken.filter(function (t) { return typeof t === 'string' && t; }))) } : {}),   // P43-B：碎掉的武器 id（没有就不写字段）   // P7：当前装备的武器 id（没有就不写字段；有没有拿到看 lessons.tokens）   // P4-4e：三段课程进度（没有就不写字段）
     playedScenes: Array.isArray(raw.playedScenes)
       ? Array.from(new Set(raw.playedScenes.filter(function (t) { return typeof t === 'string' && t; })))
       : []

@@ -1065,6 +1065,12 @@
     .shield-opt:hover { border-color: #45e8ff; }
     .shield-opt.is-hit { animation: shieldFlash .3s ease; }
     @keyframes shieldFlash { from { border-color: #45e8ff; box-shadow: 0 0 0 3px rgba(69,232,255,.5); } to { border-color: #3a4a6b; } }
+    /* P43-B：BOSS 拼词战 —— 阶段条 + 下层破盾题（沿用上面的 shield-* 样式） */
+    .boss-phase { margin: 3px 0 0; white-space: nowrap; font-size: 12px; font-weight: 700; color: #45e8ff; letter-spacing: .05em; }
+    .boss-phase.is-rage { color: #ff5b62; }
+    .spell-shield { margin: 0; }
+    .spell-shield .shield-word { font-size: 40px; }
+    .spell-shield .shield-opt[disabled] { opacity: .5; cursor: default; }
 
     /* P23a：阶段横幅 */
     .phase-banner { position: absolute; left: 0; right: 0; top: 42%; text-align: center; pointer-events: none;
