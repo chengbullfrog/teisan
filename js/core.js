@@ -3,7 +3,7 @@
 import { lessonPhases, lessonStageOf, normalizeLessons, taughtWordIds } from './core/lessons.js';
 import { cardSaveHas, normalizeCardSave, seenArtOf } from './core/cards.js';
 import { itemBagOf } from './core/items.js';
-import { exitStampsOk, fogBlocked } from './core/fog-gate.js';
+import { exitBossOk, exitStampsOk, fogBlocked } from './core/fog-gate.js';
 import { normalizeClues } from './core/clues.js';
 import { cycleSaveHas, normalizeCycle } from './core/cycle.js';
 import { normalizeShelf, shelfHas } from './core/shelf.js';
@@ -3787,6 +3787,7 @@ export function canPassExit(exit, save, sub) {
   if (!req) return true;
   const st = save || {};
   if (sub && !exitStampsOk(exit, st, sub)) return false;
+  if (!exitBossOk(exit, st)) return false;            // P42-2：require.boss（'boss1' 或数组）→ 都打赢过才放行
   if (req.key) {
     const keys = Array.isArray(st.keys) ? st.keys : [];
     if (keys.indexOf(req.key) === -1) return false;

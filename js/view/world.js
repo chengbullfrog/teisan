@@ -688,6 +688,10 @@ function drawRestoreOn(o, now) {
     fillA('#ffd860', lv * 0.12 * fl, Math.round(sx - size * 0.36), Math.round(sy - size * 0.14), Math.round(size * 0.72), Math.round(size * 0.28));
   }
 }
+// P42-1：黑雾浓度 —— 全图底雾 / 出口最浓 / 出口影响半径（格）。用户看效果再调
+const FOG_BASE = 0.5;
+const FOG_PEAK = 0.95;
+const FOG_NEAR = 14;
 function drawRestoreAir(now) {
   if (!ctx || !SC || !Array.isArray(SC.restore) || !SC.restore.length) return;
   const cell = TILE_SIZE * gfx.scale;
@@ -717,17 +721,26 @@ function drawRestoreAir(now) {
   }
   const fog = restoreOf('fog_clear');
   if (fog && fog.level < 1) {
-    // 出村黑雾：强度 100% → 0%（level 0 → 1）；半格一块、带缓慢起伏；靠出口越浓、上下与村子那侧渐淡（不留硬边）
+    // 出村黑雾：强度 100% → 0%（level 0 → 1）；半格一块、带缓慢起伏
+    // P42-1 改（用户 12-21「黑雾一直只在洞口，村子里没有」）：
+    //   原：rect = 出口往回 12×9 一片，浓度 0.95 × hx（越靠出口越浓）× vy（上下渐淡）× wave → 村子一格雾都没有
+    //   新：rect = 整张图（core/village-restore）；浓度 = 底雾 FOG_BASE（村子 / 野外都有，人和房子还看得清）
+    //       + 靠近出口 at（FOG_NEAR 格内）平滑加到 FOG_PEAK（洞口照旧最浓）× wave；循环先裁到视口，每帧 ≈ 视口格数 × 4 块（35×15 → ~2100 块）
     const half = cell / 2;
+    const ax = fog.at.x + 0.5, ay = fog.at.y + 0.5;
+    const k = 1 - fog.level;
+    const vp = (SC && SC.cam) || { x: 0, y: 0, cols: SUB_COLS, rows: SUB_ROWS };
     for (const q of fog.rects) {
-      const cy = q.y + q.h / 2;
-      for (let yy = q.y * 2; yy < (q.y + q.h) * 2; yy += 1) {
-        for (let xx = q.x * 2; xx < (q.x + q.w) * 2; xx += 1) {
-          if (!visibleCell(Math.floor(xx / 2), Math.floor(yy / 2))) continue;
-          const hx = (xx / 2 - q.x + 0.5) / q.w;                    // 0..1，越靠出口越浓
-          const vy = 1 - Math.pow(Math.abs(yy / 2 + 0.25 - cy) / (q.h / 2), 2);   // 中线最浓，上下边 → 0
+      // 整图 192×144 块 → 循环范围先裁到视口（同 visibleCell 的边界），不逐块判
+      const y0 = Math.max(q.y, Math.floor(vp.y) - 1), y1 = Math.min(q.y + q.h, Math.ceil(vp.y + vp.rows) + 1);
+      const x0 = Math.max(q.x, Math.floor(vp.x) - 1), x1 = Math.min(q.x + q.w, Math.ceil(vp.x + vp.cols) + 1);
+      for (let yy = y0 * 2; yy < y1 * 2; yy += 1) {
+        for (let xx = x0 * 2; xx < x1 * 2; xx += 1) {
+          const d = Math.hypot(xx / 2 + 0.25 - ax, yy / 2 + 0.25 - ay);
+          const near = Math.max(0, 1 - d / FOG_NEAR);
+          const dens = FOG_BASE + (FOG_PEAK - FOG_BASE) * near * near * (3 - 2 * near);   // smoothstep：出口一带平滑变浓
           const wave = 0.8 + 0.2 * Math.sin(now / 600 + xx * 0.45 + yy * 0.65);
-          fillA('#140c1f', (1 - fog.level) * 0.95 * hx * Math.max(0, vy) * wave, xx * half, yy * half, half, half);
+          fillA('#140c1f', k * dens * wave, xx * half, yy * half, half, half);
         }
       }
     }

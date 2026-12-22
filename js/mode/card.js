@@ -119,15 +119,14 @@ export function createCardMode(host, poolsInit) {
       '<div class="battle-top">' +
         '<div class="battle-side side-player">' +
           '<canvas id="portrait" class="portrait" width="144" height="144" aria-label="主角立绘"></canvas>' +
-          '<div class="who"><span class="bname">你</span><span class="bhp-num" id="player-hp">' + battle.playerHp + '</span>' +
+          '<div class="who"><span class="bname">你</span>' +   // P41 裁决 4（TODO 47.2）：Boss 战玩家 HP 数字也去掉（血条留着，同拼词战 P41-9 ⑤）
             '<span class="bcoins">防 ' + st.defense.toFixed(1) + '</span></div>' +
           '<div class="bar"><i class="fill player-fill" id="player-bar" style="width:' + hpPct + '%"></i></div>' +
         '</div>' +
         '<div class="battle-side side-monster">' +
           '<canvas id="enemy" class="enemy' + (boss ? ' boss-enemy' : '') + '" width="' + (boss ? 144 : 64) +
             '" height="' + (boss ? 144 : 64) + '" aria-label="敌人立绘"></canvas>' +
-          '<div class="who"><span class="bname" id="enemy-name">' + esc(enemyName()) + '</span>' +
-            '<span class="bhp-num" id="monster-hp">' + battle.monsterHp + '</span></div>' +
+          '<div class="who"><span class="bname" id="enemy-name">' + esc(enemyName()) + '</span></div>' +   // P41 裁决 4：Boss 血量数字去掉（血条留着）
           '<div class="bar"><i class="fill monster-fill" id="monster-bar" style="width:' + ePct + '%"></i></div>' +
         '</div>' +
       '</div>' +

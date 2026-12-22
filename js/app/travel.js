@@ -1,5 +1,5 @@
 // teisan · app/travel（P4-3）：切图：出口提示 → 确认 → 换场景。
-import { canPassExit, exitAt, fogBlocked, fogState, isInterior, subById } from '../core.js';
+import { canPassExit, exitAt, exitBossOk, fogBlocked, fogGateOf, fogState, fogWhy, isInterior, subById } from '../core.js';
 import { NOTE_LONG_MS, showNote, updateHud } from '../view/panels/hud.js';
 import { art } from './state.js';
 import { persist } from './store.js';
@@ -52,7 +52,8 @@ export function showExitPrompt(e) {
   const nk = pass ? 'exit.needKeyHave' : 'exit.needKeyNone';
   if (req.key) needLine += '<p class="card-line"' + zhAttr(nk, { key: req.key }) + '>' + tx(nk, { key: req.key }) + '</p>';
   const fs = req.stamps ? fogState(art.sub, art.save) : null;   // 12-14：出村要掌握 n 个词
-  if (fs && !fs.open) needLine += '<p class="card-line"' + zhAttr('fog.need', fs) + '>' + tx('fog.need', fs) + '</p>';
+  if (fs && fs.have < fs.need) needLine += '<p class="card-line"' + zhAttr('fog.need', fs) + '>' + tx('fog.need', fs) + '</p>';
+  else if (!exitBossOk(e, art.save)) needLine += '<p class="card-line"' + zhAttr(bossDenyOf(e)) + '>' + tx(bossDenyOf(e)) + '</p>';   // P42-2：词够了、Boss 没打
   // P10-4：问句 = 数据里的 promptText（日文原句，文案表有就配中文副行）；没有就用 exit.ask
   const ask = e.promptText ? e.promptText : { k: 'exit.ask', v: { place: placeName } };
   const goKey = isInterior(art.sub) ? 'exit.goOut' : 'exit.go';   // P11-6：室内往外走 → 「出る」（原来一律「入る」）
@@ -84,7 +85,8 @@ export function confirmExit() {
   if (!canPassExit(e, art.save, art.sub)) {
     closeAll();
     const fs = e.require && e.require.stamps ? fogState(art.sub, art.save) : null;
-    const msg = fs && !fs.open ? { k: 'fog.need', v: { have: fs.have, need: fs.need } } : (e.denyText || 'travel.blocked');
+    const msg = fs && fs.have < fs.need ? { k: 'fog.need', v: { have: fs.have, need: fs.need } }
+      : !exitBossOk(e, art.save) ? bossDenyOf(e) : (e.denyText || 'travel.blocked');   // P42-2：词够了、Boss 没打 → 「まず 洞窟の ボスを…」
     setTimeout(function () { showNote(msg, null, NOTE_LONG_MS); }, 0);
     return;
   }
@@ -102,7 +104,12 @@ export function fogBump(x, y) {
   if (now - fogNoteAt >= 1500) {
     fogNoteAt = now;
     const fs = fogState(art.sub, art.save);
-    showNote({ k: 'fog.need', v: { have: fs.have, need: fs.need } }, null, NOTE_LONG_MS);
+    // P42-2：词够了、Boss 没打 → 说 Boss（雾门那个出口的 denyText）；词不够 → 照旧「まだ ことばが たりない」
+    const boss = fogWhy(art.sub, art.save) === 'boss';
+    showNote(boss ? bossDenyOf(fogGateOf(art.sub).exit) : { k: 'fog.need', v: { have: fs.have, need: fs.need } }, null, NOTE_LONG_MS);
   }
   return true;
 }
+
+// P42-2：Boss 没打时的拒绝句 —— 出口数据的 denyText 优先（甜心 b7ec8ee），没有就用 door.denyMountainBoss
+function bossDenyOf(e) { return (e && e.denyText) || 'door.denyMountainBoss'; }

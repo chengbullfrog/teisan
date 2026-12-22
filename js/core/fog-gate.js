@@ -5,7 +5,9 @@
 //   · 墙的范围 = 黑雾画得最浓的那几列（view/world.js：越靠出口越浓），看到哪里浓、哪里就过不去
 //   · 不卡死：人已经站在墙里（老存档 / 数据改了），墙对他不生效 —— 往哪走都行，走出去之后墙才恢复
 //   · 村子里其余地方一格不挡；够数（≥ stamp）的那一刻墙就没了（黑雾同时开始散）
-import { lessonStageOf, masteredWordCount } from '../core.js';
+//   · P42-2（用户 12-21「没打 BOSS 就可以进山了，一定要改」）：出口 require.boss（'boss1' 或数组）→ 词够 **且** Boss 都打赢过才开；
+//     词够了 Boss 没打 → 墙照挡、雾照在（不出现「雾散了却过不去」），提示换成出口的 denyText（「まず 洞窟の ボスを…」）
+import { isBossDefeated, lessonStageOf, masteredWordCount } from '../core.js';
 
 export const FOG_WALL_DEPTH = 3;   // 出口往回 3 列（含出口那列）
 export const FOG_WALL_HALF = 4;    // 上下各 4 格（与 village-restore 的雾区同高）
@@ -36,7 +38,7 @@ export function fogState(sub, save) {
   const g = fogGateOf(sub);
   if (!g) return null;
   const have = masteredWordCount(save || {}, lessonStageOf(sub));
-  return { have: have, need: g.need, open: have >= g.need, rect: g.rect };
+  return { have: have, need: g.need, open: have >= g.need && exitBossOk(g.exit, save), rect: g.rect };
 }
 
 // (x, y) 这一格现在被黑雾挡住吗？pos = 主角现在站的格（站在墙里 → 不挡，保证走得出来）
@@ -44,7 +46,25 @@ export function fogBlocked(sub, save, x, y, pos) {
   const g = fogGateOf(sub);
   if (!g || !fgIn(g.rect, x, y)) return false;
   if (pos && fgIn(g.rect, pos.x, pos.y)) return false;
-  return masteredWordCount(save || {}, lessonStageOf(sub)) < g.need;
+  return masteredWordCount(save || {}, lessonStageOf(sub)) < g.need || !exitBossOk(g.exit, save);
+}
+
+// P42-2：出口要打赢的 Boss 列表（require.boss：字符串或数组；没有 → []）
+export function exitBossesOf(exit) {
+  const b = exit && exit.require ? exit.require.boss : null;
+  const list = Array.isArray(b) ? b : (b ? [b] : []);
+  return list.filter(function (id) { return typeof id === 'string' && id; });
+}
+// 出口的 Boss 条件（canPassExit / 黑雾门共用）：列表里的 Boss 全打赢过 → true；没写 → 不拦
+export function exitBossOk(exit, save) {
+  return exitBossesOf(exit).every(function (id) { return isBossDefeated(save || {}, id); });
+}
+// 黑雾为什么还在：'words'（词不够，优先说）/ 'boss'（词够了、Boss 没打）/ null（开了或没有雾门）
+export function fogWhy(sub, save) {
+  const g = fogGateOf(sub);
+  if (!g) return null;
+  if (masteredWordCount(save || {}, lessonStageOf(sub)) < g.need) return 'words';
+  return exitBossOk(g.exit, save) ? null : 'boss';
 }
 
 // 出口的「掌握 n 个词」条件（canPassExit 用）：没有 require.stamps → 不拦

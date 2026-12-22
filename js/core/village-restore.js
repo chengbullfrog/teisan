@@ -3,7 +3,8 @@
 //   stamp = 掌握词数（与情報页「出村」、出口 require.stamps 同一口径：masteredWordCount(save, 本图课程)）
 // 输入 (sub, save) → 输出每一条「是否生效 + 强度 0~1」+ 效果作用的格子矩形；view/world.js 只按这份画。
 // 阶段切换 0.8 秒过渡：强度每帧朝目标（生效 1 / 未生效 0）走 dt / 800；进游戏时已经生效的直接是 1（不重播）。
-import { lessonStageOf, masteredWordCount } from '../core.js';
+import { lessonStageOf, mapLike, masteredWordCount } from '../core.js';
+import { exitBossOk, fogGateOf } from './fog-gate.js';
 
 export const VR_FADE_MS = 800;
 export const VR_NEAR = 8;              // 「附近的同类对象」半径（格）：村口两盏灯笼 / 两块稻田 / 两棵樱花一起变
@@ -54,8 +55,19 @@ export function villageRestoreTargets(sub, entry) {
     const npc = objs.filter(function (o) { return o && String(o.type).indexOf('npc_') === 0 && vrRectDist({ x: o.x, y: o.y, w: o.w || 1, h: o.h || 1 }, at) === 0; })[0];
     return [npc ? { x: npc.x, y: npc.y, w: npc.w || 1, h: npc.h || 1 } : { x: at.x, y: at.y, w: 1, h: 1 }];
   }
-  // fog_clear：出口往回 11 格、上下各 4 格的一片（出口在图的右边缘；view 画时上下 / 村子那侧渐淡）
+  // fog_clear —— P42-1 改（用户 12-21「黑雾一直只在洞口，村子里没有」）：
+  //   原：出口往回 11 格、上下各 4 格的一片 { x: at.x - 11, y: at.y - 4, w: 12, h: 9 }（只盖洞口，村子一格雾都没有）
+  //   新：整张图（村子 + 野外 + 出口）；浓淡交给 view —— 全图一层底雾，靠近出口 at 越浓（挡路墙 fog-gate 的范围不变）
+  //   没有地图（坏数据 / 夹具）→ 退回原来那一片
+  const m = sub && sub.map ? mapLike(sub.map) : null;   // 装配后是 parseMap 的 {width,height,rows}；原始数据是行数组 —— 都认
+  if (m && m.width > 0 && m.height > 0) return [{ x: 0, y: 0, w: m.width, h: m.height }];
   return [{ x: at.x - 11, y: at.y - 4, w: 12, h: 9 }];
+}
+
+// P42-2：黑雾散的条件 = 印够 **且** 雾门出口要打的 Boss 都打赢过（同 fog-gate 的墙；不出现「雾散了却过不去」）
+function vrFogBossOk(sub, save) {
+  const g = fogGateOf(sub);
+  return !g || exitBossOk(g.exit, save);
 }
 
 // 每帧推进：memo 由调用方保存（{ sub, last, level:{} }）；返回全部条目 + on / level / rects
@@ -68,8 +80,9 @@ export function villageRestoreTick(memo, sub, save, now) {
   const dt = m.last == null ? null : Math.max(0, Math.min(250, t - m.last));
   m.last = t;
   const n = villageStamps(save, sub);
+  const bossOk = vrFogBossOk(sub, save);
   return villageRestoreOf(sub).map(function (e) {
-    const target = n >= e.stamp ? 1 : 0;
+    const target = n >= e.stamp && (e.kind !== 'fog_clear' || bossOk) ? 1 : 0;
     let cur = m.level[e.id];
     if (cur === undefined || dt === null) cur = target;            // 第一次看到：直接是目标值（读档进来不重播过渡）
     else if (cur < target) cur = Math.min(target, cur + dt / VR_FADE_MS);
