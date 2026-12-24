@@ -74,6 +74,13 @@ export const SFX = {
     sweep(out, 'sawtooth', 420, 60, t, 0.5, 0.14, { sweepDur: 0.45, lowpass: 1600 });
     noise(out, t + 0.04, 0.4, 0.3, 1800); noise(out, t + 0.1, 0.3, 0.18, 5200);
     bell(out, F('E6'), t + 0.36, 0.08);
+  } },
+  // P44 §8/§9：Boss 开场（0.9s）：太鼓两记 + 低频轰鸣 + 铃
+  'boss-intro': { name: 'BOSS开场', len: 0.9, play: function (out, t) {
+    sweep(out, 'sine', 90, 42, t, 0.85, 0.42, { sweepDur: 0.8, wet: true });
+    noise(out, t, 0.45, 0.22, 240);
+    taiko(out, t, 0.36); taiko(out, t + 0.42, 0.4);
+    bell(out, F('A5'), t + 0.46, 0.12); bell(out, F('E6'), t + 0.5, 0.07);
   } }
 };
 export const SFX_IDS = Object.freeze(Object.keys(SFX));
@@ -83,7 +90,7 @@ export const DEFAULT_SFX_MAP = Object.freeze({
   shipLand: 'ship-land', typewriter: 'text-blip', spellOk: 'spell-ok', spellNg: 'spell-ng',
   timeout: 'timeout', shieldBreak: 'shield-break', enrage: 'enrage', victory: 'victory', defeat: 'defeat',
   menuOpen: 'menu-open', menuClose: 'menu-close', save: 'save', entry: 'entry', step: 'step',
-  hit: 'hit', hurt: 'hurt', kill: 'kill'
+  hit: 'hit', hurt: 'hurt', kill: 'kill', bossIntro: 'boss-intro'
 });
 let sfxMap = Object.assign({}, DEFAULT_SFX_MAP);
 export function setSfxMap(m) { sfxMap = Object.assign({}, DEFAULT_SFX_MAP, m || {}); }

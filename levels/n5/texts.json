@@ -2556,6 +2556,31 @@
    "ja": "第 {p} 段階 —— 護盾が また 張られた！",
    "zh": "第 {p} 阶段 —— 护盾又展开了！",
    "en": "Phase {p}: the shield is back up!"
+  },
+  "boss1.intro.1": {
+   "ja": "……ここが 守閣の いちばん 奥か。",
+   "zh": "……这里就是守阁的最深处吗。",
+   "en": "...So this is the deepest part of the keep."
+  },
+  "boss1.intro.2": {
+   "ja": "ことばの 気配が する。　だれか、いる。",
+   "zh": "有语言的气息。……有人在这儿。",
+   "en": "I sense words here. Someone is present."
+  },
+  "boss1.intro.3": {
+   "ja": "……よく 来たな、ことばを なくした 騎士よ。",
+   "zh": "……你终于来了，失去语言的骑士啊。",
+   "en": "...So you have come, knight who lost his words."
+  },
+  "boss1.intro.4": {
+   "ja": "わたしは 識別の 番人。　この 先へ 行くには、ことばの 力で わたしを 見極めてみせよ。",
+   "zh": "我是「識別の番人」。想往前走，就用语言的力量看穿我试试。",
+   "en": "I am the Guardian of Identification. To pass, prove your power of words and see through me."
+  },
+  "boss1.intro.5": {
+   "ja": "……いいだろう。行くぞ！",
+   "zh": "……好啊。上了！",
+   "en": "...Very well. Here I come!"
   }
  }
 }

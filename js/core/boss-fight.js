@@ -108,3 +108,18 @@ export function weaponBreak(save, id) {
 export function weaponBroken(save, id) {
   return !!(save && Array.isArray(save.weaponsBroken) && save.weaponsBroken.indexOf(id) !== -1);
 }
+
+// P44 §10：Boss 出场对话（levels/n5/cutscene-<id>.json）—— 第一次走到 Boss 跟前、门槛全过、开战前播一次
+//   只播一次：播完（或跳过）记 save.playedScenes；打赢过 / 二周目（cycle.bosses 里有它）重打都不播
+//   返回要播的场景 id（= cutscene 文件名里的 id），不用播 → null
+export const BOSS_INTRO_SCENES = Object.freeze({ boss1: 'boss1-intro' });
+export function bossIntroScene(save, boss) {
+  const id = boss && boss.id;
+  const scene = id && Object.prototype.hasOwnProperty.call(BOSS_INTRO_SCENES, id) ? BOSS_INTRO_SCENES[id] : null;
+  if (!scene) return null;
+  if (isBossDefeated(save, id)) return null;
+  const cyc = save && save.cycle && Array.isArray(save.cycle.bosses) ? save.cycle.bosses : [];
+  if (cyc.indexOf(id) !== -1) return null;
+  const played = save && Array.isArray(save.playedScenes) ? save.playedScenes : [];
+  return played.indexOf(scene) === -1 ? scene : null;
+}

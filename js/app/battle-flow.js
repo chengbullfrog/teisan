@@ -1,5 +1,6 @@
 // teisan · app/battle-flow（P4-3）：遇敌 / Boss 门槛 / 开战 / 结算 / 死亡。战斗模式的选择不在这里（mode/index.js），这里只决定「打不打」和「打完怎么记账」。
-import { addKana, bossHpFor, bossShieldPool, bossStarOf, bossWeaponGate, weaponBreak, isBossDefeated, deathPenalty, rosterPick, unlockOnKill, applyBattleResult, applyBossResult, applyDeath, bossGateOf, bossWordGate, bossesOf, canChallengeBoss, createBattle, createBossBattle, dropKanaCount, grantKey, heroLevel, hutAt, hutRestable, infirmaryOf, inVillage, isBossTriggered, bossRematchAt, rollBossDrop, rollRainbowDrop, cardArtSrc, cardIsRainbow, isWildTriggered, stampMobTriggered, stampSteleNear, keyGateOf, killDrop, lessonGateOf, lessonStageOf, markDirty, monsterHpForTier, monsterHpForStar, heroHpMax, encounterStar, stampArmorDrop, armorEquip, rosterPickByStar, rosterStarOf, markSeenArt, seenArtOf, pickMonster, shouldEncounter, timerOn } from '../core.js';
+import { addKana, bossHpFor, bossIntroScene, bossShieldPool, bossStarOf, bossWeaponGate, weaponBreak, isBossDefeated, deathPenalty, rosterPick, unlockOnKill, applyBattleResult, applyBossResult, applyDeath, bossGateOf, bossWordGate, bossesOf, canChallengeBoss, createBattle, createBossBattle, dropKanaCount, grantKey, heroLevel, hutAt, hutRestable, infirmaryOf, inVillage, isBossTriggered, bossRematchAt, rollBossDrop, rollRainbowDrop, cardArtSrc, cardIsRainbow, isWildTriggered, stampMobTriggered, stampSteleNear, keyGateOf, killDrop, lessonGateOf, lessonStageOf, markDirty, monsterHpForTier, monsterHpForStar, heroHpMax, encounterStar, stampArmorDrop, armorEquip, rosterPickByStar, rosterStarOf, markSeenArt, seenArtOf, pickMonster, shouldEncounter, timerOn } from '../core.js';
+import { playBossIntro } from './boss-intro.js';
 import { cycleCheck } from './cycle.js';
 import { rainOpen } from './kana-rain.js';
 import { showRematch } from './boss-again.js';
@@ -173,7 +174,7 @@ export function hutNoteCheck() {
 
 export async function maybeBattle() {
   if (!art.sub || !art.battleUI || art.battleUI.isOpen()) return;
-  if (art.stopped) return;
+  if (art.stopped || art.intro) return;   // P44 §10：开场 / Boss 出场对话演出中不遇敌、不重复触发
   // P24：对话 / 考试 / 面板 / 门槛 / 死亡 / 假名雨开着 → 不遇敌（原来只挡了战斗界面：起步后立刻按 E，那一步走完照样掷骰，战斗叠在对话上）
   if (art.storyUI && art.storyUI.isOpen()) return;
   if (art.modalOpen || art.panelOpen || art.gateOpen || art.deathOpen || rainOpen()) return;
@@ -198,6 +199,12 @@ export async function maybeBattle() {
     // P43-B：没装备武器 → 不开战（用户「没有武器打不了 Boss」）；有但没装 → 提示去背包装备
     const wpg = bossWeaponGate(art.save, boss, ownedWeapons(), equippedWeapon(), (art.weapons || []).length);
     if (!wpg.ok) { showNote(wpg.reason === 'unequipped' ? 'boss.equipWeapon' : 'boss.needWeapon', null, NOTE_LONG_MS); return; }
+    // P44 §10：门槛全过、第一次开打 → 先播出场对话（只播一次；打赢过 / 二周目不播），播完 / 跳过再开战
+    const introScene = bossIntroScene(art.save, boss);
+    if (introScene) {
+      await playBossIntro(boss, introScene);
+      if (art.stopped || !art.battleUI || art.battleUI.isOpen()) return;
+    }
     await startBossBattle(boss);
     return;
   }

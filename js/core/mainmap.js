@@ -73,10 +73,11 @@ export function validateMainMap(raw) {
 
 // ---------- NPC：对象 → 可对话实体 ----------
 // 立绘键：npcs[].portrait（'wrench'）→ talk-portrait 的 type（'npc_wrench'）
+//   P44 §10：Boss 立绘 'boss-a' … 原样返回（assets/portraits/boss-a.png），不加 npc_ 前缀
 export function portraitTypeOf(key) {
   const k = String(key || '');
   if (!k) return '';
-  if (k === 'hero' || k.indexOf('npc_') === 0) return k;
+  if (k === 'hero' || k.indexOf('npc_') === 0 || k.indexOf('boss-') === 0) return k;
   return 'npc_' + k;
 }
 
