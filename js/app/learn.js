@@ -1,7 +1,7 @@
 // teisan · app/learn（P4-3）：学習センター的打开与点击处理（练习出题、覚えた）。P19 裁决：「忘れる」已去掉。
 import { buildQuestionWithFallback, learnedGrammar, learnedWords, markLearned, pickQuestion, practiceResult } from '../core.js';
 import { showNote, updateHud } from '../view/panels/hud.js';
-import { learnGrammarAll, learnWordsAll, renderLearn, renderLearned, renderPractice } from '../view/panels/learn.js';
+import { learnGrammarAll, learnMeaningOf, learnWordsAll, renderLearn, renderLearned, renderPractice } from '../view/panels/learn.js';
 import { ensureGrammarRaw, ensureWords } from './data.js';
 import { art } from './state.js';
 import { touch } from './store.js';
@@ -49,16 +49,18 @@ export function nextPractice() {
   p.quizKind = fromGrammar ? 'grammar' : 'word';
   p.quizId = item.id;
   const others = (fromGrammar ? lg : lw).filter(function (x) { return x.id !== item.id; });
-  const ask = fromGrammar ? (item.meaning_zh || item.meaning || '') : (item.meanings || []).join('、');
+  // P44 §5：选项跟信息语言走（English → 英文释义；其余中文），同列表副行
+  const kindOf = fromGrammar ? 'grammar' : 'word';
+  const ask = learnMeaningOf(item, kindOf);
   const prompt = fromGrammar ? item.pattern : item.word;
-  const pool = others.map(function (x) { return fromGrammar ? (x.meaning_zh || x.meaning || '') : (x.meanings || []).join('、'); });
+  const pool = others.map(function (x) { return learnMeaningOf(x, kindOf); });
   const options = [ask].concat(pool.slice(0, 3));
   while (options.length < 2) options.push('—');
   for (let i = options.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
     const t = options[i]; options[i] = options[j]; options[j] = t;
   }
-  p.q = { prompt: prompt, ask: fromGrammar ? '这个语法的意思是？' : '中文意思是？', options: options, answer: options.indexOf(ask) };
+  p.q = { prompt: prompt, ask: 'learncenter.askZh', options: options, answer: options.indexOf(ask) };   // P44 §5：问句走文案 key（原：硬写中文「中文意思是？」/「这个语法的意思是？」）
   renderLearn();
   return;
   // eslint-disable-next-line no-unreachable

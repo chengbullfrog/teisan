@@ -7,6 +7,10 @@
 //   ⑥ 音效：命中 hit / 受击 hurt / 击杀 kill（audio/sfx.js 合成）
 //   ⑦ 武器特效：host.fx 的 combo / stun / forgive / dot 飘字 + 闪光 → weapon(type, payload)；dot 结算（at:'tick'）带伤害数字（P27-2）
 //   ④ 血条平滑、⑧ 低血闪红 在 mode/spell.js 的渲染里（CSS transition / class）
+//   ⑨ Boss 演出（P45-7b / P45-8，P44 §7b / §8，样片 boss-anim-lab.html）→ boss(type, data)：
+//      'enter' 开场降下 + 落地震框 + 名字横幅 / 'shield' 破盾闪白 + 碎片 + 「護盾を 破った！」/
+//      'phase' 阶段升级（2：震框 + 闪白 + 放大一下 + 横幅；3：红闪 + 震框 + 「暴走！」）/ 'win' 闪白 → 缩小淡出 → 「…を たおした！」
+//      每段 ≤ 600ms 的位移动画；横幅只是浮字（pointer-events: none），不挡操作。暴走常驻（红描边 + 呼吸）是 spell 渲染里的 class。
 // 飘字和红闪挂在 body 下的 #battle-fx 层（不在战斗面板里 —— 面板每回合重画，挂里面会被冲掉）。
 // 没有 document（node 自测）→ 全部静默返回 false。
 import { tMain } from './core.js';
@@ -16,6 +20,8 @@ export const FX_NUM_MS = 900;      // 飘字停留
 export const FX_FLASH_MS = 420;    // 红闪
 export const FX_WHITE_MS = 110;    // 敌人闪白
 export const FX_WEAPON_LABEL = { combo: 'fx.combo', stun: 'fx.stun', forgive: 'fx.forgive', dot: 'fx.dot' };
+// P45-7b / P45-8：Boss 演出的时刻（同 boss-anim-lab.html）
+export const BOSS_FX = Object.freeze({ shakeAt: 470, bannerAt: 520, bannerMs: 1400, shieldBannerMs: 1100, winBannerAt: 420, winBannerMs: 1500, frags: 12, shakeMs: 320 });
 
 function hasDom() { return typeof document !== 'undefined' && !!document.body && typeof document.createElement === 'function'; }
 
@@ -47,7 +53,7 @@ export function flash(kind) {
   const layer = fxLayer();
   if (!layer) return false;
   const f = document.createElement('div');
-  f.className = 'fx-flash ' + (kind === 'strong' ? 'is-strong' : kind === 'mid' ? 'is-mid' : 'is-light');
+  f.className = 'fx-flash ' + (kind === 'strong' ? 'is-strong' : kind === 'mid' ? 'is-mid' : kind === 'white' ? 'is-white' : kind === 'rage' ? 'is-rage' : 'is-light');   // P45-7b：+ 闪白 / 暴走红
   layer.appendChild(f);
   later(function () { f.remove(); }, FX_FLASH_MS + 60);
   return true;
@@ -80,6 +86,42 @@ export function whiteFlash(cv, repaint) {
   ctx.restore();
   if (typeof repaint === 'function') later(repaint, FX_WHITE_MS);
   return true;
+}
+
+// P45-7b：Boss 横幅（挂 #battle-fx 层，压在 16:9 框的 38% 高度处；没框 → 屏幕中间）
+export function bossBanner(frame, text, tone, ms) {
+  const layer = fxLayer();
+  if (!layer) return null;
+  const b = document.createElement('div');
+  b.className = 'fx-boss-banner is-' + (tone || 'cyan');
+  b.textContent = text;
+  const r = frame && typeof frame.getBoundingClientRect === 'function' ? frame.getBoundingClientRect() : null;
+  if (r && r.width) { b.style.left = Math.round(r.left + r.width / 2) + 'px'; b.style.top = Math.round(r.top + r.height * 0.38) + 'px'; }
+  b.style.animationDuration = (ms || BOSS_FX.bannerMs) + 'ms';
+  layer.appendChild(b);
+  later(function () { b.remove(); }, (ms || BOSS_FX.bannerMs) + 60);
+  return b;
+}
+// P45-7b：破盾碎片 —— 从敌人立绘中心往四周飞（12 片，0.75s）
+export function shieldShards(target, n) {
+  const layer = fxLayer();
+  if (!layer || !target || typeof target.getBoundingClientRect !== 'function') return 0;
+  const r = target.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height * 0.42;
+  const k = n || BOSS_FX.frags;
+  for (let i = 0; i < k; i += 1) {
+    const f = document.createElement('i');
+    f.className = 'fx-shard';
+    const a = (Math.PI * 2 * i) / k + (i % 3) * 0.13;
+    const d = 90 + ((i * 37) % 110);
+    f.style.left = Math.round(cx - 8) + 'px'; f.style.top = Math.round(cy - 8) + 'px';
+    f.style.setProperty('--dx', Math.round(Math.cos(a) * d) + 'px');
+    f.style.setProperty('--dy', Math.round(Math.sin(a) * d) + 'px');
+    f.style.setProperty('--rot', ((i * 97) % 540 - 270) + 'deg');
+    layer.appendChild(f);
+    later(function () { f.remove(); }, 800);
+  }
+  return k;
 }
 
 // root = 战斗面板根；repaint = 重画两边立绘（battle.js paintPortraits）
@@ -129,5 +171,44 @@ export function createBattleFx(getRoot, repaint) {
     if (type === 'forgive' && p.at === 'block') replay(q('#portrait'), 'fx-guard');
     return true;
   }
-  return { impact: impact, kill: kill, weapon: weapon };
+  // P45-7b / P45-8：Boss 演出（data.name = Boss 名，data.phase = 进到第几阶段）。音效由调用方 cue（spell / battle.js）
+  function shakeFrame() {
+    const fr = q('.battle-frame');
+    if (!replay(fr, 'is-boss-shake')) return false;
+    later(function () { if (fr.classList) fr.classList.remove('is-boss-shake'); }, BOSS_FX.shakeMs);
+    return true;
+  }
+  function boss(type, data) {
+    if (!hasDom()) return false;
+    const d = data || {};
+    const en = q('#enemy');
+    if (type === 'enter') {
+      replay(en, 'fx-boss-enter');
+      later(shakeFrame, BOSS_FX.shakeAt);
+      later(function () { bossBanner(q('.battle-frame'), d.name || '', 'cyan', BOSS_FX.bannerMs); }, BOSS_FX.bannerAt);
+      return true;
+    }
+    if (type === 'shield') {
+      flash('white');
+      shieldShards(en);
+      bossBanner(q('.battle-frame'), tMain('fx.bossShieldBreak'), 'cyan', BOSS_FX.shieldBannerMs);
+      return true;
+    }
+    if (type === 'phase') {
+      const rage = !!d.rage;
+      shakeFrame();
+      flash(rage ? 'rage' : 'white');
+      if (!rage) replay(en, 'fx-boss-swell');
+      bossBanner(q('.battle-frame'), tMain(rage ? 'fx.bossRage' : 'battle.bossShieldAgain', { p: d.phase }), rage ? 'red' : 'cyan', BOSS_FX.bannerMs);
+      return true;
+    }
+    if (type === 'win') {
+      flash('white');
+      replay(en, 'fx-boss-down');
+      later(function () { bossBanner(q('.battle-frame'), tMain('fx.bossDown', { name: d.name || '' }), 'gold', BOSS_FX.winBannerMs); }, BOSS_FX.winBannerAt);
+      return true;
+    }
+    return false;
+  }
+  return { impact: impact, kill: kill, weapon: weapon, boss: boss };
 }

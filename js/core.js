@@ -3,7 +3,7 @@
 import { lessonPhases, lessonStageOf, normalizeLessons, taughtWordIds } from './core/lessons.js';
 import { cardSaveHas, normalizeCardSave, seenArtOf } from './core/cards.js';
 import { itemBagOf } from './core/items.js';
-import { exitBossOk, exitStampsOk, fogBlocked } from './core/fog-gate.js';
+import { exitBossOk, exitLessonOk, exitStampsOk, fogBlocked } from './core/fog-gate.js';
 import { normalizeClues } from './core/clues.js';
 import { cycleSaveHas, normalizeCycle } from './core/cycle.js';
 import { normalizeShelf, shelfHas } from './core/shelf.js';
@@ -3783,7 +3783,8 @@ export function exitOfBuildingAt(sub, cell) {
 }
 
 /** 出口条件是否满足（P4-4 / X-04：只认钥匙 keys；旧的道具条件 require.item 已废止，不再拦）
- *  12-14 裁决：require.stamps（掌握词数）也真拦 —— 传了 sub 才查（按本图课程算掌握数；不传 = 旧调用，不变） */
+ *  12-14 裁决：require.stamps（掌握词数）也真拦 —— 传了 sub 才查（按本图课程算掌握数；不传 = 旧调用，不变）
+ *  P44：require.lessonDone（课程三层全学完）、require.key（钥匙 / 登山靴）也拦；拒绝句见 core.exitDenyOf */
 export function canPassExit(exit, save, sub) {
   if (!exit) return false;
   const req = exit.require;
@@ -3791,6 +3792,7 @@ export function canPassExit(exit, save, sub) {
   const st = save || {};
   if (sub && !exitStampsOk(exit, st, sub)) return false;
   if (!exitBossOk(exit, st)) return false;            // P42-2：require.boss（'boss1' 或数组）→ 都打赢过才放行
+  if (!exitLessonOk(exit, st)) return false;          // P44 §3：require.lessonDone（'L1'）→ 三层全学完（7 证齐）才放行
   if (req.key) {
     const keys = Array.isArray(st.keys) ? st.keys : [];
     if (keys.indexOf(req.key) === -1) return false;

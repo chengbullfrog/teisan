@@ -2,7 +2,8 @@
 //   判定在 core.bossIntroScene（只播一次 / 打赢过、二周目不播）；本文件只做接线：执行器 / 宿主 / 跳过都用 app/cutscene.js 现成的（同 app/intro.js）。
 //   对话里 Boss 第一次开口之前（= 主角第 2 句之后）插 §8 的开场演出：Boss 立绘从上方降下 + 震屏 + 名字横幅 + sfx bossIntro。
 //   播完 / 跳过都记 save.playedScenes；脚本坏了 → 不播也不记，直接开战（不卡死）。
-import { markDirty, markPlayed } from '../core.js';
+import { markDirty, markPlayed, tMain } from '../core.js';
+import { hit as sfxHit } from '../audio/sfx.js';
 import { createCutscene, createDomHost, installSkip, loadCutscene, validateScript } from './cutscene.js';
 import { loadJson } from './data.js';
 import { paintPortrait } from '../view/panels/portrait.js';
@@ -64,6 +65,36 @@ export function bossEnterFx(o) {
       if (el.parentNode) el.parentNode.removeChild(el);
     }
   };
+}
+
+// P45-7b ⑥（P44 §7b 武器碎裂）：第一次打赢、武器碎了 → 回到地图后震屏一下 + sfx kill + 金色横幅「「…」は 砕け散った…」
+//   现有 note 文案照旧（battle-flow onBattleFinish）；这里只加演出，1.6s 后自己撤，不挡操作
+export const WEAPON_BREAK_MS = 1600;
+export function weaponBreakFx(name, o) {
+  const opts = o || {};
+  const parent = opts.parent || (typeof document !== 'undefined' ? document.body : null);
+  const shakeEl = opts.shakeEl === undefined ? canvas : opts.shakeEl;
+  const sfx = opts.sfx || sfxHit;
+  sfx('kill');
+  if (shakeEl && shakeEl.classList) {
+    shakeEl.classList.remove('is-boss-enter-shake');
+    if (typeof shakeEl.getBoundingClientRect === 'function') shakeEl.getBoundingClientRect();
+    shakeEl.classList.add('is-boss-enter-shake');
+    setTimeout(function () { shakeEl.classList.remove('is-boss-enter-shake'); }, 320);
+  }
+  if (!parent || !parent.ownerDocument) return null;
+  const doc = parent.ownerDocument;
+  const el = doc.createElement('div');
+  el.className = 'boss-enter is-plain';
+  const banner = doc.createElement('div');
+  banner.className = 'boss-banner is-gold';
+  banner.textContent = tMain('weapon.broken', { name: name || '' });
+  el.appendChild(banner);
+  parent.appendChild(el);
+  if (typeof el.getBoundingClientRect === 'function') el.getBoundingClientRect();
+  banner.classList.add('show');
+  setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, WEAPON_BREAK_MS);
+  return el;
 }
 
 // 播 Boss 出场对话。scene = core.bossIntroScene 的返回值（'boss1-intro'）。返回 Promise<{ played, skipped?, reason? }>

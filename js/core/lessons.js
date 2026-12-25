@@ -343,6 +343,22 @@ export function lessonGateOf(save, stage) {
     v2: true, tokens: have, tokensNeed: all.length, given: (r.given || []).slice() };
 }
 
+// P44 §2：这一关学完了几层（0~3）—— 从第 1 层起，该层的证（tokens）全部拿到才算学完；中间断了就停（第 2 层没齐、第 3 层齐了 → 1）
+//   课程整体已过（lessonGateOf ok：7 证齐 / 老存档 phase 3 + gate）→ 全部层数
+export function lessonLayersDone(save, stage) {
+  const ps = lessonPhases(stage);
+  if (lessonGateOf(save, stage).ok) return ps ? ps.length : LESSON_LAYERS;
+  if (!ps) return 0;
+  const tok = lessonOf(save, stage).tokens || {};
+  let n = 0;
+  for (const p of ps) {
+    const list = Array.isArray(p.tokens) ? p.tokens : [];
+    if (!list.length || !list.every(function (t) { return tok[t.id] === true; })) break;
+    n += 1;
+  }
+  return n;
+}
+
 // 这张图属于哪一关的课程（core/mainmap 装配时写 sub.lessonStage；没有 = 本图没有课程，不设课程门槛）
 export function lessonStageOf(sub) {
   return sub && typeof sub.lessonStage === 'string' && lessonDef(sub.lessonStage) ? sub.lessonStage : null;

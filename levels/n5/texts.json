@@ -2433,9 +2433,9 @@
    "en": "Enter the traveler's shop hut?"
   },
   "door.askK5": {
-   "ja": "温室番の小屋へ 入りますか？",
-   "zh": "要进温室番的小屋吗？",
-   "en": "Enter the greenhouse keeper's hut?"
+   "ja": "苗の小屋へ 入りますか？",
+   "zh": "要进苗的小屋吗？",
+   "en": "Enter the seedling hut?"
   },
   "door.askK6": {
    "ja": "レコード屋の小屋へ 入りますか？",
@@ -2581,6 +2581,91 @@
    "ja": "……いいだろう。行くぞ！",
    "zh": "……好啊。上了！",
    "en": "...Very well. Here I come!"
+  },
+  "door.denyG1": {
+   "ja": "まず 三層を ぜんぶ 学んでから 守閣へ",
+   "zh": "先把三层全部学完，再去守阁",
+   "en": "Finish all three layers before entering the keep"
+  },
+  "learntab.word": {
+   "ja": "単語",
+   "zh": "单词",
+   "en": "Word"
+  },
+  "learntab.grammar": {
+   "ja": "文法",
+   "zh": "语法",
+   "en": "Grammar"
+  },
+  "learntab.practice": {
+   "ja": "練習",
+   "zh": "练习",
+   "en": "Practice"
+  },
+  "learncenter.title": {
+   "ja": "学習センター",
+   "zh": "学习中心",
+   "en": "Learning Center"
+  },
+  "learncenter.progress": {
+   "ja": "覚えた {n} / {m}",
+   "zh": "已学 {n} / {m}",
+   "en": "Learned {n} / {m}"
+  },
+  "learncenter.empty": {
+   "ja": "まだ なにも おぼえていない",
+   "zh": "还什么都没记住",
+   "en": "Nothing learned yet"
+  },
+  "learncenter.practice": {
+   "ja": "練習する",
+   "zh": "练习",
+   "en": "Practice"
+  },
+  "learncenter.askZh": {
+   "ja": "いみは？",
+   "zh": "中文意思是？",
+   "en": "What does it mean?"
+  },
+  "learncenter.askFill": {
+   "ja": "なにが はいる？",
+   "zh": "空格里应填什么？",
+   "en": "What goes in the blank?"
+  },
+  "learncenter.askRead": {
+   "ja": "よみかたは？",
+   "zh": "读音是？",
+   "en": "How is it read?"
+  },
+  "trainer.title": {
+   "ja": "訓練室 · 自由練習",
+   "zh": "训练室 · 自由练习",
+   "en": "Training Room · Free Practice"
+  },
+  "door.askK7": {
+   "ja": "情報屋の小屋へ 入りますか？",
+   "zh": "要进情報屋的小屋吗？",
+   "en": "Enter the info broker's hut?"
+  },
+  "door.askK8": {
+   "ja": "温室番の小屋へ 入りますか？",
+   "zh": "要进温室番的小屋吗？",
+   "en": "Enter the greenhouse keeper's hut?"
+  },
+  "fx.bossShieldBreak": {
+   "ja": "護盾を 破った！",
+   "zh": "护盾破了！",
+   "en": "Shield broken!"
+  },
+  "fx.bossRage": {
+   "ja": "第{p}段階　暴走！",
+   "zh": "第{p}阶段　暴走！",
+   "en": "Phase {p}: Berserk!"
+  },
+  "fx.bossDown": {
+   "ja": "{name}を たおした！",
+   "zh": "打倒了{name}！",
+   "en": "{name} defeated!"
   }
  }
 }

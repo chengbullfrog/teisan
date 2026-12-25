@@ -52,8 +52,13 @@ export function armorTotal(save) {
   const a = armorOf(save);
   return ARMOR_SLOTS.reduce(function (s, k) { return s + (a[k] || 0); }, 0);
 }
+// P44 §1（P45-1）防具改百分比：减伤% = min(40%, 4% × 4 件合计)；伤害 = max(1, round(roll × (1 − 减伤%)))
+//   原文：max(1, round(roll) − 4 件合计)（还击改按 HP 上限算后，固定减 4 会把 1★ 还击减成 1）
+export const ARMOR_PCT_PER = 0.04;
+export const ARMOR_PCT_MAX = 0.4;
+export function armorPct(save) { return Math.min(ARMOR_PCT_MAX, ARMOR_PCT_PER * armorTotal(save)); }
 export function armorReduce(roll, save) {
-  return Math.max(1, Math.round(Number(roll) || 0) - armorTotal(save));
+  return Math.max(1, Math.round((Number(roll) || 0) * (1 - armorPct(save))));
 }
 // 本关防具等级：每一关 +1 档（L1 → 1，L2 → 2 …；认不出关号 → 1）
 export function armorLevelOf(subOrId) {
@@ -81,15 +86,48 @@ export function armorEquip(save, slot, level) {
   return next;
 }
 
-// 敌人一次出手（kind = 'counter' 拼对后还击 | 'timeout' 超时（P19-1）| 'miss' 拼错惩罚）：{ kind, roll, armor, dmg, range }
-export function enemyStrike(kind, star, save, rng) {
-  const k = kind === 'miss' || kind === 'timeout' ? kind : 'counter';
-  const range = k === 'miss' ? missRange(star) : k === 'timeout' ? timeoutRange(star) : counterRange(star);
-  const roll = triRoll(range[0], range[1], rng);
-  return { kind: k, roll: roll, armor: armorTotal(save), dmg: armorReduce(roll, save), range: range };
+// P44 §1（P45-1，用户 12-22「要加减20%」）：还击按 HP 上限 × 星级比例 摊到「本场拼对次数」上 —— 越练 HP 越高，还击跟着涨
+//   每次还击基数 = ceil(HP 上限 × COUNTER_RATIO[星] ÷ 本场拼对次数)；本场拼对次数 = ceil(怪 HP ÷ dmgOf(save, 2, sub))
+//   实际 = max(1, round(基数 × 倍率 × (0.8 + 0.4 × rng())))；倍率：还击 1 / 超时 1.5 / 拼错 2.5（拼错 / 超时倍率甜心提案，待确认）
+export const COUNTER_RATIO = Object.freeze({ 1: 0.50, 2: 0.65, 3: 0.80, 4: 0.95, 5: 1.10 });
+export const STRIKE_MUL = Object.freeze({ counter: 1, timeout: 1.5, miss: 2.5 });
+export const STRIKE_SPREAD = 0.2;   // ±20%
+export function battleHitsOf(monsterHp, dmg2) {
+  return Math.max(1, Math.ceil((Number(monsterHp) || 0) / Math.max(1, Number(dmg2) || 1)));
 }
-// 八节 ⑧：HP 低于该星还击上限 → 血条闪红（「あぶない」）
-export function hpDanger(hp, star) { return Number(hp) > 0 && Number(hp) < counterRange(star)[1]; }
+export function counterBase(hpMax, star, hits) {
+  return Math.max(1, Math.ceil((Number(hpMax) || 0) * COUNTER_RATIO[starOf(star)] / Math.max(1, Math.trunc(Number(hits)) || 1)));
+}
+// 一场战斗的出手上下文：{ hpMax（主角 HP 上限）, monsterHp（怪开战时的 HP）, dmg2（本档 2 音节一击）} → { base, hits }
+export function strikeCtxOf(ctx) {
+  if (!ctx || !(Number(ctx.hpMax) > 0) || !(Number(ctx.monsterHp) > 0)) return null;
+  const hits = battleHitsOf(ctx.monsterHp, ctx.dmg2);
+  return { hits: hits, hpMax: Number(ctx.hpMax), base: counterBase(ctx.hpMax, ctx.star, hits) };
+}
+// 某一种出手的区间（±20% 的两端，四舍五入；至少 1）
+export function strikeRange(kind, star, ctx) {
+  const c = strikeCtxOf(Object.assign({}, ctx, { star: star }));
+  if (!c) return kind === 'miss' ? missRange(star) : kind === 'timeout' ? timeoutRange(star) : counterRange(star);
+  const m = c.base * (STRIKE_MUL[kind] || 1);
+  return [Math.max(1, Math.round(m * (1 - STRIKE_SPREAD))), Math.max(1, Math.round(m * (1 + STRIKE_SPREAD)))];
+}
+
+// 敌人一次出手（kind = 'counter' 拼对后还击 | 'timeout' 超时（P19-1）| 'miss' 拼错惩罚）：{ kind, roll, armor, dmg, range, base }
+//   ctx = { hpMax, monsterHp, dmg2 }（P45-1 新公式）；不给 ctx → 旧的固定区间 + 三角分布（老调用 / 测试夹具不变）
+export function enemyStrike(kind, star, save, rng, ctx) {
+  const k = kind === 'miss' || kind === 'timeout' ? kind : 'counter';
+  const c = strikeCtxOf(Object.assign({}, ctx, { star: star }));
+  if (!c) {
+    const range = k === 'miss' ? missRange(star) : k === 'timeout' ? timeoutRange(star) : counterRange(star);
+    const roll = triRoll(range[0], range[1], rng);
+    return { kind: k, roll: roll, armor: armorTotal(save), dmg: armorReduce(roll, save), range: range };
+  }
+  const m = c.base * STRIKE_MUL[k];
+  const roll = Math.max(1, Math.round(m * (1 - STRIKE_SPREAD + 2 * STRIKE_SPREAD * unit(rng))));
+  return { kind: k, roll: roll, armor: armorTotal(save), dmg: armorReduce(roll, save), range: strikeRange(k, star, ctx), base: c.base };
+}
+// 八节 ⑧：HP 低于该星还击上限 → 血条闪红（「あぶない」）；P45-1：给了 ctx → 上限按新公式
+export function hpDanger(hp, star, ctx) { return Number(hp) > 0 && Number(hp) < strikeRange('counter', star, ctx)[1]; }
 
 // 四节：遇敌（第一关，用户 12-15 定）—— HP 上限越高越容易出高星。按 min 从高到低匹配第一档
 // P41-1 B（用户 12-21 定）：等级越高越容易出 4~5★。HP 上限 = 30 + (Lv-1)×20，所以 min 就是等级门槛：
@@ -140,7 +178,7 @@ export function wordsForStar(words, star) {
 // ---------- P22-1 打斗动画框（16:9）：背景图按关选、敌人按星级 / Boss 定大小 ----------
 // 背景素材 assets/bg/*.jpg（1344×756）；P31（用户 12-20「背景随机、要分关」）：每关一个列表，开战时随机挑一张存进 battle.bgKey，
 //   整场不换（spell 每回合重画 innerHTML，在 stageBgSrc 里随手随机会闪）；没配置的图（室内 / 以后的关）用 L1 的列表
-export const STAGE_BGS = { L1: ['L1-1', 'L1-2', 'L1-3', 'L1-4'], L2: ['L2'] };
+export const STAGE_BGS = { L1: ['L1-1', 'L1-2', 'L1-3', 'L1-4'], L2: ['L2'], G1: ['G1'] };   // P44 §7a：守阁 Boss 战用 assets/bg/G1.jpg（startBossBattle 设 battle.subId）
 export function stageBgList(subId) {
   return Object.prototype.hasOwnProperty.call(STAGE_BGS, subId) ? STAGE_BGS[subId] : STAGE_BGS.L1;
 }

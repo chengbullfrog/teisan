@@ -144,6 +144,9 @@
   .boss-banner.show { animation: boss-banner-in 1.4s ease-out forwards; }
   @keyframes boss-banner-in { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -56%) scale(1); } }
+  .boss-enter.is-plain { background: none; }                                   /* P45-7b ⑥：武器碎裂横幅（地图上，不压暗） */
+  .boss-banner.is-gold { color: #ffd45e; border-color: rgba(255, 212, 94, .5); }
+  .boss-enter.is-plain .boss-banner.show { animation-duration: 1.5s; }
   canvas#game.is-boss-enter-shake { animation: boss-enter-shake .26s linear; }
   @keyframes boss-enter-shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-6px, 3px); } 40% { transform: translate(5px, -4px); }
     60% { transform: translate(-4px, -2px); } 80% { transform: translate(3px, 2px); } }
@@ -1343,6 +1346,30 @@
   @keyframes fx-shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-3px, 1px); } 40% { transform: translate(3px, -1px); } 60% { transform: translate(-2px, 0); } 80% { transform: translate(2px, 1px); } }
   @keyframes fx-guard { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 3px var(--gold, #ffd166); } }
   @keyframes fx-die { 0% { opacity: 1; transform: none; } 30% { opacity: 1; transform: translateX(3px) scale(1.04); } 100% { opacity: 0; transform: translateY(14%) scale(1.18, .5); } }
+  /* ---- P45-7b / P45-8：Boss 演出（样片 boss-anim-lab.html ①~⑤；位移动画都 ≤ 600ms，横幅只是浮字不挡点） ---- */
+  .fx-flash.is-white { background: rgba(255, 255, 255, .85); animation-duration: .16s; }
+  .fx-flash.is-rage { background: rgba(255, 50, 60, .55); animation-duration: .26s; }
+  .is-layered .battle-frame .enemy.fx-boss-enter { animation: fx-boss-enter .5s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 50% 90%; }
+  .is-layered .battle-frame .enemy.fx-boss-swell { animation: fx-boss-swell .44s ease-out both; transform-origin: 50% 90%; }
+  .is-layered .battle-frame .enemy.fx-boss-down { animation: fx-boss-down .5s ease-in both; transform-origin: 50% 90%; }
+  /* 暴走的红：battle.js rageTint 画在 canvas 像素上（像素风：不用滤镜 / 模糊阴影）；这里只管呼吸 */
+  .is-layered .battle-frame .enemy.is-boss-rage:not(.fx-knock):not(.fx-lunge):not(.fx-boss-swell):not(.fx-boss-down) { animation: fx-boss-breathe 1.5s ease-in-out infinite; transform-origin: 50% 90%; }
+  .is-layered .battle-frame.is-boss-shake { animation: boss-enter-shake .26s linear; }
+  .battle-panel.is-boss-intro .battle-desk { pointer-events: none; }   /* P45-8：开场 0.9s 下层不可点 */
+  .fx-boss-banner { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%) scale(.9); opacity: 0; white-space: nowrap;
+    font-size: clamp(18px, 3.4vw, 30px); font-weight: 800; letter-spacing: .08em; padding: 8px 26px; border-radius: 6px;
+    background: rgba(6, 10, 16, .72); border: 1px solid rgba(255, 255, 255, .18); text-shadow: 0 2px 10px #000;
+    animation: boss-banner-in 1.4s ease-out forwards; }
+  .fx-boss-banner.is-cyan { color: #45e8ff; border-color: rgba(69, 232, 255, .5); }
+  .fx-boss-banner.is-gold { color: #ffd45e; border-color: rgba(255, 212, 94, .5); }
+  .fx-boss-banner.is-red { color: #ff5b62; border-color: rgba(255, 91, 98, .6); }
+  .fx-shard { position: fixed; width: 16px; height: 16px; border-radius: 3px; background: linear-gradient(135deg, #bff6ff, #45e8ff);
+    animation: fx-shard .75s ease-out forwards; }
+  @keyframes fx-boss-enter { 0% { opacity: 0; transform: translateY(-46px) scale(1.3); } 60% { opacity: 1; } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes fx-boss-swell { 0% { transform: scale(1); } 45% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  @keyframes fx-boss-down { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.7); } }
+  @keyframes fx-boss-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+  @keyframes fx-shard { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); } }
   /* ④ 血条平滑（spell 模式重画时从旧宽度过渡到新宽度）；⑧ HP 低于该星还击上限 → 血条闪红 + 「あぶない！」 */
   .is-layered .bar .fill { transition: width .45s cubic-bezier(.2, .8, .2, 1); }
   .bar.is-danger { border-color: #ff3b30; animation: fx-danger .7s steps(2) infinite; }
@@ -1397,6 +1424,10 @@
     .is-layered .battle-frame .portrait.is-standee.hero-enter { animation: none; }   /* P27-3：减少动态 → 入场不演（P28：直接半身待机） */
     .stage-sky i, .battle-frame .slash-wave { display: none; }                       /* P22-1：云 / 浮尘 / 刀气波不出 */
     .fx-die { animation: none; opacity: 0; }
+    .is-layered .battle-frame .enemy.fx-boss-enter, .is-layered .battle-frame .enemy.fx-boss-swell, .is-layered .battle-frame.is-boss-shake,
+    .is-layered .battle-frame .enemy.is-boss-rage:not(.fx-knock):not(.fx-lunge):not(.fx-boss-swell):not(.fx-boss-down), .fx-shard { animation: none; }   /* P45-7b：减少动态 → 不位移（横幅 / 红描边照旧） */
+    .fx-shard { display: none; }
+    .is-layered .battle-frame .enemy.fx-boss-down { animation: none; opacity: 0; }
     .is-layered .bar .fill { transition: none; }
   }
 

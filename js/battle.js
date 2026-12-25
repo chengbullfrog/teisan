@@ -1,7 +1,7 @@
 // teisan · battle（P4-3：只剩接线 —— 选模式、画立绘、结算收尾、把模式的「改存档」指令转给 app）
 // 规则：mode/spell.js（野怪拼词 + P4-3b 记忆翻面）/ mode/card.js（Boss 本体 + 点词卡回退）。
 // 耐久（rule/durability）P4-3b 起退出流程（X-17 = C）：模块实现保留，战斗不再调用。
-import { playerStats, battleSubOf, tMain, tAttr, allStageBgSrcs, pickBgKey } from './core.js';
+import { playerStats, battleSubOf, tMain, tAttr, allStageBgSrcs, pickBgKey, BOSS_PHASES } from './core.js';
 import { drawPortrait } from './portrait.js';
 import { drawMonster, MONSTERS } from './monsters.js';
 import { drawBoss, BOSS_ART } from './boss-art.js';
@@ -57,6 +57,16 @@ export function createBattleUI(opts) {
     if (m && m.nameJp) return m.nameJp + '（' + m.nameZh + '）';
     return battle.monsterName || '';
   }
+  // P45-7b ④：暴走 → 在 Boss 像素上盖一层红（source-atop，只染有像素的地方；像素风不用 CSS filter / 模糊阴影）
+  function rageTint(cv) {
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-atop';
+    ctx.fillStyle = 'rgba(255, 40, 50, .32)';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.restore();
+  }
   function paintPortraits() {
     const p = root && root.querySelector ? root.querySelector('#portrait') : null;
     if (p && typeof p.getContext === 'function') {
@@ -65,7 +75,7 @@ export function createBattleUI(opts) {
     }
     const cv = root && root.querySelector ? root.querySelector('#enemy') : null;
     if (cv && typeof cv.getContext === 'function') {
-      if (battle.kind === 'boss' && battle.bossSprite) drawBoss(cv, battle.bossSprite, 3);
+      if (battle.kind === 'boss' && battle.bossSprite) { drawBoss(cv, battle.bossSprite, 3); if (battle.boss && battle.boss.phase >= BOSS_PHASES) rageTint(cv); }
       else if (battle.enemyImg && typeof Image !== 'undefined') drawEnemyArt(cv, battle);   // P13-6：小怪 = 卡片立绘 mXX 的全身图
       else drawMonster(cv, battle.monsterId, 4);
     }
@@ -151,6 +161,7 @@ export function createBattleUI(opts) {
     root: root, rng: rng, save: save, stats: stats, enemyName: enemyName,
     paintPortraits: paintPortraits, feedback: feedback, commit: commit, emit: emit, fx: fx, impact: impact,
     cue: function (name) { return sfxHit(name); },   // P22-4：模式层报「拼对 / 拼错 / 超时 / 发怒」的那一刻出声（音色在 audio/sfx.js）
+    bossFx: function (type, data) { emit('battle.bossFx', { type: type, data: data }); return bfx.boss(type, data); },   // P45-7b / P45-8：Boss 开场 / 破盾 / 阶段升级（battle-fx.js 画）
     finish: function (result) { finishBattle(result); },
     rules: {}
   };
@@ -162,7 +173,10 @@ export function createBattleUI(opts) {
     battle.done = true;
     // P15-4 ⑤⑥：敌人淡出碎裂 + 击杀音效（面板 900ms 后才收，动画看得完）；P22-1：最后一刀还在挥 → 等挥斧落下再碎
     if (result === 'win' || result === 'lose') sfxHit(result === 'win' ? 'victory' : 'defeat');   // P22-4：胜利 / 失败
-    if (result === 'win') { const wait = strikeUntil - Date.now(); if (wait > 0) setTimeout(function () { bfx.kill(); }, wait); else bfx.kill(); }
+    // P45-7b / P45-9：打赢 Boss → 慢一拍：闪白 → 缩小淡出 →「…を たおした！」横幅 + sfx bossDown（不走小怪的碎裂 kill）
+    const bossWin = result === 'win' && battle.kind === 'boss';
+    const down = bossWin ? function () { sfxHit('bossDown'); bfx.boss('win', { name: enemyName() }); } : function () { bfx.kill(); };
+    if (result === 'win') { const wait = strikeUntil - Date.now(); if (wait > 0) setTimeout(down, wait); else down(); }
     const vk = result === 'win' ? 'battle.win' : result === 'lose' ? 'battle.lose' : 'battle.fledShort';   // P10-4
     feedback(result === 'win' ? 'good' : 'bad', '<p class="verdict"' + tAttr(vk) + '>' + tMain(vk) + '</p>');
     if (result === 'win' || result === 'lose') {

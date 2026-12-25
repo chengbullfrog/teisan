@@ -7,7 +7,7 @@
 //   · 村子里其余地方一格不挡；够数（≥ stamp）的那一刻墙就没了（黑雾同时开始散）
 //   · P42-2（用户 12-21「没打 BOSS 就可以进山了，一定要改」）：出口 require.boss（'boss1' 或数组）→ 词够 **且** Boss 都打赢过才开；
 //     词够了 Boss 没打 → 墙照挡、雾照在（不出现「雾散了却过不去」），提示换成出口的 denyText（「まず 洞窟の ボスを…」）
-import { isBossDefeated, lessonStageOf, masteredWordCount } from '../core.js';
+import { isBossDefeated, lessonGateOf, lessonStageOf, masteredWordCount } from '../core.js';
 
 export const FOG_WALL_DEPTH = 3;   // 出口往回 3 列（含出口那列）
 export const FOG_WALL_HALF = 4;    // 上下各 4 格（与 village-restore 的雾区同高）
@@ -72,4 +72,30 @@ export function exitStampsOk(exit, save, sub) {
   const need = exit && exit.require ? fgNum(exit.require.stamps) : NaN;
   if (!(need > 0)) return true;
   return masteredWordCount(save || {}, lessonStageOf(sub)) >= need;
+}
+
+// P44 §3：出口的「这一关三层课程全学完」条件（canPassExit 用）：require.lessonDone = 'L1' → lessonGateOf(save,'L1').ok（= 7 证齐）；没写 → 不拦
+export function exitLessonOk(exit, save) {
+  const id = exit && exit.require ? exit.require.lessonDone : null;
+  if (typeof id !== 'string' || !id) return true;
+  return lessonGateOf(save || {}, id).ok === true;
+}
+
+// P44 §3/§4：出口拦下来时说哪一句（confirmExit 用；顺序 = 词数 → Boss → 课程 → 钥匙）
+//   返回 showNote 能吃的东西：{ k:'fog.need', v } / 文案 key / 日文原句（出口数据的 denyText / denyKeyText 两种写法都认）
+//   · 词不够 → fog.need；Boss 没打 → denyText（没有 → door.denyMountainBoss）
+//   · 课程没学完 → denyText（没有 → door.denyG1）；缺钥匙 → denyKeyText（没有 → denyText → travel.blocked）
+export function exitDenyOf(exit, save, sub) {
+  const e = exit || {};
+  const req = e.require || {};
+  const st = save || {};
+  const need = fgNum(req.stamps);
+  if (sub && need > 0) {
+    const have = masteredWordCount(st, lessonStageOf(sub));
+    if (have < need) return { k: 'fog.need', v: { have: have, need: need } };
+  }
+  if (!exitBossOk(e, st)) return e.denyText || 'door.denyMountainBoss';
+  if (!exitLessonOk(e, st)) return e.denyText || 'door.denyG1';
+  if (req.key && !(Array.isArray(st.keys) && st.keys.indexOf(req.key) !== -1)) return e.denyKeyText || e.denyText || 'travel.blocked';
+  return e.denyText || 'travel.blocked';
 }

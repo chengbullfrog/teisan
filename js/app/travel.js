@@ -1,5 +1,5 @@
 // teisan · app/travel（P4-3）：切图：出口提示 → 确认 → 换场景。
-import { canPassExit, exitAt, exitBossOk, fogBlocked, fogGateOf, fogState, fogWhy, isInterior, subById } from '../core.js';
+import { canPassExit, exitAt, exitBossOk, exitDenyOf, exitLessonOk, fogBlocked, fogGateOf, fogState, fogWhy, isInterior, subById } from '../core.js';
 import { NOTE_LONG_MS, showNote, updateHud } from '../view/panels/hud.js';
 import { art } from './state.js';
 import { persist } from './store.js';
@@ -49,11 +49,15 @@ export function showExitPrompt(e) {
   const pass = canPassExit(e, art.save, art.sub);
   const req = e.require || {};
   let needLine = '';
-  const nk = pass ? 'exit.needKeyHave' : 'exit.needKeyNone';
+  // P44 §4：钥匙行 —— 原来按「整个出口能不能过」选 有 / 没有（Boss 没打时带着钥匙也显示没有）；现在按身上有没有这把钥匙。
+  //   没有、且出口写了 denyKeyText（登山靴）→ 直接说那句（「登山靴が 要る」），不再显示「かぎ climb_shoes」
+  const hasKey = !!req.key && Array.isArray(art.save.keys) && art.save.keys.indexOf(req.key) !== -1;
+  const nk = hasKey ? 'exit.needKeyHave' : (e.denyKeyText || 'exit.needKeyNone');
   if (req.key) needLine += '<p class="card-line"' + zhAttr(nk, { key: req.key }) + '>' + tx(nk, { key: req.key }) + '</p>';
   const fs = req.stamps ? fogState(art.sub, art.save) : null;   // 12-14：出村要掌握 n 个词
   if (fs && fs.have < fs.need) needLine += '<p class="card-line"' + zhAttr('fog.need', fs) + '>' + tx('fog.need', fs) + '</p>';
   else if (!exitBossOk(e, art.save)) needLine += '<p class="card-line"' + zhAttr(bossDenyOf(e)) + '>' + tx(bossDenyOf(e)) + '</p>';   // P42-2：词够了、Boss 没打
+  else if (!exitLessonOk(e, art.save)) needLine += '<p class="card-line"' + zhAttr(e.denyText || 'door.denyG1') + '>' + tx(e.denyText || 'door.denyG1') + '</p>';   // P44 §3：三层没学完
   // P10-4：问句 = 数据里的 promptText（日文原句，文案表有就配中文副行）；没有就用 exit.ask
   const ask = e.promptText ? e.promptText : { k: 'exit.ask', v: { place: placeName } };
   const goKey = isInterior(art.sub) ? 'exit.goOut' : 'exit.go';   // P11-6：室内往外走 → 「出る」（原来一律「入る」）
@@ -84,9 +88,9 @@ export function confirmExit() {
   if (!e) { closeAll(); return; }
   if (!canPassExit(e, art.save, art.sub)) {
     closeAll();
-    const fs = e.require && e.require.stamps ? fogState(art.sub, art.save) : null;
-    const msg = fs && fs.have < fs.need ? { k: 'fog.need', v: { have: fs.have, need: fs.need } }
-      : !exitBossOk(e, art.save) ? bossDenyOf(e) : (e.denyText || 'travel.blocked');   // P42-2：词够了、Boss 没打 → 「まず 洞窟の ボスを…」
+    // P44 §3/§4：拒绝句统一走 core.exitDenyOf —— 词数 → Boss → 课程（door.denyG1）→ 钥匙（denyKeyText：登山靴）
+    //   原文：fogState 词不够 → fog.need；Boss 没打 → bossDenyOf；其余 → denyText || travel.blocked
+    const msg = exitDenyOf(e, art.save, art.sub);
     setTimeout(function () { showNote(msg, null, NOTE_LONG_MS); }, 0);
     return;
   }

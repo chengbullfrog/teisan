@@ -1,6 +1,6 @@
 // teisan · app/battle-flow（P4-3）：遇敌 / Boss 门槛 / 开战 / 结算 / 死亡。战斗模式的选择不在这里（mode/index.js），这里只决定「打不打」和「打完怎么记账」。
 import { addKana, bossHpFor, bossIntroScene, bossShieldPool, bossStarOf, bossWeaponGate, weaponBreak, isBossDefeated, deathPenalty, rosterPick, unlockOnKill, applyBattleResult, applyBossResult, applyDeath, bossGateOf, bossWordGate, bossesOf, canChallengeBoss, createBattle, createBossBattle, dropKanaCount, grantKey, heroLevel, hutAt, hutRestable, infirmaryOf, inVillage, isBossTriggered, bossRematchAt, rollBossDrop, rollRainbowDrop, cardArtSrc, cardIsRainbow, isWildTriggered, stampMobTriggered, stampSteleNear, keyGateOf, killDrop, lessonGateOf, lessonStageOf, markDirty, monsterHpForTier, monsterHpForStar, heroHpMax, encounterStar, stampArmorDrop, armorEquip, rosterPickByStar, rosterStarOf, markSeenArt, seenArtOf, pickMonster, shouldEncounter, timerOn } from '../core.js';
-import { playBossIntro } from './boss-intro.js';
+import { playBossIntro, weaponBreakFx } from './boss-intro.js';
 import { cycleCheck } from './cycle.js';
 import { rainOpen } from './kana-rain.js';
 import { showRematch } from './boss-again.js';
@@ -98,7 +98,8 @@ export async function startStampBattle(mob) {
   art.battleUI.open(battle, pools);
 }
 
-export async function startBossBattle(boss) {
+// P45-8：opts.introPlayed = 刚播过出场对话（里面已经降下过一次）→ 面板里不再演开场；否则（重打 / 二周目 / 脚本坏了）面板演一次
+export async function startBossBattle(boss, opts) {
   await ensureGrammar();
   await ensureCards();   // P13-3：打赢要按掉落表掷炫彩卡
   const cfg = art.sub && art.sub.battle ? art.sub.battle : {};
@@ -110,6 +111,9 @@ export async function startBossBattle(boss) {
     showNote('err.bossGrammar', { name: boss.name || boss.id });
     return;
   }
+  battle.subId = art.sub && art.sub.id;
+  battle.bossIntroPanel = !(opts && opts.introPlayed);   // P45-8（P44 §8 裁决）：只在没播出场对话时演面板开场
+  battle.bossIntroDone = false;   // P44 §7a：背景按所在图挑（守阁 G1 → G1.jpg；STAGE_BGS 没有的图 → L1 那组）
   battle.bossSprite = boss.sprite || boss.id;   // 战斗面板右栏画 144×144 立绘
   const cfgTypes = (cfg.questionTypes && cfg.questionTypes.length)
     ? cfg.questionTypes
@@ -201,11 +205,12 @@ export async function maybeBattle() {
     if (!wpg.ok) { showNote(wpg.reason === 'unequipped' ? 'boss.equipWeapon' : 'boss.needWeapon', null, NOTE_LONG_MS); return; }
     // P44 §10：门槛全过、第一次开打 → 先播出场对话（只播一次；打赢过 / 二周目不播），播完 / 跳过再开战
     const introScene = bossIntroScene(art.save, boss);
+    let introRes = null;
     if (introScene) {
-      await playBossIntro(boss, introScene);
+      introRes = await playBossIntro(boss, introScene);
       if (art.stopped || !art.battleUI || art.battleUI.isOpen()) return;
     }
-    await startBossBattle(boss);
+    await startBossBattle(boss, { introPlayed: !!(introRes && introRes.played) });
     return;
   }
   // P13-3：打赢过的 BOSS 可以再打 —— 走到旁边问一次（离开再靠近才再问）
@@ -323,6 +328,7 @@ export function onBattleFinish(finished) {
     const unlockedKey = art.save && art.save.justUnlocked;
     // P43-B：武器碎裂那一行跟在每条胜利提示后面（后一条会盖掉前一条，所以每条都带上）
     const brk = art.lastBroken ? [{ k: 'weapon.broken', v: { name: art.lastBroken.name } }] : [];
+    if (art.lastBroken) weaponBreakFx(art.lastBroken.name);   // P45-7b ⑥：震屏 + sfx kill + 金色横幅（note 照旧）
     art.lastBroken = null;
     if (unlockedKey === 'sentence') {
       showNote(['boss.unlockSentence'].concat(brk, ['boss.autosaved']));

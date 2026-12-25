@@ -4,7 +4,7 @@
  "weapons": [
   {
    "id": "w-wood",
-   "name": "木の刀",
+   "name": "単語の禁断",
    "effect": "combo",
    "desc": "3 かな以上の ことばを 正しく つづると、2 回 斬る",
    "npc": "n-wrench-3",
@@ -66,7 +66,7 @@
   },
   {
    "id": "w-fan",
-   "name": "鉄の扇",
+   "name": "読みの封じ",
    "effect": "stun",
    "desc": "正しく つづると 30% で 敵が 1 ターン 止まる",
    "npc": "n-sprout-3",
@@ -182,7 +182,7 @@
   },
   {
    "id": "w-charm",
-   "name": "お守り",
+   "name": "言霊の護り",
    "effect": "forgive",
    "desc": "戦いの はじめに 1 回だけ ダメージを ふせぐ",
    "npc": "n-vinyl-3",
@@ -202,7 +202,7 @@
   },
   {
    "id": "w-gun",
-   "name": "火縄銃",
+   "name": "文字焼きの銃",
    "effect": "dot",
    "desc": "当てると 敵が 2 ターン 燃えつづける（毎ターン 1 層）",
    "npc": "n-vinyl-2",

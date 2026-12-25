@@ -81,6 +81,21 @@ export const SFX = {
     noise(out, t, 0.45, 0.22, 240);
     taiko(out, t, 0.36); taiko(out, t + 0.42, 0.4);
     bell(out, F('A5'), t + 0.46, 0.12); bell(out, F('E6'), t + 0.5, 0.07);
+  } },
+  // P45-9（P44 §9）：第 3 阶段暴走（0.8s）：下扫 + 噪声 + 高音刺
+  'boss-rage': { name: 'BOSS暴走', len: 0.8, play: function (out, t) {
+    sweep(out, 'sawtooth', 260, 70, t, 0.7, 0.2, { sweepDur: 0.6, lowpass: 1400, wet: true });
+    noise(out, t, 0.55, 0.24, 420);
+    taiko(out, t + 0.02, 0.32);
+    sweep(out, 'square', 1680, 2240, t + 0.08, 0.22, 0.05, { linear: true, sweepDur: 0.2 });
+    bell(out, F('F#6'), t + 0.12, 0.06);
+  } },
+  // P45-9（P44 §9）：打赢 Boss（1.2s）：低频扫 + 碎裂 + 长铃
+  'boss-down': { name: 'BOSS击破', len: 1.2, play: function (out, t) {
+    sweep(out, 'sine', 160, 36, t, 1.0, 0.4, { sweepDur: 0.9, wet: true });
+    noise(out, t + 0.06, 0.45, 0.32, 1800); noise(out, t + 0.14, 0.35, 0.2, 5200);
+    taiko(out, t, 0.36); taiko(out, t + 0.3, 0.3);
+    bell(out, F('C6'), t + 0.5, 0.12); bell(out, F('G6'), t + 0.62, 0.08);
   } }
 };
 export const SFX_IDS = Object.freeze(Object.keys(SFX));
@@ -90,7 +105,7 @@ export const DEFAULT_SFX_MAP = Object.freeze({
   shipLand: 'ship-land', typewriter: 'text-blip', spellOk: 'spell-ok', spellNg: 'spell-ng',
   timeout: 'timeout', shieldBreak: 'shield-break', enrage: 'enrage', victory: 'victory', defeat: 'defeat',
   menuOpen: 'menu-open', menuClose: 'menu-close', save: 'save', entry: 'entry', step: 'step',
-  hit: 'hit', hurt: 'hurt', kill: 'kill', bossIntro: 'boss-intro'
+  hit: 'hit', hurt: 'hurt', kill: 'kill', bossIntro: 'boss-intro', bossRage: 'boss-rage', bossDown: 'boss-down'
 });
 let sfxMap = Object.assign({}, DEFAULT_SFX_MAP);
 export function setSfxMap(m) { sfxMap = Object.assign({}, DEFAULT_SFX_MAP, m || {}); }

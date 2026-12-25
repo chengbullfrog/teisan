@@ -205,9 +205,9 @@
      "weakFamily": "断定与指示",
      "weakText": "この てきは「断定与指示」の ぶんぽうに よわい",
      "dropKey": {
-      "id": "key-1",
-      "name": "識別の鍵",
-      "desc": "开启第 2 洞窟"
+      "id": "climb_shoes",
+      "name": "登山靴",
+      "desc": "山道を あるくための くつ"
      },
      "requireKey": null
     },
@@ -329,7 +329,7 @@
       "name": "骨組みの鍵",
       "desc": "开启第 3 洞窟"
      },
-     "requireKey": "key-1"
+     "requireKey": "climb_shoes"
     },
     {
      "id": "boss3",

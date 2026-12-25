@@ -2832,7 +2832,7 @@
     }
    ],
    "tokenQuiz": {
-    "passRate": 0.8,
+    "passRate": 1.0,
     "questions": 5
    }
   }
