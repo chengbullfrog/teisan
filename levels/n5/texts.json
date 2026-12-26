@@ -2703,29 +2703,29 @@
    "en": "Climbing Boots"
   },
   "climb.k7.1": {
-   "ja": "守閣の 大物を 倒したのか！ でも 山へは 登山靴が ないと 入れないよ。",
-   "zh": "你打倒了守阁的大怪物！不过没有登山靴是进不了山的。",
-   "en": "You beat the beast in the keep! But you can't get into the mountains without climbing boots."
+   "ja": "おお、守閣の 大物を たおしたそうだな！　……だが、そのままでは 山へは 入れないよ。",
+   "zh": "哦哦，听说你打倒了守阁的大怪物！……不过，就这样是进不了山的。",
+   "en": "Oh! They say you struck down the great beast of the keep! ...But you can't enter the mountains as you are."
   },
   "climb.k7.2": {
-   "ja": "登山靴……どこに ある？",
-   "zh": "登山靴……在哪儿？",
-   "en": "Climbing boots... where can I find them?"
+   "ja": "山へ 入れない？　なぜだ？",
+   "zh": "进不了山？为什么？",
+   "en": "I can't go into the mountains? Why?"
   },
   "climb.k7.3": {
-   "ja": "旅の道具屋なら 持って いる。ついてきて。",
-   "zh": "旅の道具屋那里有。跟我来。",
-   "en": "The travelling outfitter has a pair. Follow me."
+   "ja": "山道は けわしい。登山靴が ないと のぼれないのさ。　……そうだ、旅の道具屋が 持っているはずだ。　ついてきて。",
+   "zh": "山路很险。没有登山靴是上不去的。……对了，旅之道具屋应该有。跟我来。",
+   "en": "The mountain path is steep. You can't climb it without climbing boots. ...Right, the travelling outfitter should have a pair. Follow me."
   },
   "climb.k4.1": {
-   "ja": "話は 聞いた。山へ 行くなら これを 持って いけ。",
-   "zh": "我都听说了。要进山，就带上这个。",
-   "en": "I heard. If you're heading for the mountains, take these."
+   "ja": "話は 聞いたよ。守閣の 番人を たおしたんだってな。　山へ 行くなら これを 持って いけ。",
+   "zh": "我听说了。你打倒了守阁的番人吧。要进山的话，把这个带上。",
+   "en": "I heard. You defeated the keeper of the keep. If you're going to the mountains, take these."
   },
   "climb.k4.2": {
-   "ja": "【登山靴】だ。これで 山道も 歩ける。",
-   "zh": "这是【登山靴】。有了它，山路也走得了。",
-   "en": "Climbing Boots. With these you can walk the mountain path."
+   "ja": "これは…… 登山靴！",
+   "zh": "这是……登山靴！",
+   "en": "These are... climbing boots!"
   },
   "npc.old.0": {
    "ja": "おお、{旅|たび}の {方|かた}か。",
@@ -2746,6 +2746,16 @@
    "ja": "旅の 道具屋なら、守閣の そばに 引っ越したよ。",
    "zh": "旅之道具屋啊，搬到守阁旁边去了。",
    "en": "The travelling outfitter? Moved next to the keep, they did."
+  },
+  "climb.k4.3": {
+   "ja": "【登山靴】だ。これで 山道も 歩ける。　……山は もっと 手ごわいぞ。気をつけてな。",
+   "zh": "是【登山靴】。有了它，山路也走得动。……山里可更凶险，小心点。",
+   "en": "Climbing Boots. With these you can walk the mountain path. ...The mountains are much harsher. Take care."
+  },
+  "climb.k4.4": {
+   "ja": "……ありがとう。行ってくる！",
+   "zh": "……谢谢。我去了！",
+   "en": "...Thank you. I'm off!"
   }
  }
 }
