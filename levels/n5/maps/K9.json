@@ -1,0 +1,144 @@
+{
+ "id": "K9",
+ "name": "隠居の小屋",
+ "type": "interior",
+ "cols": 20,
+ "rows": 14,
+ "map": [
+  "wwwwwwwwwwwwwwwwwwww",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wffffffffffffffffffw",
+  "wwwwwwwwwfwwwwwwwwww"
+ ],
+ "spawn": {
+  "x": 9,
+  "y": 12,
+  "dir": "up"
+ },
+ "exits": [
+  {
+   "id": "K9-out",
+   "kind": "door",
+   "at": {
+    "x": 9,
+    "y": 13
+   },
+   "to": {
+    "level": "n5",
+    "sub": "L1"
+   },
+   "spawnAt": {
+    "x": 56,
+    "y": 58,
+    "dir": "down"
+   },
+   "promptText": "外へ 出ますか？"
+  }
+ ],
+ "objects": [
+  {
+   "type": "npc_ghost",
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 2,
+   "npcId": "n-old-1"
+  },
+  {
+   "type": "bed",
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 15,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "shelf",
+   "x": 16,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 3,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  },
+  {
+   "type": "lantern",
+   "x": 16,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "npcId": null
+  }
+ ],
+ "npcs": [
+  {
+   "id": "n-old-1",
+   "portrait": "ghost",
+   "name": "隠居",
+   "lines": [
+    {
+     "who": "隠居",
+     "ja": "おお、旅の 方か。",
+     "zh": "哦哦，是旅人吗。",
+     "jaRuby": "おお、{旅|たび}の {方|かた}か。"
+    },
+    {
+     "who": "隠居",
+     "ja": "大祭司さまに 会いに 行ったかい？　あの お方は なんでも 知っておられる。",
+     "zh": "你去见大祭司了吗？那位什么都知道。",
+     "jaRuby": "大{祭司|さいし}さまに {会|あ}いに {行|い}ったかい？　あの お{方|かた}は なんでも {知|し}っておられる。"
+    },
+    {
+     "who": "隠居",
+     "ja": "守閣の 大物を たおしても、山へは まだ 入れんよ。　だれかに 聞くことだな。",
+     "zh": "就算打倒了守阁的大怪，也还进不了山。得问个人才行。",
+     "jaRuby": "{守閣|しゅかく}の {大物|おおもの}を たおしても、{山|やま}へは まだ {入|はい}れんよ。　だれかに {聞|き}くことだな。"
+    },
+    {
+     "who": "隠居",
+     "ja": "旅の 道具屋なら、守閣の そばに 引っ越したよ。",
+     "zh": "旅之道具屋啊，搬到守阁旁边去了。",
+     "jaRuby": "{旅|たび}の {道具屋|どうぐや}なら、{守閣|しゅかく}の そばに {引|ひ}っ{越|こ}したよ。"
+    }
+   ]
+  }
+ ],
+ "mountains": [],
+ "encounter": {
+  "chance": 0,
+  "minSteps": 99,
+  "safeRadius": 99,
+  "tiles": [],
+  "monsters": []
+ },
+ "shops": [],
+ "bosses": [],
+ "savePoints": [],
+ "huts": [],
+ "signs": []
+}

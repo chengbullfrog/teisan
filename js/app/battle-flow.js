@@ -1,5 +1,5 @@
 // teisan · app/battle-flow（P4-3）：遇敌 / Boss 门槛 / 开战 / 结算 / 死亡。战斗模式的选择不在这里（mode/index.js），这里只决定「打不打」和「打完怎么记账」。
-import { addKana, bossHpFor, bossIntroScene, bossShieldPool, bossStarOf, bossWeaponGate, weaponBreak, isBossDefeated, deathPenalty, rosterPick, unlockOnKill, applyBattleResult, applyBossResult, applyDeath, bossGateOf, bossWordGate, bossesOf, canChallengeBoss, createBattle, createBossBattle, dropKanaCount, grantKey, heroLevel, hutAt, hutRestable, infirmaryOf, inVillage, isBossTriggered, bossRematchAt, rollBossDrop, rollRainbowDrop, cardArtSrc, cardIsRainbow, isWildTriggered, stampMobTriggered, stampSteleNear, keyGateOf, killDrop, lessonGateOf, lessonStageOf, markDirty, monsterHpForTier, monsterHpForStar, heroHpMax, encounterStar, stampArmorDrop, armorEquip, rosterPickByStar, rosterStarOf, markSeenArt, seenArtOf, pickMonster, shouldEncounter, timerOn } from '../core.js';
+import { addKana, bossDownLine, tIn, bossHpFor, bossIntroScene, bossShieldPool, bossStarOf, bossWeaponGate, weaponBreak, isBossDefeated, deathPenalty, rosterPick, unlockOnKill, applyBattleResult, applyBossResult, applyDeath, bossGateOf, bossWordGate, bossesOf, canChallengeBoss, createBattle, createBossBattle, dropKanaCount, grantKey, heroLevel, hutAt, hutRestable, infirmaryOf, inVillage, isBossTriggered, bossRematchAt, rollBossDrop, rollRainbowDrop, cardArtSrc, cardIsRainbow, isWildTriggered, stampMobTriggered, stampSteleNear, keyGateOf, killDrop, lessonGateOf, lessonStageOf, markDirty, monsterHpForTier, monsterHpForStar, heroHpMax, encounterStar, stampArmorDrop, armorEquip, rosterPickByStar, rosterStarOf, markSeenArt, seenArtOf, pickMonster, shouldEncounter, timerOn } from '../core.js';
 import { playBossIntro, weaponBreakFx } from './boss-intro.js';
 import { cycleCheck } from './cycle.js';
 import { rainOpen } from './kana-rain.js';
@@ -311,6 +311,9 @@ export function onBattleFinish(finished) {
     const bossObj = bossesOf(art.sub).filter(function (x) { return x.id === finished.bossId; })[0];
     const kg = grantKey(art.save, bossObj || { dropKey: finished.dropKey });
     if (kg.ok) { art.save = kg.save; art.lastKey = kg.key; }
+    // P47 §1-3：第一次打赢 boss1 → Boss 嘲笑「おまえは 山へは 入れない…」（boss1 不再掉登山靴 → 上面 grantKey 不给、不出「てにいれた」）
+    const downKey = bossDownLine(bossObj || { id: finished.bossId }, firstWin);
+    art.lastBossDown = downKey ? { key: downKey, boss: bossObj || { id: finished.bossId, name: finished.monsterName } } : null;
     // P13-3：炫彩卡掉落（掉落表 cards.json rainbowDrops；没给 → 打赢 BOSS 必掉它的 BOSS 卡）
     // P14-1：第一次 = BOSS 卡；重打（二周目起）= 金币照给 + 5% 掉横版炫彩卡（rollBossDrop）
     const rb = art.cards ? rollBossDrop(art.save, art.cards, finished.bossId, Math.random) : null;
@@ -342,6 +345,11 @@ export function onBattleFinish(finished) {
       if (!art.lastRainbow.dup) showCardGet(art.lastRainbow.card);   // P14-2：得卡动画（重复掉的不播）
       art.lastRainbow = null;
     }
+    if (art.lastBossDown && art.storyUI) {
+      const d = art.lastBossDown;
+      art.storyUI.open({ id: 'boss-down:' + d.boss.id, portrait: d.boss.sprite || '', lines: [{ who: d.boss.name || '', key: d.key, ja: tIn('ja', d.key), zh: tIn('zh', d.key) }] });
+    }
+    art.lastBossDown = null;
     cycleCheck();                     // P13-4：打赢第 7 关 BOSS = 一周目 → 通关画面
   } else {
     touch();

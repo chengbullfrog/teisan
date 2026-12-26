@@ -1,5 +1,5 @@
 // teisan · app/travel（P4-3）：切图：出口提示 → 确认 → 换场景。
-import { canPassExit, exitAt, exitBossOk, exitDenyOf, exitLessonOk, fogBlocked, fogGateOf, fogState, fogWhy, isInterior, subById } from '../core.js';
+import { canPassExit, exitForcesSave, exitAt, exitBossOk, exitDenyOf, exitLessonOk, fogBlocked, fogGateOf, fogState, fogWhy, isInterior, subById } from '../core.js';
 import { NOTE_LONG_MS, showNote, updateHud } from '../view/panels/hud.js';
 import { art } from './state.js';
 import { persist } from './store.js';
@@ -96,7 +96,10 @@ export function confirmExit() {
   }
   const to = (e.to && e.to.sub) || null;
   closeAll();
-  if (to) switchScene(to, e.spawnAt || null);
+  // P47 §1-5（用户：「BOSS 之前要有一个强制存盘，进入阁前」）：通往有 Boss 的图（守阁 G1）→ 点「入る」那一刻先在门口存档，再切图
+  const force = !!to && exitForcesSave(e, art.level);
+  if (force) persist();
+  if (to && switchScene(to, e.spawnAt || null) && force) showNote('travel.savedBeforeBoss', null, NOTE_LONG_MS);
 }
 
 /* ---------- 12-14 裁决：出村黑雾真挡路 ---------- */

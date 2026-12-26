@@ -9,7 +9,7 @@
 //   模式仍然不改 save：发怒档位 → host.commit({type:'rage'})；教学已看 → host.commit({type:'tutorial-seen'})
 //   规则在 rule/memory-flip.js（纯函数）；开关 save.settings.memoryFlip（缺省开）。Boss / card 模式不适用。
 import {
-  spellPool, spellWrongIds, newSpellState, resolveSpellAttack, nextSpellRound, monsterHpForTier, monsterHpForStar, enemyStrike, wordsForStar, battleSubOf, hpDanger, dmgOf,
+  spellPool, spellMasteryIds, newSpellState, resolveSpellAttack, nextSpellRound, monsterHpForTier, monsterHpForStar, enemyStrike, wordsForStar, battleSubOf, hpDanger, dmgOf,
   stageBgSrc, foePctOf, HERO_FRAME_PCT,
   shieldInit, kanaPool, SPELL_TUTORIAL_TITLE_KEY, SPELL_TUTORIAL_KEYS, wordPowerText, tMain, tAttr, spellCueOf, spellCueLang,
   buildShieldQuestion, bossFightInit, bossShieldUp, bossShieldAnswer, bossPhaseCheck, bossStrikeMul, BOSS_PHASES, BOSS_SHIELD_MS
@@ -32,8 +32,13 @@ export const HERO_ENTER_MS = 800;
 // P15 六节：star 给了（野怪战的星级）→ 高星出更难的词（1~2★ 2 音节 / 3★ 2~3 / 4~5★ 3+）；过滤后空了退回全池
 export function spellPoolFor(save, pools, star) {
   const sp = spellPool(save, (pools && pools.wordsById) || new Map());
-  // P41-3：池里错过的词另记一份（pickSpellTarget 35% 先从这里抽）
-  const withWrong = function (p) { const ids = spellWrongIds(save); const wrong = p.words.filter(function (w) { return ids.indexOf(w.id) !== -1; }).map(function (w) { return w.id; }); return wrong.length ? Object.assign({}, p, { wrong: wrong }) : p; };
+  // P41-3：池里错过的词另记一份；P47 §3b：再记考过的词 —— pickSpellTarget 按 没考过 > 错 > 对 抽
+  const withWrong = function (p) {
+    const ms = spellMasteryIds(save);
+    const inPool = function (ids) { return p.words.filter(function (w) { return ids.indexOf(w.id) !== -1; }).map(function (w) { return w.id; }); };
+    const wrong = inPool(ms.wrong), tested = inPool(ms.tested);
+    return wrong.length || tested.length ? Object.assign({}, p, { wrong: wrong, tested: tested }) : p;
+  };
   // P6 P4b：守节小怪只考本节的词（pools.spellOnly = stampMob.pool）；过滤后为空则退回原池，不至于开不了战
   const only = pools && Array.isArray(pools.spellOnly) && pools.spellOnly.length ? pools.spellOnly : null;
   if (!only) return withWrong(star ? { source: sp.source, words: wordsForStar(sp.words, star) } : sp);

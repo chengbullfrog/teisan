@@ -7,13 +7,14 @@ import { weaponBroken,
   infoLines, lectureOf, lessonOf, lessonStageOf, markDirty, nextLecture, canGate, npcsOf,
   passGate, passTeacher, quizAnswer, quizOf, takeLecture, teacherState, PRIEST_ID,
   lessonPhases, lessonPhase, openPhaseOf, phaseProgress, sectionProgress, nextTeachPos, nextUntaughtInSection,
-  teachWord, recordAnswer, examTokenOfNpc, examPick, examPassed, grantToken, canDeliver, deliverTokens, examCount, weaponExamDef,
+  teachWord, recordAnswer, examTokenOfNpc, examPick, examPassed, grantToken, canDeliver, deliverTokens, examCount, weaponExamDef, examRecordFail, isGrammarQ, examMix, examAllRight,
   infoLinesV2, syllSplit, rubyHtml, tokenGrammarReward, shopData, tIn, isInterior
 } from '../core.js';
 import { ensureShop } from './data.js';
+import { climbShoesTalk } from './climb-shoes.js';
 import { gridAppend, gridInit, gridPress } from '../input/kana-grid.js';
 import {
-  boardDoneHtml, boardHtml, examDoneHtml, examMenuHtml, examQuizHtml, lessonGateHtml, priestMenuHtml, priestMenuV2Html,
+  boardDoneHtml, boardHtml, examDoneHtml, examGrammarHtml, examMenuHtml, examQuizHtml, lessonGateHtml, priestMenuHtml, priestMenuV2Html,
   quizDoneHtml, quizHtml, teacherMenuHtml
 } from '../view/panels/lesson.js';
 import { showNote, updateHud } from '../view/panels/hud.js';
@@ -45,6 +46,7 @@ function lessonSave(next) {
 export function lessonTalk(npc) {
   const stage = lessonStageHere();
   if (!stage || !npc || !art.save) return false;
+  if (climbShoesTalk(npc)) return true;   // P47 §1-4：打赢 boss1 后找 K7 情報屋 → 带路去 K4 拿登山靴
   // P4-7：数据有 v2 phases → 黑板教学 + 验证链；旧三段（teacherQuiz / gateQuiz）只作数据回退，这里不再调用
   if (lessonPhases(stage)) return lessonTalkV2(npc, stage);
   if (lessonIsPriest(npc)) { lessonOpenPriest(npc, stage); return true; }
@@ -164,6 +166,9 @@ export function handleLessonClick(t) {
   // P4-7：考官拼词的九宫格
   const g = art.lesson && art.lesson.who === 'exam' && t && t.closest ? t.closest('[data-kgrid]') : null;
   if (g) { examGrid(g); return true; }
+  // P46-1：考官语法题的 4 个选项
+  const op = art.lesson && art.lesson.who === 'exam' && t && t.closest ? t.closest('[data-exam-opt]') : null;
+  if (op) { examOption(Number(op.getAttribute('data-exam-opt'))); return true; }
   const b = t && t.closest ? t.closest('[data-lesson]') : null;
   if (!b || !art.lesson) return false;
   const act = b.getAttribute('data-lesson');
@@ -279,10 +284,20 @@ function priestV2(npc, stage) {
   showModal(priestMenuV2Html({
     phases: ps.map(function (p) { return { id: p.id, title: p.title, state: given.indexOf(p.id) !== -1 ? 'done' : p.id === pid ? 'now' : 'lock' }; }),
     phaseId: pid, title: cur ? cur.title : '', done: prog.done, total: prog.total, all: prog.all,
-    guide: pid ? tokenGuide(stage, pid) : [], canDeliver: canDeliver(art.save, stage), anyTaught: anyTaught, finished: !pid
+    guide: pid ? tokenGuide(stage, pid) : [], canDeliver: canDeliver(art.save, stage), anyTaught: anyTaught, finished: !pid,
+    finishedLine: !pid ? priestFinishedLine(stage) : null
   }), { bare: true });
   art.panelOpen = 'lesson';
   art.navIdx = null;
+}
+
+// P47 §1-2：三层学完 / 证全交后，大祭司指路 —— 还没拿到武器（weapons.json 剩下的那把）→「守閣の そばの 旅の道具屋の小屋へ…「単語の禁断」を 受け取るのじゃ」；
+//   拿到了 / 没有武器数据 → 原来那句 priest.finished。武器名 / 考官名从数据读（考官名 = 这把武器 npc 的名字）
+function priestFinishedLine(stage) {
+  const w = (art.weapons || [])[0];
+  if (!w || (lessonOf(art.save, stage).tokens || {})[w.id] === true) return null;
+  const giver = (art.level ? art.level.subLevels : []).reduce(function (hit, s) { return hit || npcsOf(s).filter(function (n) { return n.id === w.npc || n.npcId === w.npc; })[0] || null; }, null);
+  return { k: 'priest.goWeapon', v: { weapon: w.name, npc: (giver && giver.name) || w.npc } };
 }
 
 // ---- 黑板 ----
@@ -442,7 +457,8 @@ function examTalk(npc, stage, ex) {
   art.lesson = { who: 'exam-menu', npc: npc, stage: stage, v2: true, token: ex.token };
   const wdef = ex.token.weapon ? weaponExamDef(ex.token.id) : null;
   const wdesc = wdef ? ((art.weapons || []).filter(function (w) { return w.id === wdef.id; })[0] || {}).desc || '' : '';
-  showModal(examMenuHtml(name, ex.token.name, examCount(stage, ex.token.id), wdef ? (wdesc || ex.token.name) : ''), { bare: true });
+  const mix = examMix(art.save, stage, ex.token.id);   // P46-1：N 問 = 拼词 + 语法；P46-3：课程证也要全对 → 出「ぜんぶ 正解で 合格」
+  showModal(examMenuHtml(name, ex.token.name, mix.total, wdef ? (wdesc || ex.token.name) : '', { grammar: mix.grammar, words: mix.words, allRight: examAllRight(stage, ex.token.id) }), { bare: true });
   art.panelOpen = 'lesson';
   art.navIdx = null;
 }
@@ -459,6 +475,12 @@ function examStart() {
 function examRender() {
   const L = art.lesson;
   const w = L.qs[L.i];
+  if (isGrammarQ(w)) {
+    showModal(examGrammarHtml({ title: { k: 'exam.title', v: { name: L.token.name } }, i: L.i, total: L.qs.length, q: w, fb: L.fb }), { bare: true, cls: 'is-exam' });
+    art.panelOpen = 'lesson';
+    art.navIdx = null;
+    return;
+  }
   showModal(examQuizHtml({ title: { k: 'exam.title', v: { name: L.token.name } }, i: L.i, total: L.qs.length, word: w.word, zh: w.zh,
     slots: syllSplit(w.reading).length, grid: L.grid, fb: L.fb }, syllSplit(L.str)), { bare: true, cls: 'is-exam' });
   art.panelOpen = 'lesson';
@@ -484,15 +506,32 @@ export function examSubmit() {
   const L = art.lesson;
   if (!L || L.who !== 'exam' || !L.str) return false;
   const w = L.qs[L.i];
+  if (isGrammarQ(w)) return false;
   const ok = L.str === w.reading;
   lessonSave(recordAnswer(art.save, L.stage, w.id, ok));   // mastery：对 c+1 / 错 w+1
+  return examNext(ok, { ok: ok, reading: w.word + '（' + w.reading + '）', said: ok ? '' : L.str });
+}
+
+// P46-1：语法题选第 i 项 —— 对 → correct +1；错 → 不加（要全对，这场就过不了）。语法题不记 mastery（那是词的）
+export function examOption(i) {
+  const L = art.lesson;
+  const q = L && L.who === 'exam' ? L.qs[L.i] : null;
+  if (!isGrammarQ(q) || !(i >= 0 && i < q.options.length)) return false;
+  const ok = i === q.answer;
+  return examNext(ok, { ok: ok, reading: q.prompt.replace(/_{2,}/, q.answerText), said: ok ? '' : q.options[i] });
+}
+
+function examNext(ok, fb) {
+  const L = art.lesson;
   if (ok) L.correct += 1;
-  L.fb = { ok: ok, reading: w.word + '（' + w.reading + '）', said: ok ? '' : L.str };
+  L.fb = fb;
   L.str = '';
   L.grid = gridInit();
   L.i += 1;
   if (L.i < L.qs.length) { examRender(); return true; }
-  const pass = examPassed(L.stage, L.correct, L.qs.length, L.token.id);   // P7：武器要全对
+  const pass = examPassed(L.stage, L.correct, L.qs.length, L.token.id);   // P7：武器要全对；P46-3：课程证 passRate 1.0 也要全对
+  // P46-4：没过 → 记下这场的题，下次重抽不能完全一样（拿证时 grantToken 清掉）
+  if (!pass) lessonSave(examRecordFail(art.save, L.stage, L.token.id, L.qs.map(function (q) { return q.id; })));
   let gift = [];
   if (pass) {
     const had = !!(lessonOf(art.save, L.stage).tokens || {})[L.token.id];

@@ -3943,18 +3943,39 @@ export function spellCueOf(t) {
 }
 export function spellCueLang() { return subLang() === 'en' ? 'en' : 'zh-Hans'; }
 
-// P41-3 B（用户 12-21 定）：错过的词多练 —— pool.wrong = 错过的词 id（spellWrongIds）；
-//   有错词时每题先掷一次：< SPELL_WRONG_BIAS（35%）从错词里均匀抽，否则全池均匀抽（错词仍在全池里）。没有错词 → 与原来完全一样（不多掷）
+// P47 §3b（用户 12-26「现在抽的错词频率太高了」）：抽词优先级 没考过的 > 错的 > 对的 —— 取代 P41-3 B 的「35% 先抽错词」
+//   候选 = 去掉上一题后的池子，分三组（mastery 口径同 spellMasteryIds：任一关 save.lessons[*].mastery）：
+//     A 没考过 = 不在 pool.tested 里（tested = 考过的词：c + w > 0；pool.wrong 也算考过）
+//     B 错的   = 在 pool.wrong 里（w > 0）
+//     C 对的   = 考过、w === 0
+//   A 非空 → 只在 A 里均匀；A 空 → B；B 空 → C。没有 tested / wrong（没有 mastery 数据）→ 全部算没考过 = 全池均匀（与原来同一串 rng 出同一串题）
+//   原文常量 SPELL_WRONG_BIAS（0.35）不再参与抽词，只留导出（老档 / 老断言参考）
 export const SPELL_WRONG_BIAS = 0.35;
 export function pickSpellTarget(pool, rng, lastId) {
   const list = (pool && Array.isArray(pool.words)) ? pool.words : (Array.isArray(pool) ? pool : []);
   if (!list.length) return null;
   const rand = rng || Math.random;
   const cand = list.length > 1 ? list.filter(function (w) { return w.id !== lastId; }) : list;
-  const wrong = pool && Array.isArray(pool.wrong) && pool.wrong.length ? pool.wrong : null;
-  const wc = wrong ? cand.filter(function (w) { return wrong.indexOf(w.id) !== -1; }) : [];
-  const from = wc.length && wc.length < cand.length && rand() < SPELL_WRONG_BIAS ? wc : cand;
+  const wrong = pool && Array.isArray(pool.wrong) ? pool.wrong : [];
+  const tested = (pool && Array.isArray(pool.tested) ? pool.tested : []).concat(wrong);
+  const groupA = cand.filter(function (w) { return tested.indexOf(w.id) === -1; });
+  const groupB = cand.filter(function (w) { return wrong.indexOf(w.id) !== -1; });
+  const from = groupA.length ? groupA : groupB.length ? groupB : cand;
   return from[Math.min(from.length - 1, Math.floor(Math.max(0, Math.min(0.999999, rand())) * from.length))];
+}
+// P47 §3b：考过的词（c + w > 0）/ 错过的词（w > 0）—— 任一关 save.lessons[stage].mastery
+export function spellMasteryIds(save) {
+  const lessons = save && save.lessons && typeof save.lessons === 'object' ? save.lessons : {};
+  const tested = [], wrong = [];
+  for (const st of Object.keys(lessons)) {
+    const m = lessons[st] && lessons[st].mastery && typeof lessons[st].mastery === 'object' ? lessons[st].mastery : {};
+    for (const id of Object.keys(m)) {
+      const c = Number(m[id] && m[id].c) || 0, w = Number(m[id] && m[id].w) || 0;
+      if (c + w > 0 && tested.indexOf(id) === -1) tested.push(id);
+      if (w > 0 && wrong.indexOf(id) === -1) wrong.push(id);
+    }
+  }
+  return { tested: tested, wrong: wrong };
 }
 // 错过的词：任一关 save.lessons[stage].mastery[wid].w > 0（考试 / 训练 / 战斗答错记的）
 export function spellWrongIds(save) {
@@ -4027,7 +4048,9 @@ export function spellMonsterHit(turn) {
 export function nextSpellRound(battle, pool, rng) {
   const sp = battle.spell;
   sp.round += 1;
-  sp.target = pickSpellTarget(pool, rng, sp.target ? sp.target.id : null);
+  // P46-2（用户 12-25「守节小怪一定要答对才能下一题」）：守节小怪战上一题拼错 / 超时 → 留在同一个词；答对才换。野怪 / Boss 照旧换
+  const stay = !!(battle.stampMob && sp.target && sp.last && !sp.last.ok);
+  if (!stay) sp.target = pickSpellTarget(pool, rng, sp.target ? sp.target.id : null);
   sp.limitMs = spellLimitMs(sp.mobile, sp.penaltyMs);
   sp.penaltyMs = 0;
   sp.input = []; sp.row = null;

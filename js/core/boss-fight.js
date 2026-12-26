@@ -123,3 +123,42 @@ export function bossIntroScene(save, boss) {
   const played = save && Array.isArray(save.playedScenes) ? save.playedScenes : [];
   return played.indexOf(scene) === -1 ? scene : null;
 }
+
+// ---------- P47（用户 12-25/26：L1 收尾）----------
+// §1-3：打赢 boss1（第一次）→ Boss 嘲笑「おまえは 山へは 入れない…ハハハハ！」（文案 key；不掉登山靴 —— level.json boss1.dropKey 已删）
+//   返回要说的 key，不用说 → null。二周目重打（不是第一次打赢）不说
+export const BOSS_DOWN_LINES = Object.freeze({ boss1: 'boss1.down' });
+export function bossDownLine(boss, firstWin) {
+  const id = boss && boss.id;
+  return firstWin && id && Object.prototype.hasOwnProperty.call(BOSS_DOWN_LINES, id) ? BOSS_DOWN_LINES[id] : null;
+}
+// §1-4：K7 情報屋 带路 → K4 旅の道具屋 给登山靴（演出 levels/n5/cutscene-climb-shoes.json；没有就用内置占位）
+//   条件：打赢过 boss1 ∧ 身上没有登山靴 ∧ 没播过 climb-shoes；跟 guide（n-vinyl-1）说话才触发
+export const CLIMB_SHOES = Object.freeze({ scene: 'climb-shoes', key: 'climb_shoes', boss: 'boss1', guide: 'n-vinyl-1', giver: 'n-wrench-3',
+  sub: 'K4', at: Object.freeze({ x: 9, y: 5, dir: 'up' }) });
+export function climbShoesDue(save, npcId) {
+  if (npcId !== CLIMB_SHOES.guide) return false;
+  if (!isBossDefeated(save, CLIMB_SHOES.boss)) return false;
+  const keys = save && Array.isArray(save.keys) ? save.keys : [];
+  if (keys.indexOf(CLIMB_SHOES.key) !== -1) return false;
+  const played = save && Array.isArray(save.playedScenes) ? save.playedScenes : [];
+  return played.indexOf(CLIMB_SHOES.scene) === -1;
+}
+// 给登山靴 + 记 playedScenes（幂等，不改入参）
+export function grantClimbShoes(save) {
+  const s = Object.assign({}, save || {});
+  const keys = Array.isArray(s.keys) ? s.keys.slice() : [];
+  if (keys.indexOf(CLIMB_SHOES.key) === -1) keys.push(CLIMB_SHOES.key);
+  s.keys = keys;
+  const played = Array.isArray(s.playedScenes) ? s.playedScenes.slice() : [];
+  if (played.indexOf(CLIMB_SHOES.scene) === -1) played.push(CLIMB_SHOES.scene);
+  s.playedScenes = played;
+  return s;
+}
+// §1-5：进守阁前强制存档 —— 出口通往的图里有 Boss（守阁 G1）→ 点「入る」那一刻先存档
+export function exitForcesSave(exit, level) {
+  const to = exit && exit.to && exit.to.sub;
+  const subs = level && Array.isArray(level.subLevels) ? level.subLevels : [];
+  const sub = to ? subs.filter(function (s) { return s.id === to; })[0] : null;
+  return !!(sub && Array.isArray(sub.bosses) && sub.bosses.length);
+}

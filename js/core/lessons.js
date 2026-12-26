@@ -155,7 +155,11 @@ function tokenQuizFromJson(raw) {
   const r = raw && typeof raw === 'object' ? raw : {};
   const rate = Number(r.passRate);
   const n = Math.trunc(Number(r.questions));
-  return { passRate: rate > 0 && rate <= 1 ? rate : 0.8, questions: n >= 1 && n <= 10 ? n : 5 };
+  const out = { passRate: rate > 0 && rate <= 1 ? rate : 0.8, questions: n >= 1 && n <= 10 ? n : 5 };
+  // P46c：grammarCount（5 题里几题语法）—— 0..questions 的整数才收；没写 / 不合法 → 不写字段（examGrammarCount 默认 2）
+  const g = Number(r.grammarCount);
+  if (Number.isInteger(g) && g >= 0 && g <= out.questions) out.grammarCount = g;
+  return out;
 }
 
 // 一关的 JSON → 内部形状：v2 phases 与旧三段各自校验；两者都坏 → null（整关回退硬编码）
@@ -248,10 +252,18 @@ export function normLesson(raw) {
   const kRaw = r.tokens && typeof r.tokens === 'object' && !Array.isArray(r.tokens) ? r.tokens : {};
   for (const k of Object.keys(kRaw)) if (kRaw[k] === true) tokens[k] = true;
   const given = Array.from(new Set((Array.isArray(r.given) ? r.given : []).map(layerNum))).filter(Boolean).sort();
+  // P46-4：考官考失败那场的题 id —— { 证id: [题id…] }；下次同一张证重抽时题集不能和它完全一样；拿证后清掉
+  const lastExam = {};
+  const eRaw = r.lastExam && typeof r.lastExam === 'object' && !Array.isArray(r.lastExam) ? r.lastExam : {};
+  for (const k of Object.keys(eRaw)) {
+    const ids = (Array.isArray(eRaw[k]) ? eRaw[k] : []).filter(function (x) { return typeof x === 'string' && x; });
+    if (ids.length) lastExam[k] = ids;
+  }
   if (nTaught) out.taught = taught;
   if (Object.keys(mastery).length) out.mastery = mastery;
   if (Object.keys(tokens).length) out.tokens = tokens;
   if (given.length) out.given = given;
+  if (Object.keys(lastExam).length) out.lastExam = lastExam;
   if (r.legacy === true) out.legacy = true;   // 标过就一直留着（不清零旧进度）
   return out;
 }
@@ -278,7 +290,7 @@ function withLesson(save, stage, rec) {
   const prev = lessons[stage] && typeof lessons[stage] === 'object' ? lessons[stage] : {};
   // 旧三段流程只传 phase / cleared / gate：v2 字段沿用原值（不被旧流程抹掉）
   const keep = {};
-  for (const k of ['taught', 'mastery', 'tokens', 'given', 'legacy']) if (prev[k] !== undefined && rec[k] === undefined) keep[k] = prev[k];
+  for (const k of ['taught', 'mastery', 'tokens', 'given', 'legacy', 'lastExam']) if (prev[k] !== undefined && rec[k] === undefined) keep[k] = prev[k];
   for (const k of Object.keys(rec || {})) if (rec[k] !== undefined) keep[k] = rec[k];
   lessons[stage] = normLesson(keep);
   return Object.assign({}, s, { lessons: lessons });
@@ -658,9 +670,81 @@ function examPool(save, stage, tokenId) {
   const learned = t ? phaseWords(stage, t.phase).filter(function (w) { return taught.has(w.id); }) : [];
   return learned.length ? learned : tokenWords(stage, tokenId);
 }
+// P46-1（用户 12-25「每个验证 NPC 加语法题」）：一场 = 拼词 + 语法 4 选 1（levels/n5/grammar-quiz.json）
+//   课程证：语法题数 = tokenQuiz.grammarCount（读不到默认 2）→ 5 题 = 3 拼词 + 2 语法；题池 = 该证那一层 lessons.phases[].grammar 的题
+//   武器考：exam.pick 不变（3 题）= 2 拼词 + WEAPON_EXAM_GRAMMAR（1）语法；题池 = 已交 / 开放各层的语法（都没有 → 全部层）
+//   题库没装 / 这层没题 → 全部出拼词（同 P46 以前）；拼词不够 → 语法补位
+//   语法题形状：{ kind: 'grammar', id, gid, phase, prompt, options[4], answer(下标), answerText, zh }；拼词题照旧是词对象（没有 kind）
+// P46-4：上一场考失败的题集（lastExam[证id]）→ 这次重抽，完全一样就再抽（最多 EXAM_REDRAW 次），还一样就换掉其中 1 题
+export const EXAM_GRAMMAR_DEFAULT = 2;
+export const WEAPON_EXAM_GRAMMAR = 1;
+export const EXAM_REDRAW = 8;
+let grammarQuiz = [];
+export function installGrammarQuiz(raw) {
+  const list = raw && Array.isArray(raw.questions) ? raw.questions : (Array.isArray(raw) ? raw : []);
+  const seen = {};
+  grammarQuiz = list.filter(function (q) {
+    const ok = q && typeof q.id === 'string' && q.id && !seen[q.id] && typeof q.gid === 'string' && typeof q.prompt === 'string' && q.prompt &&
+      Array.isArray(q.options) && q.options.length === 4 && q.options.every(function (o) { return typeof o === 'string' && o; }) &&
+      Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4;
+    if (ok) seen[q.id] = true;
+    return ok;
+  }).map(function (q) {
+    return { kind: 'grammar', id: q.id, gid: q.gid, phase: Math.trunc(Number(q.phase)) || 0, prompt: q.prompt, options: q.options.slice(),
+      answer: q.answer, answerText: q.options[q.answer], zh: typeof q.zh === 'string' ? q.zh : '' };
+  });
+  return grammarQuiz.length;
+}
+export function examGrammarCount(stage, tokenId) {
+  if (weaponExamDef(tokenId)) return WEAPON_EXAM_GRAMMAR;
+  const g = Math.trunc(Number(tokenQuizOf(stage).grammarCount));
+  return Number.isFinite(g) && g >= 0 ? g : EXAM_GRAMMAR_DEFAULT;
+}
+export function examGrammarPool(save, stage, tokenId) {
+  if (!grammarQuiz.length) return [];
+  let phases;
+  if (weaponExamDef(tokenId)) {
+    const r = lessonOf(save, stage);
+    const open = openPhaseOf(save, stage);
+    phases = (r.given || []).concat(open ? [open] : []);
+    if (!phases.length) phases = (lessonPhases(stage) || []).map(function (p) { return p.id; });
+  } else {
+    const t = tokenDef(stage, tokenId);
+    phases = t ? [t.phase] : [];
+  }
+  const gids = [];
+  for (const pid of phases) {
+    const p = lessonPhase(stage, pid);
+    for (const g of (p && Array.isArray(p.grammar) ? p.grammar : [])) if (gids.indexOf(g) === -1) gids.push(g);
+  }
+  return grammarQuiz.filter(function (q) { return gids.indexOf(q.gid) !== -1; });
+}
+export function isGrammarQ(q) { return !!(q && q.kind === 'grammar'); }
+function sameIdSet(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  const sa = a.slice().sort(), sb = b.slice().sort();
+  return sa.every(function (x, i) { return x === sb[i]; });
+}
+// 一场的题型配比：{ words, grammar, total }（考官菜单「N 問」用；examPick 同口径）
+function examMixOf(words, gPool, stage, tokenId, n) {
+  const total = Math.max(1, Math.trunc(Number(n)) || tokenQuizOf(stage).questions);
+  let gN = Math.min(gPool.length, examGrammarCount(stage, tokenId), total);
+  const wN = Math.min(words.length, total - gN);
+  if (gN + wN < total) gN = Math.min(gPool.length, total - wN);   // 拼词不够 → 语法补位
+  return { words: wN, grammar: gN, total: wN + gN };
+}
+export function examMix(save, stage, tokenId, n) {
+  return examMixOf(examPool(save, stage, tokenId), examGrammarPool(save, stage, tokenId), stage, tokenId, n == null ? examCount(stage, tokenId) : n);
+}
+// 这张证要不要全对（武器 = 1；课程证看 tokenQuiz.passRate）
+export function examAllRight(stage, tokenId) {
+  return !!weaponExamDef(tokenId) || tokenQuizOf(stage).passRate >= 1 - 1e-9;
+}
 export function examPick(save, stage, tokenId, n, rng) {
   const words = examPool(save, stage, tokenId);
-  const count = Math.max(1, Math.min(words.length, Math.trunc(Number(n)) || tokenQuizOf(stage).questions));
+  const gPool = examGrammarPool(save, stage, tokenId);
+  const mix = examMixOf(words, gPool, stage, tokenId, n);
+  const wN = mix.words, gN = mix.grammar;
   const ms = lessonOf(save, stage).mastery || {};
   const rand = typeof rng === 'function' ? rng : Math.random;
   const shuffle = function (list) {
@@ -671,13 +755,38 @@ export function examPick(save, stage, tokenId, n, rng) {
     }
     return a;
   };
-  const wrong = shuffle(words.filter(function (w) { return ms[w.id] && ms[w.id].w > 0; })).slice(0, Math.ceil(count / 2));
-  const rest = shuffle(words.filter(function (w) { return wrong.indexOf(w) === -1; }));
-  return shuffle(wrong.concat(rest).slice(0, count));
+  const draw = function () {
+    const wrong = shuffle(words.filter(function (w) { return ms[w.id] && ms[w.id].w > 0; })).slice(0, Math.ceil(wN / 2));
+    const rest = shuffle(words.filter(function (w) { return wrong.indexOf(w) === -1; }));
+    const ws = wrong.concat(rest).slice(0, wN);
+    return gN ? shuffle(ws.concat(shuffle(gPool).slice(0, gN))) : shuffle(ws);
+  };
+  const ids = function (list) { return list.map(function (q) { return q.id; }); };
+  const last = (lessonOf(save, stage).lastExam || {})[tokenId];
+  let qs = draw();
+  for (let k = 0; last && k < EXAM_REDRAW && sameIdSet(ids(qs), last); k += 1) qs = draw();
+  if (last && sameIdSet(ids(qs), last)) {
+    // 还一样 → 找一道能换的题（同类池里有这场没出的）换掉
+    for (let i = 0; i < qs.length; i += 1) {
+      const pool = isGrammarQ(qs[i]) ? gPool : words;
+      const alt = shuffle(pool.filter(function (x) { return qs.indexOf(x) === -1; }))[0];
+      if (alt) { qs = qs.slice(); qs[i] = alt; break; }
+    }
+  }
+  return qs;
+}
+// P46-4：考失败 → 记下这场的题 id（下次 examPick 避开完全相同的题集）
+export function examRecordFail(save, stage, tokenId, qids) {
+  const r = lessonOf(save, stage);
+  const ids = (Array.isArray(qids) ? qids : []).filter(function (x) { return typeof x === 'string' && x; });
+  if (!tokenId || !ids.length) return save;
+  const lastExam = Object.assign({}, r.lastExam || {});
+  lastExam[tokenId] = ids;
+  return withLesson(save, stage, Object.assign(v2Base(r), { lastExam: lastExam }));
 }
 export function examPoolIds(save, stage, tokenId) { return examPool(save, stage, tokenId).map(function (w) { return w.id; }); }
 
-// 判定：正确率 ≥ passRate（5 题 × 0.8 → 4/5 通过，给 1 次容错）
+// 判定：正确率 ≥ passRate（P46-3：lessons.json passRate 1.0 → 5/5 才过；读不到数据的硬编码仍 0.8）
 // P7：第 4 参 tokenId 是武器 → 必须全对（passRate 视为 1）；不传 / 课程证 → 原规则不变
 export function examPassed(stage, correct, total, tokenId) {
   const t = Math.max(1, Number(total) || 0);
@@ -691,7 +800,9 @@ export function grantToken(save, stage, tokenId) {
   const r = lessonOf(save, stage);
   const tokens = Object.assign({}, r.tokens || {});
   tokens[tokenId] = true;
-  return { ok: true, save: withLesson(save, stage, Object.assign(v2Base(r), { tokens: tokens })) };
+  const lastExam = Object.assign({}, r.lastExam || {});   // P46-4：拿到证 → 清掉这张证的失败记录
+  delete lastExam[tokenId];
+  return { ok: true, save: withLesson(save, stage, Object.assign(v2Base(r), { tokens: tokens, lastExam: lastExam })) };
 }
 
 // P4-7 收尾 一：得证奖语法卡（语法卡不再卖）。每拿 1 张证 → 奖 GRAMMAR_PER_TOKEN 张，已有的不重复发

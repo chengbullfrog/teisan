@@ -38,8 +38,8 @@
     "sub": "L1"
    },
    "spawnAt": {
-    "x": 56,
-    "y": 58,
+    "x": 70,
+    "y": 9,
     "dir": "down"
    },
    "promptText": "外へ 出ますか？"

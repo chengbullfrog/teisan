@@ -2666,6 +2666,86 @@
    "ja": "{name}を たおした！",
    "zh": "打倒了{name}！",
    "en": "{name} defeated!"
+  },
+  "door.askK9": {
+   "ja": "隠居の小屋へ 入りますか？",
+   "zh": "要进隐居的小屋吗？",
+   "en": "Enter the hermit's hut?"
+  },
+  "exam.introMix": {
+   "ja": "「{token}」の 試験だ。{n} 問 ―― ことば {w} 問は かなで 書き、文法 {g} 問は えらんで 答えなさい。",
+   "zh": "「{token}」的考试。{n} 题 —— 单词 {w} 题用假名写，语法 {g} 题选出答案。",
+   "en": "The \"{token}\" exam. {n} questions — write {w} words in kana and choose the answer for {g} grammar questions."
+  },
+  "exam.grammarAsk": {
+   "ja": "____ に 入る ものを えらびなさい。",
+   "zh": "选出填进 ____ 的词。",
+   "en": "Choose what goes in the ____."
+  },
+  "boss1.down": {
+   "ja": "……おまえは 山へは 入れない……ハハハハ！",
+   "zh": "……你是进不了山的……哈哈哈哈！",
+   "en": "...You'll never get into the mountains... Hahahaha!"
+  },
+  "priest.goWeapon": {
+   "ja": "いまこそ 行くがよい。守閣の そばの {npc}の小屋へ 行き、{npc}から「{weapon}」を 受け取るのじゃ。それが あれば 守閣の 大物も 倒せるだろう。",
+   "zh": "现在就去吧。到守阁旁边{npc}的小屋，从{npc}那里拿到「{weapon}」。有了它，守阁里的大怪物也打得倒。",
+   "en": "Go now. Visit the {npc}'s hut beside the keep and receive \"{weapon}\" from the {npc}. With it, you can defeat the great beast in the keep."
+  },
+  "travel.savedBeforeBoss": {
+   "ja": "守閣に 入る 前に セーブした。",
+   "zh": "进守阁之前已自动存档。",
+   "en": "Saved before entering the keep."
+  },
+  "climb.shoes": {
+   "ja": "登山靴",
+   "zh": "登山靴",
+   "en": "Climbing Boots"
+  },
+  "climb.k7.1": {
+   "ja": "守閣の 大物を 倒したのか！ でも 山へは 登山靴が ないと 入れないよ。",
+   "zh": "你打倒了守阁的大怪物！不过没有登山靴是进不了山的。",
+   "en": "You beat the beast in the keep! But you can't get into the mountains without climbing boots."
+  },
+  "climb.k7.2": {
+   "ja": "登山靴……どこに ある？",
+   "zh": "登山靴……在哪儿？",
+   "en": "Climbing boots... where can I find them?"
+  },
+  "climb.k7.3": {
+   "ja": "旅の道具屋なら 持って いる。ついてきて。",
+   "zh": "旅の道具屋那里有。跟我来。",
+   "en": "The travelling outfitter has a pair. Follow me."
+  },
+  "climb.k4.1": {
+   "ja": "話は 聞いた。山へ 行くなら これを 持って いけ。",
+   "zh": "我都听说了。要进山，就带上这个。",
+   "en": "I heard. If you're heading for the mountains, take these."
+  },
+  "climb.k4.2": {
+   "ja": "【登山靴】だ。これで 山道も 歩ける。",
+   "zh": "这是【登山靴】。有了它，山路也走得了。",
+   "en": "Climbing Boots. With these you can walk the mountain path."
+  },
+  "npc.old.0": {
+   "ja": "おお、{旅|たび}の {方|かた}か。",
+   "zh": "哦哦，是旅人吗。",
+   "en": "Oh, a traveller, are you."
+  },
+  "npc.old.1": {
+   "ja": "大祭司さまに 会いに 行ったかい？　あの お方は なんでも 知っておられる。",
+   "zh": "你去见大祭司了吗？那位什么都知道。",
+   "en": "Have you been to see the High Priest? That one knows everything."
+  },
+  "npc.old.2": {
+   "ja": "守閣の 大物を たおしても、山へは まだ 入れんよ。　だれかに 聞くことだな。",
+   "zh": "就算打倒了守阁的大怪，也还进不了山。得问个人才行。",
+   "en": "Even if you beat the great beast in the keep, you still can't get into the mountains. You'd best ask someone."
+  },
+  "npc.old.3": {
+   "ja": "旅の 道具屋なら、守閣の そばに 引っ越したよ。",
+   "zh": "旅之道具屋啊，搬到守阁旁边去了。",
+   "en": "The travelling outfitter? Moved next to the keep, they did."
   }
  }
 }

@@ -1,5 +1,5 @@
 // teisan · app/main（P4-3：只剩主循环 / 输入 / 进游戏 / 标题。面板在 view/panels + app/*，战斗模式在 mode/*）
-import { SAVE_KEY, bossesOf, exitAt, exitOfBuildingAt, findPath, gainWord, hasNpcReward, hasValidSave, hutAt, hutRestable, inBossRoom, installLessons, installLiveBlocks, introNeeded, installWeaponExams, isInterior, isWalkable, learnedOf, lessonStageOf, markDirty, nearShip, normalizeLevel, npcsOf, pointToWorld, recordAnswer, restAtHut, savePointRect, savePointsOf, setConjModule, shopsOf, trainerOf } from '../core.js';
+import { SAVE_KEY, bossesOf, exitAt, exitOfBuildingAt, findPath, gainWord, hasNpcReward, hasValidSave, hutAt, hutRestable, inBossRoom, installGrammarQuiz, installLessons, installLiveBlocks, introNeeded, installWeaponExams, isInterior, isWalkable, learnedOf, lessonStageOf, markDirty, nearShip, normalizeLevel, npcsOf, pointToWorld, recordAnswer, restAtHut, savePointRect, savePointsOf, setConjModule, shopsOf, trainerOf } from '../core.js';
 import { buildScene } from '../core/scene.js';
 import { L1_INTERIORS, buildMainLevel, mainMapLogLine, npcDistance, npcNextTo, npcOnCell, npcTalkScene, signNextTo, signText, validateMainMap } from '../core/mainmap.js';
 import * as shipHome from '../rule/ship-home.js';
@@ -462,6 +462,7 @@ async function enterGame(mode) {
   if (!wpn.ok) console.warn('[teisan] weapons.json 不可用：' + wpn.errors.slice(0, 3).join('；'));
   art.weapons = wpn.list;
   installWeaponExams(wpn.list);
+  installGrammarQuiz(await loadJson('levels/n5/grammar-quiz.json'));   // P46-1：考官语法题；缺文件 → 全拼词
   const normalized = main ? main.normalized : normalizeLevel(levelRaw);
   if (!normalized.ok) {
     showNote('err.badLevel', { errors: normalized.errors.slice(0, 3).join('；') });

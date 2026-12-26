@@ -156,7 +156,8 @@ export function priestMenuV2Html(m) {
       tx('lesson.layerStep', { n: p.id, name: esc(p.title) }) + (p.state === 'done' ? ' ✓' : p.state === 'now' ? ' ▶' : '') + '</span>';
   }).join('');
   let status = '';
-  if (m.finished) status = lessonEl('p', 'card-line', 'priest.finished', null, ' lang="ja"');
+  // P47 §1-2：finishedLine = { k, v }（指路去拿武器）；没给 → 原来那句
+  if (m.finished) status = m.finishedLine ? lessonEl('p', 'card-line', m.finishedLine.k, m.finishedLine.v, ' lang="ja"') : lessonEl('p', 'card-line', 'priest.finished', null, ' lang="ja"');
   else if (m.canDeliver) status = lessonEl('p', 'card-line', 'priest.deliver', null, ' lang="ja"');
   else if (m.all) {
     status = lessonEl('p', 'card-line priest-exam', 'priest.examReady', null, ' lang="ja"') +
@@ -176,10 +177,14 @@ export function priestMenuV2Html(m) {
 
 // 考官：可以考时的菜单
 // weaponDesc（P7）：武器考试才传 —— 多一行武器说明 +「ぜんぶ 正解で 合格」
-export function examMenuHtml(name, tokenName, n, weaponDesc) {
+// P46：第 5 参 mix = { grammar, words, allRight }（可不传 = 老样子）—— 有语法题 → exam.introMix「ことば W 問 + 文法 G 問」；allRight / 武器 → 加「ぜんぶ 正解で 合格」
+export function examMenuHtml(name, tokenName, n, weaponDesc, mix) {
+  const m = mix || {};
+  const intro = m.grammar > 0 ? { k: 'exam.introMix', v: { token: tokenName, n: n, w: m.words, g: m.grammar } } : { k: 'exam.intro', v: { token: tokenName, n: n } };
+  const all = !!(weaponDesc || m.allRight);
   return '<p class="card-pattern" lang="ja">【' + esc(name) + '】</p>' +
-    '<p class="card-line"' + zhAttr(weaponDesc ? [{ k: 'exam.intro', v: { token: tokenName, n: n } }, 'exam.allRight'] : { k: 'exam.intro', v: { token: tokenName, n: n } }) + ' lang="ja">' +
-      tx('exam.intro', { token: esc(tokenName), n: n }) + (weaponDesc ? tx('exam.allRight') : '') + '</p>' +
+    '<p class="card-line"' + zhAttr(all ? [intro, 'exam.allRight'] : intro) + ' lang="ja">' +
+      tx(intro.k, Object.assign({}, intro.v, { token: esc(tokenName) })) + (all ? tx('exam.allRight') : '') + '</p>' +
     (weaponDesc ? '<p class="card-line" lang="ja">⚔ ' + esc(weaponDesc) + '</p>' : '') +
     '<div class="toolbar lesson-menu">' +
       lessonEl('button', 'btn btn-primary', 'lesson.takeExam', null, ' type="button" data-lesson="exam-start" lang="ja"') +
@@ -215,6 +220,21 @@ export function examQuizHtml(e, syll) {
       lessonEl('button', 'btn btn-primary', 'exam.answer', null, ' type="button" data-lesson="exam-submit"') +
       lessonEl('button', 'btn', 'lesson.quit', null, ' type="button" data-lesson="leave" lang="ja"') +
     '</div>';
+}
+
+// P46-1：考官语法题（4 选 1）—— 题干日文 + 中文副行；4 个选项（样式同破盾题 .shield-options）；data-exam-opt = 下标
+export function examGrammarHtml(e) {
+  const q = e.q;
+  const fb = e.fb ? '<p class="quiz-fb ' + (e.fb.ok ? 'is-ok' : 'is-miss') + '" lang="ja">' +
+    (e.fb.ok ? '○ ' + esc(e.fb.reading) : '× ' + esc(e.fb.reading) + (e.fb.said ? tx('exam.you', { said: esc(e.fb.said) }) : '')) + '</p>' : '';
+  return '<p class="card-pattern" lang="ja"' + zhAttr(e.title) + '>' + esc(tx(e.title)) + '　' + (e.i + 1) + ' / ' + e.total + '</p>' + fb +
+    lessonEl('p', 'card-line exam-gq-ask', 'exam.grammarAsk', null, ' lang="ja"') +
+    '<p class="quiz-q exam-gq" lang="ja">' + esc(q.prompt) + '</p>' +
+    (q.zh ? '<p class="card-meaning">' + esc(q.zh) + '</p>' : '') +
+    '<div class="shield-options exam-gq-options">' + q.options.map(function (op, i) {
+      return '<button type="button" class="shield-opt" data-exam-opt="' + i + '" lang="ja">' + esc(op) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="toolbar">' + lessonEl('button', 'btn', 'lesson.quit', null, ' type="button" data-lesson="leave" lang="ja"') + '</div>';
 }
 
 export function examDoneHtml(r) {
